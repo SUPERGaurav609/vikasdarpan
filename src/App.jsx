@@ -60,10 +60,7 @@ export default function App() {
       <Footer />
 
       {/* Floating Call & WhatsApp Buttons */}
-      <FloatingCTA onOpenDemoModal={() => setIsDemoModalOpen(true)} />
-
-      {/* Gentle Floating Demo Notification from Bottom */}
-      <BottomDemoToast onOpenDemoModal={() => setIsDemoModalOpen(true)} />
+      <FloatingCTA />
 
       {/* VIP Demo Request Modal (Name, Phone, City) */}
       <ContactModal 

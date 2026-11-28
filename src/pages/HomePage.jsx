@@ -446,7 +446,7 @@ export default function HomePage({ onOpenDemoModal }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
 
-            {/* Left Column: Heading, Slogans & CTAs focused on Vikas Darpan & Leaders */}
+            {/* Left Column: Heading & Slogans focused on Vikas Darpan */}
             <div className="lg:col-span-5 space-y-4 text-left">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-orange-500/20 via-amber-500/15 to-transparent backdrop-blur-md border border-orange-400/30 text-amber-300 font-bold text-xs sm:text-sm">
                 <HiOutlineSparkles className="w-4 h-4 text-[#f26522]" />
@@ -469,44 +469,9 @@ export default function HomePage({ onOpenDemoModal }) {
                 नेतृत्व आपका, तकनीक हमारी — विकास का असली दर्पण।
               </div>
 
-              <div className="text-base sm:text-lg md:text-xl font-bold text-slate-100">
-                हर नेता, विधायक, सांसद व जनप्रतिनिधि का अपना ब्रांडेड मोबाइल ऐप।
-              </div>
-
-              <div className="inline-block px-3 py-1 rounded-lg bg-white/10 backdrop-blur-md border border-white/20 text-amber-300 font-semibold text-xs tracking-wide">
-                Your Leadership. Your Vikas Darpan. Your Digital Platform.
-              </div>
-
               <p className="text-sm sm:text-base text-slate-200 font-medium leading-relaxed max-w-xl">
-                जनता के बीच अपनी मजबूत पकड़ बनाएं। <strong className="text-amber-300 font-bold">विकास दर्पण</strong> के साथ अपने नाम, फोटो व पहचान का व्यक्तिगत मोबाइल ऐप पाएं—करवाए गए विकास कार्यों को दिखाएं, जनसमस्याएं तुरंत सुलझाएं और केंद्रीय एडमिन पैनल से पूरी विधानसभा व वार्ड को नियंत्रित करें।
+                जनता के बीच अपनी मजबूत पकड़ बनाएं। <strong className="text-amber-300 font-bold">विकास दर्पण</strong> के साथ अपने नाम व पहचान का व्यक्तिगत मोबाइल ऐप और केंद्रीय एडमिन पैनल पाएं।
               </p>
-
-              {/* Action Buttons - All 3 in a Single Horizontal Row */}
-              <div className="flex items-center gap-2.5 pt-1 overflow-x-auto scrollbar-none">
-                <button
-                  onClick={onOpenDemoModal}
-                  className="px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-xs sm:text-sm shadow-md hover:shadow-orange-500/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap"
-                >
-                  <HiOutlineDevicePhoneMobile className="w-4 h-4" />
-                  <span>अपना ऐप बनवाएं</span>
-                </button>
-
-                <button
-                  onClick={onOpenDemoModal}
-                  className="px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-white hover:bg-slate-100 text-[#0c2340] font-extrabold text-xs sm:text-sm shadow-md transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap"
-                >
-                  <HiOutlineSparkles className="w-4 h-4 text-[#f26522]" />
-                  <span>फ्री डेमो बुक करें</span>
-                </button>
-
-                <button
-                  onClick={() => handleScrollTo('#live-demo')}
-                  className="px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/20 transition-all flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap"
-                >
-                  <HiOutlineGlobeAlt className="w-4 h-4 text-emerald-400" />
-                  <span>लाइव ऐप देखें</span>
-                </button>
-              </div>
 
               {/* Quick Feature Badges */}
               <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-xs text-slate-300 font-medium">

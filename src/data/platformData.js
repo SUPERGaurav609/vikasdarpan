@@ -3,7 +3,7 @@ export const CONTACT_INFO = {
   phoneRaw: "+919140967607",
   whatsapp: "+91 91409 67607",
   whatsappLink: "https://wa.me/919140967607?text=Hello%20Vikas%20Darpan%20Team%2C%20I%20am%20interested%20in%20the%20platform.",
-  email: "info@digicoders.in",
+  email: "mail@vikasdarpan.com",
   address: "2nd Floor, B-36, Sector O, Near Ram Ram Bank Chauraha, Aliganj, Lucknow, Uttar Pradesh - 226021",
   shortAddress: "Aliganj, Lucknow, UP - 226021",
   supportHours: "24x7 सेवा एवं तकनीकी सहायता | 24x7 War-Room Support"
