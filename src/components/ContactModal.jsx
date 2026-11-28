@@ -1,30 +1,24 @@
 import React, { useState } from 'react';
 import { 
-  HiOutlineXMark, 
   HiOutlineSparkles, 
+  HiOutlineXMark, 
+  HiOutlineUser, 
   HiOutlinePhone, 
-  HiOutlineBuildingLibrary, 
-  HiOutlineUser,
-  HiOutlineCheckBadge
+  HiOutlineMapPin, 
+  HiOutlineCheckBadge,
+  HiOutlineArrowRight
 } from 'react-icons/hi2';
 import { FaWhatsapp } from 'react-icons/fa';
-import { useLanguage } from '../context/LanguageContext';
-import { CONTACT_INFO, getBrandInfo } from '../data/platformData';
-import { submitWebsiteInquiry } from '../services/inquiryApi';
 import confetti from 'canvas-confetti';
+import { submitWebsiteInquiry } from '../services/inquiryApi';
 
 export default function ContactModal({ isOpen, onClose }) {
-  const { t, lang } = useLanguage();
-  const brand = getBrandInfo(lang);
-
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
-    role: lang === 'hi' ? 'विधायक / प्रत्याशी' : 'MLA / Candidate',
-    constituency: '',
-    state: lang === 'hi' ? 'उत्तर प्रदेश' : 'Uttar Pradesh',
-    message: ''
+    city: ''
   });
+
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
@@ -34,23 +28,22 @@ export default function ContactModal({ isOpen, onClose }) {
     e.preventDefault();
     setSubmitting(true);
 
-    // Save to Database via Backend API
     try {
       await submitWebsiteInquiry({
         name: formData.name,
         phone: formData.phone,
-        role: formData.role,
-        constituency: formData.constituency,
-        state: formData.state,
-        message: formData.message,
+        constituency: formData.city,
+        state: 'उत्तर प्रदेश',
+        role: 'फ्री डेमो अनुरोध (वेबसाइट)',
         source: 'website_demo_modal'
       });
     } catch (err) {
-      console.warn('API submission failed, continuing with WhatsApp direct:', err);
+      console.warn('Inquiry API error (continuing with WhatsApp):', err);
     }
 
     setSubmitted(true);
     setSubmitting(false);
+
     confetti({
       particleCount: 80,
       spread: 70,
@@ -58,185 +51,154 @@ export default function ContactModal({ isOpen, onClose }) {
     });
 
     const waText = encodeURIComponent(
-      `*New Demo Request - ${brand.name}*\n\n` +
-      `👤 Name: ${formData.name}\n` +
-      `📞 Phone: ${formData.phone}\n` +
-      `🏛️ Role: ${formData.role}\n` +
-      `📍 Constituency: ${formData.constituency}, ${formData.state}\n` +
-      `💬 Message: ${formData.message || 'Please provide a live demo of the Vikas Darpan platform.'}`
+      `*नया फ्री डेमो अनुरोध - मिशन 2027*\n\n` +
+      `👤 नाम: ${formData.name}\n` +
+      `📞 मोबाइल नंबर: ${formData.phone}\n` +
+      `📍 शहर / जिला: ${formData.city}\n\n` +
+      `कृपया मुझे ऐप और एडमिन पैनल का फ्री डेमो प्रदान करें।`
     );
-    
+
     setTimeout(() => {
       window.open(`https://wa.me/919140967607?text=${waText}`, '_blank');
     }, 1200);
   };
 
+  const handleClose = () => {
+    setSubmitted(false);
+    onClose();
+  };
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
       <div 
-        className="relative w-full max-w-lg bg-white border border-slate-300 rounded-2xl shadow-2xl overflow-hidden p-5 sm:p-7 text-slate-900"
+        className="relative w-full max-w-md bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden p-6 sm:p-8 text-slate-900 animate-scaleUp"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close button */}
-        <button
-          onClick={onClose}
-          className="absolute top-3.5 right-3.5 p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+        <button 
+          onClick={handleClose}
+          className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
+          aria-label="Close modal"
         >
-          <HiOutlineXMark className="w-5 h-5" />
+          <HiOutlineXMark className="w-6 h-6" />
         </button>
 
-        {!submitted ? (
-          <div>
-            <div className="flex items-center gap-1.5 text-sky-800 font-extrabold text-[11px] uppercase tracking-wider mb-1.5">
-              <HiOutlineSparkles className="w-3.5 h-3.5 text-sky-600" />
-              <span>{t.modal.badge}</span>
+        {submitted ? (
+          <div className="text-center py-6 space-y-4">
+            <div className="w-16 h-16 bg-emerald-100 text-[#0a8543] rounded-full flex items-center justify-center mx-auto shadow-inner">
+              <HiOutlineCheckBadge className="w-10 h-10" />
             </div>
-            <h3 className="font-heading font-black text-xl text-slate-950 tracking-tight mb-0.5">
-              {t.modal.title}
+            <h3 className="text-2xl font-extrabold text-[#0c2340]">
+              धन्यवाद, {formData.name}!
             </h3>
-            <p className="text-xs text-slate-700 font-medium mb-4">
-              {t.modal.desc}
+            <p className="text-base text-slate-600 font-medium">
+              आपकी जानकारी प्राप्त हो गई है। हमारी टीम जल्द ही आपसे <strong>{formData.phone}</strong> पर संपर्क करके डेमो दिखाएगी।
             </p>
+            <div className="pt-2">
+              <button
+                onClick={handleClose}
+                className="w-full py-3 rounded-xl bg-[#0c2340] hover:bg-[#16365f] text-white font-bold text-base transition-all cursor-pointer"
+              >
+                ठीक है (Close)
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-5">
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-100 text-[#f26522] font-bold text-xs mb-2">
+                <HiOutlineSparkles className="w-3.5 h-3.5" />
+                मिशन 2027 डिजिटल डेमो
+              </div>
+              <h2 className="text-2xl font-extrabold text-[#0c2340]">
+                फ्री डेमो अभी बुक करें
+              </h2>
+              <p className="text-sm text-slate-600 font-medium mt-1">
+                अपनी जानकारी दर्ज करें। हमारी टीम 24 घंटे में आपको लाइव डेमो दिखाएगी।
+              </p>
+            </div>
 
-            <form onSubmit={handleSubmit} className="space-y-3">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {/* Name */}
               <div>
-                <label className="block text-xs font-bold text-slate-900 mb-1">{t.modal.nameLabel}</label>
+                <label className="block text-sm font-bold text-slate-700 mb-1">
+                  आपका नाम *
+                </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400">
-                    <HiOutlineUser className="w-3.5 h-3.5" />
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                    <HiOutlineUser className="w-5 h-5" />
                   </div>
                   <input
                     type="text"
                     required
-                    placeholder={lang === 'hi' ? "उदा. शैलेन्द्र वर्मा" : "e.g. Shailendra Verma"}
+                    placeholder="जैसे: अमित कुमार"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full pl-8 pr-2.5 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs text-slate-950 font-medium focus:outline-hidden focus:border-sky-600 focus:bg-white transition-all"
+                    className="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#f26522] focus:border-[#f26522] text-base font-medium outline-none transition-all"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div>
-                  <label className="block text-xs font-bold text-slate-900 mb-1">{t.modal.phoneLabel}</label>
-                  <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400">
-                      <HiOutlinePhone className="w-3.5 h-3.5" />
-                    </div>
-                    <input
-                      type="tel"
-                      required
-                      placeholder="+91 98765 43210"
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full pl-8 pr-2.5 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs text-slate-950 font-medium focus:outline-hidden focus:border-sky-600 focus:bg-white transition-all"
-                    />
+              {/* Mobile Number */}
+              <div>
+                <label className="block text-sm font-bold text-slate-700 mb-1">
+                  मोबाइल नंबर *
+                </label>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                    <HiOutlinePhone className="w-5 h-5" />
                   </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-900 mb-1">{t.modal.roleLabel}</label>
-                  <select
-                    value={formData.role}
-                    onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                    className="w-full px-2.5 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs text-slate-950 font-medium focus:outline-hidden focus:border-sky-600 focus:bg-white transition-all"
-                  >
-                    <option value={lang === 'hi' ? "विधायक / विधानसभा प्रत्याशी" : "MLA / Assembly Candidate"}>{lang === 'hi' ? "विधायक / विधानसभा प्रत्याशी" : "MLA / Assembly Candidate"}</option>
-                    <option value={lang === 'hi' ? "सांसद / लोकसभा प्रत्याशी" : "MP / Parliamentary Candidate"}>{lang === 'hi' ? "सांसद / लोकसभा प्रत्याशी" : "MP / Parliamentary Candidate"}</option>
-                    <option value={lang === 'hi' ? "जिला पंचायत / नगर अध्यक्ष" : "Zila Panchayat / Mayor / Chairman"}>{lang === 'hi' ? "जिला पंचायत / नगर अध्यक्ष" : "Zila Panchayat / Mayor / Chairman"}</option>
-                    <option value={lang === 'hi' ? "अभियान प्रभारी / आईटी सेल" : "Campaign Director / IT Cell"}>{lang === 'hi' ? "अभियान प्रभारी / आईटी सेल" : "Campaign Director / IT Cell"}</option>
-                    <option value={lang === 'hi' ? "संगठन पदाधिकारी" : "Party Official / Supporter"}>{lang === 'hi' ? "संगठन पदाधिकारी" : "Party Official / Supporter"}</option>
-                  </select>
+                  <input
+                    type="tel"
+                    required
+                    pattern="[0-9]{10}"
+                    title="कृपया 10 अंकों का मोबाइल नंबर दर्ज करें"
+                    placeholder="10 अंकों का मोबाइल नंबर"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    className="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#f26522] focus:border-[#f26522] text-base font-medium outline-none transition-all"
+                  />
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div>
-                  <label className="block text-xs font-bold text-slate-900 mb-1">{t.modal.areaLabel}</label>
-                  <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400">
-                      <HiOutlineBuildingLibrary className="w-3.5 h-3.5" />
-                    </div>
-                    <input
-                      type="text"
-                      required
-                      placeholder={lang === 'hi' ? "उदा. लखनऊ उत्तर" : "e.g. Lucknow North"}
-                      value={formData.constituency}
-                      onChange={(e) => setFormData({ ...formData, constituency: e.target.value })}
-                      className="w-full pl-8 pr-2.5 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs text-slate-950 font-medium focus:outline-hidden focus:border-sky-600 focus:bg-white transition-all"
-                    />
+              {/* City */}
+              <div>
+                <label className="block text-sm font-bold text-slate-700 mb-1">
+                  शहर / जिला *
+                </label>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                    <HiOutlineMapPin className="w-5 h-5" />
                   </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-900 mb-1">{t.modal.stateLabel}</label>
                   <input
                     type="text"
-                    placeholder={lang === 'hi' ? "उदा. उत्तर प्रदेश" : "e.g. Uttar Pradesh"}
-                    value={formData.state}
-                    onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                    className="w-full px-2.5 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs text-slate-950 font-medium focus:outline-hidden focus:border-sky-600 focus:bg-white transition-all"
+                    required
+                    placeholder="जैसे: लखनऊ, वाराणसी, गोरखपुर, पटना"
+                    value={formData.city}
+                    onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                    className="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#f26522] focus:border-[#f26522] text-base font-medium outline-none transition-all"
                   />
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-bold text-slate-900 mb-1">{t.modal.msgLabel}</label>
-                <textarea
-                  rows={2}
-                  placeholder={lang === 'hi' ? "कस्टम पोस्टर टेम्पलेट, बूथ डाटा प्रबंधन या कोई विशेष आवश्यकता..." : "Custom poster templates, voter booth data management or custom features..."}
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs text-slate-950 font-medium focus:outline-hidden focus:border-sky-600 focus:bg-white transition-all"
-                ></textarea>
+              {/* Submit Button */}
+              <div className="pt-2">
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-lg shadow-lg hover:shadow-orange-500/40 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+                >
+                  <HiOutlineSparkles className="w-5 h-5" />
+                  <span>{submitting ? 'भेजा जा रहा है...' : 'फ्री डेमो बुक करें'}</span>
+                  <HiOutlineArrowRight className="w-5 h-5" />
+                </button>
               </div>
 
-              <button
-                type="submit"
-                className="w-full py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-sky-600 hover:bg-sky-700 shadow-xs transition-all duration-200 cursor-pointer flex items-center justify-center gap-1.5"
-              >
-                <HiOutlineSparkles className="w-4 h-4" />
-                <span>{t.modal.submitBtn}</span>
-              </button>
+              <div className="flex items-center justify-center gap-2 text-xs font-semibold text-slate-500 pt-1">
+                <FaWhatsapp className="w-4 h-4 text-emerald-600" />
+                <span>सीधे व्हाट्सएप पर भी विवरण भेजा जाएगा</span>
+              </div>
             </form>
-
-            <div className="mt-3 pt-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
-              <span>{t.modal.helpline}</span>
-              <a href={`tel:${CONTACT_INFO.phoneRaw}`} className="text-sky-700 font-extrabold hover:underline flex items-center gap-1">
-                <HiOutlinePhone className="w-3.5 h-3.5" />
-                {CONTACT_INFO.phone}
-              </a>
-            </div>
-          </div>
-        ) : (
-          <div className="text-center py-6 space-y-3">
-            <div className="w-12 h-12 bg-emerald-100 text-emerald-700 border border-emerald-300 rounded-full flex items-center justify-center mx-auto">
-              <HiOutlineCheckBadge className="w-7 h-7" />
-            </div>
-            <h3 className="font-heading font-black text-xl text-slate-950">{t.modal.thankYou}, {formData.name}!</h3>
-            <p className="text-xs text-slate-700 max-w-xs mx-auto font-medium">
-              {t.modal.thankYouMsg}
-            </p>
-            <div className="pt-2 flex flex-col gap-2">
-              <a
-                href={CONTACT_INFO.whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs"
-              >
-                <FaWhatsapp className="w-4 h-4" />
-                <span>{t.modal.openWa}</span>
-              </a>
-              <button
-                onClick={() => {
-                  setSubmitted(false);
-                  onClose();
-                }}
-                className="text-xs text-slate-600 hover:text-slate-900 py-1 font-semibold cursor-pointer"
-              >
-                {t.modal.closeBtn}
-              </button>
-            </div>
           </div>
         )}
       </div>

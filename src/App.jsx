@@ -5,6 +5,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import FloatingCTA from './components/FloatingCTA';
 import ContactModal from './components/ContactModal';
+import BottomDemoToast from './components/BottomDemoToast';
 
 // Pages
 import HomePage from './pages/HomePage';
@@ -61,7 +62,10 @@ export default function App() {
       {/* Floating Call & WhatsApp Buttons */}
       <FloatingCTA onOpenDemoModal={() => setIsDemoModalOpen(true)} />
 
-      {/* VIP Demo Request Modal */}
+      {/* Gentle Floating Demo Notification from Bottom */}
+      <BottomDemoToast onOpenDemoModal={() => setIsDemoModalOpen(true)} />
+
+      {/* VIP Demo Request Modal (Name, Phone, City) */}
       <ContactModal 
         isOpen={isDemoModalOpen} 
         onClose={() => setIsDemoModalOpen(false)} 

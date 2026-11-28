@@ -1,195 +1,203 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { 
   HiOutlinePhone, 
   HiOutlineMapPin, 
-  HiOutlineSparkles
+  HiOutlineSparkles,
+  HiOutlineEnvelope
 } from 'react-icons/hi2';
-import { FaWhatsapp, FaFacebook, FaTwitter, FaYoutube, FaInstagram, FaLinkedin } from 'react-icons/fa';
-import { useLanguage } from '../context/LanguageContext';
-import { CONTACT_INFO, SOCIAL_LINKS, getBrandInfo } from '../data/platformData';
+import { FaWhatsapp, FaFacebook, FaInstagram, FaYoutube, FaLinkedin } from 'react-icons/fa';
+import { CONTACT_INFO, SOCIAL_LINKS } from '../data/platformData';
 import headerLogoImg from '../assets/header-logo.png';
 
 export default function Footer() {
-  const { t, lang } = useLanguage();
-  const brand = getBrandInfo(lang);
+  const quickLinks = [
+    { name: "होम", href: "#home" },
+    { name: "ऐप के फायदे", href: "#citizen-benefits" },
+    { name: "मिशन 2027 चुनाव", href: "#mission-2027" },
+    { name: "ऐप की सुविधाएं", href: "#citizen-features" },
+    { name: "एडमिन पैनल", href: "#admin-panel" },
+    { name: "लाइव डेमो", href: "#live-demo" },
+    { name: "संपर्क करें", href: "#contact-faq" }
+  ];
+
+  const handleNavClick = (e, href) => {
+    e.preventDefault();
+    const el = document.querySelector(href);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
-    <footer className="bg-white border-t border-slate-200 text-slate-600 relative overflow-hidden">
-      {/* Top Brand Accent Bar */}
+    <footer className="bg-white border-t border-slate-200 text-slate-700 relative overflow-hidden">
+      {/* Top Accent Strip */}
       <div className="h-1.5 w-full bg-gradient-to-r from-[#f26522] via-[#0c2340] to-[#0a8543]"></div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-8">
-          {/* Brand Col */}
-          <div className="lg:col-span-2 space-y-3">
-            <Link to="/" className="inline-block group">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+          
+          {/* Col 1: Brand Info & Description */}
+          <div className="space-y-4 lg:col-span-1">
+            <a href="#home" onClick={(e) => handleNavClick(e, "#home")} className="inline-block">
               <img 
                 src={headerLogoImg} 
-                alt={brand.name} 
-                className="h-16 sm:h-20 w-auto object-contain transition-transform group-hover:scale-103"
+                alt="मिशन 2027" 
+                className="h-16 w-auto object-contain"
               />
-            </Link>
-
-            <p className="text-xs text-slate-600 leading-relaxed max-w-sm">
-              {t.footer.desc}
+            </a>
+            
+            <p className="text-base font-medium text-slate-600 leading-relaxed">
+              जनसंपर्क, जनसेवा और सार्वजनिक गतिविधियों के आसान डिजिटल प्रबंधन के लिए एक संपूर्ण प्लेटफॉर्म।
             </p>
 
-            <div className="pt-1 space-y-2 text-xs text-slate-700">
+            <div className="pt-1 flex items-center gap-3">
               <a 
-                href={`tel:${CONTACT_INFO.phoneRaw}`} 
-                className="flex items-center gap-2 hover:text-[#f26522] transition-colors"
-              >
-                <div className="w-6 h-6 rounded-md bg-orange-50 border border-orange-200 flex items-center justify-center text-[#f26522]">
-                  <HiOutlinePhone className="w-3.5 h-3.5" />
-                </div>
-                <span className="font-bold text-xs text-slate-900">{t.brand.callUs} {CONTACT_INFO.phone}</span>
-              </a>
-
-              <a 
-                href={CONTACT_INFO.whatsappLink} 
+                href={SOCIAL_LINKS.whatsappChannel} 
                 target="_blank" 
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-[#0a8543] transition-colors"
+                rel="noopener noreferrer" 
+                title="WhatsApp Channel" 
+                className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-[#0a8543] hover:bg-[#0a8543] hover:text-white transition-all shadow-xs"
               >
-                <div className="w-6 h-6 rounded-md bg-emerald-50 border border-emerald-200 flex items-center justify-center text-[#0a8543]">
-                  <FaWhatsapp className="w-3.5 h-3.5" />
+                <FaWhatsapp className="w-4 h-4" />
+              </a>
+              <a 
+                href={SOCIAL_LINKS.instagram} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                title="Instagram" 
+                className="w-9 h-9 rounded-xl bg-pink-50 border border-pink-200 flex items-center justify-center text-pink-600 hover:bg-pink-600 hover:text-white transition-all shadow-xs"
+              >
+                <FaInstagram className="w-4 h-4" />
+              </a>
+              <a 
+                href={SOCIAL_LINKS.facebook} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                title="Facebook" 
+                className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 hover:bg-blue-600 hover:text-white transition-all shadow-xs"
+              >
+                <FaFacebook className="w-4 h-4" />
+              </a>
+              <a 
+                href={SOCIAL_LINKS.youtube} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                title="YouTube" 
+                className="w-9 h-9 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-600 hover:bg-rose-600 hover:text-white transition-all shadow-xs"
+              >
+                <FaYoutube className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+
+          {/* Col 2: जरूरी लिंक */}
+          <div className="space-y-4">
+            <h4 className="text-xl font-extrabold text-[#0c2340]">
+              जरूरी लिंक
+            </h4>
+            <ul className="space-y-2 text-base font-semibold">
+              {quickLinks.map((link, idx) => (
+                <li key={idx}>
+                  <a
+                    href={link.href}
+                    onClick={(e) => handleNavClick(e, link.href)}
+                    className="text-slate-600 hover:text-[#f26522] transition-colors flex items-center gap-1.5"
+                  >
+                    <span>•</span>
+                    <span>{link.name}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Col 3: अन्य जानकारी */}
+          <div className="space-y-4">
+            <h4 className="text-xl font-extrabold text-[#0c2340]">
+              अन्य जानकारी
+            </h4>
+            <ul className="space-y-2.5 text-base font-semibold text-slate-600">
+              <li>
+                <a href="#contact-faq" onClick={(e) => handleNavClick(e, "#contact-faq")} className="hover:text-[#f26522] transition-colors">
+                  गोपनीयता नीति (Privacy Policy)
+                </a>
+              </li>
+              <li>
+                <a href="#contact-faq" onClick={(e) => handleNavClick(e, "#contact-faq")} className="hover:text-[#f26522] transition-colors">
+                  नियम और शर्तें (Terms & Conditions)
+                </a>
+              </li>
+              <li>
+                <span className="text-slate-500 font-normal text-sm">
+                  सुरक्षित क्लाउड होस्टिंग एवं डेटा एन्क्रिप्शन
+                </span>
+              </li>
+              <li>
+                <span className="text-slate-500 font-normal text-sm">
+                  24x7 निरंतर तकनीकी सहायता
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          {/* Col 4: संपर्क */}
+          <div className="space-y-4">
+            <h4 className="text-xl font-extrabold text-[#0c2340]">
+              संपर्क
+            </h4>
+            <div className="space-y-3 text-base font-medium text-slate-600">
+              <a 
+                href={`tel:${CONTACT_INFO.phoneRaw}`}
+                className="flex items-center gap-2.5 hover:text-[#f26522] transition-colors"
+              >
+                <div className="w-8 h-8 rounded-lg bg-orange-50 text-[#f26522] flex items-center justify-center shrink-0">
+                  <HiOutlinePhone className="w-4 h-4" />
                 </div>
-                <span className="text-xs">{t.brand.whatsappChat}: <strong className="text-slate-900">{CONTACT_INFO.phone}</strong></span>
+                <span className="font-bold text-slate-900">{CONTACT_INFO.phone}</span>
               </a>
 
-              <div className="flex items-center gap-2 text-slate-600 text-xs">
-                <div className="w-6 h-6 rounded-md bg-slate-100 border border-slate-200 flex items-center justify-center text-[#0c2340]">
-                  <HiOutlineMapPin className="w-3.5 h-3.5" />
+              <a 
+                href={CONTACT_INFO.whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2.5 hover:text-[#0a8543] transition-colors"
+              >
+                <div className="w-8 h-8 rounded-lg bg-emerald-50 text-[#0a8543] flex items-center justify-center shrink-0">
+                  <FaWhatsapp className="w-4 h-4" />
+                </div>
+                <span>WhatsApp: <strong className="text-slate-900">{CONTACT_INFO.phone}</strong></span>
+              </a>
+
+              <a 
+                href={`mailto:${CONTACT_INFO.email}`}
+                className="flex items-center gap-2.5 hover:text-[#0c2340] transition-colors"
+              >
+                <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
+                  <HiOutlineEnvelope className="w-4 h-4" />
+                </div>
+                <span>{CONTACT_INFO.email}</span>
+              </a>
+
+              <div className="flex items-start gap-2.5 text-sm text-slate-500 pt-1">
+                <div className="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <HiOutlineMapPin className="w-4 h-4" />
                 </div>
                 <span>{CONTACT_INFO.address}</span>
               </div>
             </div>
-
-            {/* Social Icons (DigiCoders Official Channels - opens in new tab) */}
-            <div className="space-y-1.5 pt-1">
-              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
-                {lang === 'hi' ? 'सोशल मीडिया से जुड़ें' : 'Follow DigiCoders'}
-              </span>
-              <div className="flex flex-wrap items-center gap-2">
-                <a 
-                  href={SOCIAL_LINKS.whatsappChannel} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  title="WhatsApp Channel (DigiCoders)" 
-                  className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-[#0a8543] hover:bg-[#0a8543] hover:text-white transition-all shadow-xs hover:scale-105"
-                >
-                  <FaWhatsapp className="w-4 h-4" />
-                </a>
-                <a 
-                  href={SOCIAL_LINKS.instagram} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  title="Instagram (DigiCoders Lucknow)" 
-                  className="w-8 h-8 rounded-lg bg-pink-50 border border-pink-200 flex items-center justify-center text-pink-600 hover:bg-pink-600 hover:text-white transition-all shadow-xs hover:scale-105"
-                >
-                  <FaInstagram className="w-4 h-4" />
-                </a>
-                <a 
-                  href={SOCIAL_LINKS.facebook} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  title="Facebook (DigiCoders Lucknow)" 
-                  className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 hover:bg-blue-600 hover:text-white transition-all shadow-xs hover:scale-105"
-                >
-                  <FaFacebook className="w-4 h-4" />
-                </a>
-                <a 
-                  href={SOCIAL_LINKS.youtube} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  title="YouTube (DigiCoders Lucknow)" 
-                  className="w-8 h-8 rounded-lg bg-red-50 border border-red-200 flex items-center justify-center text-red-600 hover:bg-red-600 hover:text-white transition-all shadow-xs hover:scale-105"
-                >
-                  <FaYoutube className="w-4 h-4" />
-                </a>
-                <a 
-                  href={SOCIAL_LINKS.linkedin} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  title="LinkedIn (DigiCoders Technologies)" 
-                  className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-[#0c2340] hover:bg-[#0c2340] hover:text-white transition-all shadow-xs hover:scale-105"
-                >
-                  <FaLinkedin className="w-4 h-4" />
-                </a>
-              </div>
-            </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="text-[#0c2340] font-black text-xs tracking-wider uppercase mb-3">{t.footer.pagesTitle}</h4>
-            <ul className="space-y-1.5 text-xs font-medium">
-              <li><a href="#home" className="hover:text-[#f26522] transition-colors">{lang === 'hi' ? 'होम' : 'Home'}</a></li>
-              <li><a href="#admin-panel" className="hover:text-[#f26522] transition-colors">{lang === 'hi' ? 'प्रशासनिक हब' : 'Admin Panel'}</a></li>
-              <li><a href="#citizen-app" className="hover:text-[#f26522] transition-colors">{lang === 'hi' ? 'नागरिक ऐप' : 'Citizen App'}</a></li>
-              <li><a href="#modules" className="hover:text-[#f26522] transition-colors">{lang === 'hi' ? '11 मॉड्यूल्स' : '11 Tenant Modules'}</a></li>
-              <li><a href="#hierarchy" className="hover:text-[#f26522] transition-colors">{lang === 'hi' ? '4-स्तरीय पदानुक्रम' : 'Hierarchy'}</a></li>
-              <li><a href="#contact" className="hover:text-[#f26522] transition-colors">{lang === 'hi' ? 'संपर्क व डेमो' : 'Contact & Demo'}</a></li>
-            </ul>
-          </div>
-
-          {/* Core Modules */}
-          <div>
-            <h4 className="text-[#0c2340] font-black text-xs tracking-wider uppercase mb-3">{t.footer.modulesTitle}</h4>
-            <ul className="space-y-1.5 text-xs font-medium">
-              <li><a href="#modules" className="hover:text-[#0a8543] transition-colors">{lang === 'hi' ? 'जन समस्या निवारण' : 'Grievance Redressal'}</a></li>
-              <li><a href="#modules" className="hover:text-[#0a8543] transition-colors">{lang === 'hi' ? 'विकास कार्य रिपोर्ट कार्ड' : 'Public Works Tracker'}</a></li>
-              <li><a href="#citizen-app" className="hover:text-[#0a8543] transition-colors">{lang === 'hi' ? 'पोस्टर स्टूडियो' : 'Dynamic Poster Studio'}</a></li>
-              <li><a href="#citizen-app" className="hover:text-[#0a8543] transition-colors">{lang === 'hi' ? 'डिजिटल कार्यकर्ता आईडी' : 'Digital Worker ID Card'}</a></li>
-              <li><a href="#modules" className="hover:text-[#0a8543] transition-colors">{lang === 'hi' ? 'जनमत सर्वेक्षण' : 'Constituency Polls'}</a></li>
-              <li><a href="#modules" className="hover:text-[#0a8543] transition-colors">{lang === 'hi' ? 'रैली व कार्यक्रम कैलेंडर' : 'Event Calendar'}</a></li>
-              <li><a href="#hierarchy" className="hover:text-[#0a8543] transition-colors">{lang === 'hi' ? '4-स्तरीय पदानुक्रम' : '4-Level Hierarchy'}</a></li>
-            </ul>
-          </div>
-
-          {/* Consultation Box */}
-          <div className="space-y-3">
-            <h4 className="text-[#0c2340] font-black text-xs tracking-wider uppercase mb-3">{t.footer.consultTitle}</h4>
-            
-            <div className="p-3.5 rounded-xl bg-gradient-to-br from-orange-50/70 to-emerald-50/70 border border-orange-200/80 space-y-2">
-              <span className="text-[11px] font-extrabold text-[#0c2340] flex items-center gap-1">
-                <HiOutlineSparkles className="w-3.5 h-3.5 text-[#f26522]" />
-                {lang === 'hi' ? 'तत्काल ऑनबोर्डिंग सहायता' : 'Instant Onboarding Help'}
-              </span>
-              <p className="text-[11px] text-slate-700 leading-snug">
-                {t.footer.consultDesc}
-              </p>
-              <a 
-                href={`tel:${CONTACT_INFO.phoneRaw}`}
-                className="inline-flex items-center gap-1 text-[11px] font-black text-[#f26522] hover:text-[#d95314]"
-              >
-                <span>{t.whyChoose.helplineCall} {CONTACT_INFO.phone}</span>
-              </a>
-            </div>
-          </div>
         </div>
 
-        {/* Bottom copyright */}
-        <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px]">
-          <p>
-            © {new Date().getFullYear()} {brand.name} (Vikas Darpan) — A Product by{' '}
-            <a 
-              href="https://digicoders.in/" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="text-[#0c2340] hover:text-[#f26522] font-black underline decoration-orange-300 hover:decoration-[#f26522] transition-colors inline-flex items-center gap-1"
-            >
-              DigiCoders Technologies (P) Ltd.
-            </a>{' '}
-            | {t.footer.rights}
-          </p>
-          <div className="flex items-center gap-4">
-            <Link to="/privacy" className="hover:text-[#f26522] transition-colors">{t.footer.privacy}</Link>
-            <Link to="/terms" className="hover:text-[#f26522] transition-colors">{t.footer.terms}</Link>
-            <a href={`tel:${CONTACT_INFO.phoneRaw}`} className="text-[#0c2340] font-bold hover:underline">
-              {CONTACT_INFO.phone}
-            </a>
+        {/* Bottom Strip */}
+        <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500 font-medium">
+          <div>
+            © {new Date().getFullYear()} मिशन 2027. सर्वाधिकार सुरक्षित (A Product by DigiCoders Technologies).
+          </div>
+          <div className="flex items-center gap-4 text-xs">
+            <span>गोपनीयता सुरक्षित</span>
+            <span>•</span>
+            <span>Made in India 🇮🇳</span>
           </div>
         </div>
       </div>

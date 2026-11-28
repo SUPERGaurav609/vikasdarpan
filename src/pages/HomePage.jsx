@@ -1,832 +1,1385 @@
 import React, { useState } from 'react';
-import { 
-  HiOutlineSparkles, 
-  HiOutlinePhone, 
-  HiOutlineArrowRight, 
+import {
+  HiOutlineSparkles,
+  HiOutlinePhone,
+  HiOutlineArrowRight,
   HiOutlineShieldCheck,
   HiOutlineCheckCircle,
-  HiOutlineComputerDesktop,
   HiOutlineDevicePhoneMobile,
-  HiOutlineUsers,
+  HiOutlineComputerDesktop,
+  HiOutlineUserGroup,
   HiOutlineMapPin,
   HiOutlineBuildingLibrary,
   HiOutlineUser,
   HiOutlineCheckBadge,
-  HiOutlineCheck
+  HiOutlineCheck,
+  HiOutlineDocumentCheck,
+  HiOutlineChatBubbleLeftRight,
+  HiOutlineWrenchScrewdriver,
+  HiOutlineCalendarDays,
+  HiOutlinePhoto,
+  HiOutlineVideoCamera,
+  HiOutlineNewspaper,
+  HiOutlineBellAlert,
+  HiOutlineLanguage,
+  HiOutlineMagnifyingGlass,
+  HiOutlineArrowDownTray,
+  HiOutlineChevronDown,
+  HiOutlineChevronUp,
+  HiOutlineQrCode,
+  HiOutlineCog6Tooth,
+  HiOutlineShare,
+  HiOutlineGlobeAlt,
+  HiOutlineLockClosed,
+  HiOutlineArrowTopRightOnSquare,
+  HiOutlineQuestionMarkCircle,
+  HiOutlineIdentification,
+  HiOutlineChartBar,
+  HiOutlineInboxStack,
+  HiOutlineFingerPrint,
+  HiOutlineMegaphone
 } from 'react-icons/hi2';
-import { 
-  FaWhatsapp, 
-  FaFacebook, 
-  FaInstagram, 
-  FaYoutube, 
-  FaLinkedin 
+import {
+  FaWhatsapp,
+  FaAndroid,
+  FaGooglePlay,
+  FaApple
 } from 'react-icons/fa';
 import confetti from 'canvas-confetti';
-import { useLanguage } from '../context/LanguageContext';
-import { 
-  CONTACT_INFO, 
-  SOCIAL_LINKS,
-  getBrandInfo,
-  getCoreMetrics, 
-  getTenantModules 
-} from '../data/platformData';
-import PosterStudioInteractive from '../components/PosterStudioInteractive';
-import HierarchyMap from '../components/HierarchyMap';
-import PhoneVideoMockup from '../components/PhoneVideoMockup';
-import LaptopMockup from '../components/LaptopMockup';
-import AppScreensSlider from '../components/AppScreensSlider';
-import { HiOutlineArrowTopRightOnSquare, HiOutlinePlay, HiOutlineArrowDownTray } from 'react-icons/hi2';
-import adminAppApk from '../assets/apks/app-release.apk';
-import citizenAppApk from '../assets/apks/citizen-app-release.apk';
+import { CONTACT_INFO } from '../data/platformData';
+import HeroBannerSlider from '../components/HeroBannerSlider';
 import citizenPromoVideo from '../assets/meadia/citizen-app-promo.mp4';
+import adminPromoVideo from '../assets/meadia/admin-panel-promo.mp4';
+import jantaSamparkImg from '../assets/features/janta-sampark.jpg';
+import digitalCommunityImg from '../assets/features/digital-community.jpg';
+import apniPehchanImg from '../assets/features/apni-pehchan.jpg';
+import kaamKiJaankariImg from '../assets/features/kaam-ki-jaankari.jpg';
+import jantaSamasyaImg from '../assets/features/janta-samasya.jpg';
+import samayKiBachatImg from '../assets/features/samay-ki-bachat.jpg';
+import jarooriSoochanaImg from '../assets/features/jaroori-soochana.jpg';
+import jantaKiRaayImg from '../assets/features/janta-ki-raay.jpg';
+import apniTeamImg from '../assets/features/apni-team.jpg';
+import kaamKaRecordImg from '../assets/features/kaam-ka-record.jpg';
+import gaonWardJaankariImg from '../assets/features/gaon-ward-jaankari.jpg';
+import kahinSeBhiKaamImg from '../assets/features/kahin-se-bhi-kaam.jpg';
+import mission2027BannerImg from '../assets/features/mission-2027-banner.jpg';
 
-// Dynamically load all screenshots from assets folders
-const adminAppImages = import.meta.glob('../assets/admin-app images/*.{jpeg,jpg,png,webp}', { eager: true, query: '?url', import: 'default' });
+// Dynamically load images from assets
 const citizenAppImages = import.meta.glob('../assets/citizen-app images/*.{jpeg,jpg,png,webp}', { eager: true, query: '?url', import: 'default' });
+const adminAppImages = import.meta.glob('../assets/admin-app images/*.{jpeg,jpg,png,webp}', { eager: true, query: '?url', import: 'default' });
+const featureImages = import.meta.glob('../assets/features/*.svg', { eager: true, query: '?url', import: 'default' });
 
-
+const citizenScreenshots = Object.values(citizenAppImages);
+const adminScreenshots = Object.values(adminAppImages);
 
 export default function HomePage({ onOpenDemoModal }) {
-  const { t, lang } = useLanguage();
-  const brand = getBrandInfo(lang);
-  const metrics = getCoreMetrics(lang);
-  const tenantModules = getTenantModules(lang);
+  const [openFaq, setOpenFaq] = useState(null);
 
-  const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    role: lang === 'hi' ? 'विधायक / विधानसभा प्रत्याशी' : 'MLA / Candidate',
-    constituency: '',
-    state: lang === 'hi' ? 'उत्तर प्रदेश' : 'Uttar Pradesh',
-    message: ''
-  });
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setSubmitted(true);
-    confetti({ particleCount: 70, spread: 60 });
-
-    const waText = encodeURIComponent(
-      `*New Inquiry - ${brand.name} Single-Page Contact*\n\n` +
-      `👤 Name: ${formData.name}\n` +
-      `📞 Phone: ${formData.phone}\n` +
-      `🏛️ Role: ${formData.role}\n` +
-      `📍 Constituency: ${formData.constituency}, ${formData.state}\n` +
-      `💬 Message: ${formData.message || 'I am interested in deploying Vikas Darpan for my constituency.'}`
-    );
-    
-    setTimeout(() => {
-      window.open(`https://wa.me/919140967607?text=${waText}`, '_blank');
-    }, 1000);
+  const toggleFaq = (idx) => {
+    setOpenFaq(openFaq === idx ? null : idx);
   };
 
+  const handleScrollTo = (id) => {
+    document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  // Section 2 (Directly after Hero): 12 Citizen App Benefits with Neutral Visual Graphics
+  const citizenBenefits = [
+    {
+      id: 1,
+      title: "जनता से सीधा संपर्क",
+      desc: "लोगों को आपसे सीधे जुड़ने का आसान माध्यम मिलेगा।",
+      icon: <HiOutlinePhone className="w-10 h-10 text-[#f26522]" />,
+      svgBg: "from-orange-500/10 via-amber-500/5 to-transparent",
+      graphicType: "connect"
+    },
+    {
+      id: 2,
+      title: "अपना डिजिटल समुदाय",
+      desc: "अपने क्षेत्र के नागरिकों, सदस्यों और स्वयंसेवकों को एक ही जगह जोड़ें।",
+      icon: <HiOutlineUserGroup className="w-10 h-10 text-[#0c2340]" />,
+      svgBg: "from-blue-500/10 via-indigo-500/5 to-transparent",
+      graphicType: "network"
+    },
+    {
+      id: 3,
+      title: "अपनी अलग पहचान",
+      desc: "अपने नाम, फोटो और लोगो के साथ अपना मोबाइल ऐप बनवाएं।",
+      icon: <HiOutlineSparkles className="w-10 h-10 text-[#0a8543]" />,
+      svgBg: "from-emerald-500/10 via-teal-500/5 to-transparent",
+      graphicType: "branding"
+    },
+    {
+      id: 4,
+      title: "अपने काम की जानकारी",
+      desc: "अपने द्वारा किए गए विकास कार्यों की जानकारी जनता तक पहुंचाएं।",
+      icon: <HiOutlineWrenchScrewdriver className="w-10 h-10 text-sky-600" />,
+      svgBg: "from-sky-500/10 via-cyan-500/5 to-transparent",
+      graphicType: "work"
+    },
+    {
+      id: 5,
+      title: "जनता की समस्याएं जानें",
+      desc: "लोगों की समस्याएं सीधे ऐप पर प्राप्त करें।",
+      icon: <HiOutlineChatBubbleLeftRight className="w-10 h-10 text-amber-500" />,
+      svgBg: "from-amber-500/10 via-yellow-500/5 to-transparent",
+      graphicType: "issue"
+    },
+    {
+      id: 6,
+      title: "समय की बचत",
+      desc: "अलग-अलग जगह जानकारी रखने की जरूरत कम होगी।",
+      icon: <HiOutlineCheckBadge className="w-10 h-10 text-emerald-600" />,
+      svgBg: "from-emerald-500/10 via-green-500/5 to-transparent",
+      graphicType: "time"
+    },
+    {
+      id: 7,
+      title: "जरूरी सूचना पहुंचाएं",
+      desc: "महत्वपूर्ण जानकारी सीधे ऐप से साझा करें।",
+      icon: <HiOutlineBellAlert className="w-10 h-10 text-rose-500" />,
+      svgBg: "from-rose-500/10 via-pink-500/5 to-transparent",
+      graphicType: "alert"
+    },
+    {
+      id: 8,
+      title: "जनता की राय जानें",
+      desc: "लोगों के सुझाव और उनकी जरूरतों को समझें।",
+      icon: <HiOutlineCheckCircle className="w-10 h-10 text-indigo-500" />,
+      svgBg: "from-indigo-500/10 via-violet-500/5 to-transparent",
+      graphicType: "poll"
+    },
+    {
+      id: 9,
+      title: "अपनी टीम संभालें",
+      desc: "सदस्यों, स्वयंसेवकों और टीम की जानकारी एक जगह रखें।",
+      icon: <HiOutlineUser className="w-10 h-10 text-teal-600" />,
+      svgBg: "from-teal-500/10 via-emerald-500/5 to-transparent",
+      graphicType: "team"
+    },
+    {
+      id: 10,
+      title: "काम का पूरा रिकॉर्ड",
+      desc: "अपने क्षेत्र के विकास कार्यों और सार्वजनिक गतिविधियों का रिकॉर्ड रखें।",
+      icon: <HiOutlineDocumentCheck className="w-10 h-10 text-blue-600" />,
+      svgBg: "from-blue-500/10 via-sky-500/5 to-transparent",
+      graphicType: "record"
+    },
+    {
+      id: 11,
+      title: "गांव और वार्ड की जानकारी",
+      desc: "गांव, वार्ड, पंचायत और ब्लॉक के अनुसार जानकारी देखें।",
+      icon: <HiOutlineMapPin className="w-10 h-10 text-orange-600" />,
+      svgBg: "from-orange-500/10 via-amber-500/5 to-transparent",
+      graphicType: "map"
+    },
+    {
+      id: 12,
+      title: "कहीं से भी काम संभालें",
+      desc: "मोबाइल या कंप्यूटर से अपने प्लेटफॉर्म का प्रबंधन करें।",
+      icon: <HiOutlineComputerDesktop className="w-10 h-10 text-[#0c2340]" />,
+      svgBg: "from-slate-500/10 via-slate-400/5 to-transparent",
+      graphicType: "cloud"
+    }
+  ];
+
+  // Section: 20 Complete Citizen App Features with Neutral Theme Images (No Political Faces/Logos)
+  const citizenFeatures = [
+    {
+      num: 1,
+      title: "आसान रजिस्ट्रेशन",
+      desc: "मोबाइल नंबर और OTP से आसानी से ऐप पर जुड़ें।",
+      icon: <HiOutlineDevicePhoneMobile className="w-8 h-8 text-[#f26522]" />,
+      tag: "सुरक्षित लॉगिन",
+      uiPreview: "📱 OTP Verification • Zero Password Hassle"
+    },
+    {
+      num: 2,
+      title: "आपका परिचय",
+      desc: "आपके बारे में, आपके अनुभव और आपके कार्यों की जानकारी देखें।",
+      icon: <HiOutlineUser className="w-8 h-8 text-[#0c2340]" />,
+      tag: "डिजिटल प्रोफाइल",
+      uiPreview: "👤 विज़न, संदेश एवं सामाजिक उपलब्धियां"
+    },
+    {
+      num: 3,
+      title: "ऑनलाइन सदस्यता",
+      desc: "घर बैठे सदस्यता के लिए आवेदन करें।",
+      icon: <HiOutlineUserGroup className="w-8 h-8 text-[#0a8543]" />,
+      tag: "सदस्य अभियान",
+      uiPreview: "📝 डिजिटल सदस्यता फॉर्म एवं ऑटो वेरिफिकेशन"
+    },
+    {
+      num: 4,
+      title: "डिजिटल पहचान पत्र",
+      desc: "सदस्यता मंजूर होने के बाद अपना डिजिटल पहचान पत्र प्राप्त करें।",
+      icon: <HiOutlineIdentification className="w-8 h-8 text-sky-600" />,
+      tag: "आईडी कार्ड",
+      uiPreview: "🪪 QR कोड युक्त डिजिटल मेंबरशिप कार्ड"
+    },
+    {
+      num: 5,
+      title: "जन समस्या",
+      desc: "अपनी समस्या फोटो और जानकारी के साथ भेजें।",
+      icon: <HiOutlineChatBubbleLeftRight className="w-8 h-8 text-amber-500" />,
+      tag: "शिकायत दर्ज",
+      uiPreview: "📸 फोटो अपलोड + लोकेशन टैग + विवरण"
+    },
+    {
+      num: 6,
+      title: "समस्या की स्थिति",
+      desc: "देखें कि आपकी समस्या पर काम शुरू हुआ है या उसका समाधान हो गया है।",
+      icon: <HiOutlineCheckBadge className="w-8 h-8 text-emerald-600" />,
+      tag: "लाइव ट्रैकिंग",
+      uiPreview: "⏳ लंबित ➔ ⚙️ प्रगति पर ➔ ✅ निस्तारित"
+    },
+    {
+      num: 7,
+      title: "विकास कार्य",
+      desc: "अपने क्षेत्र में चल रहे और पूरे हो चुके विकास कार्य देखें।",
+      icon: <HiOutlineWrenchScrewdriver className="w-8 h-8 text-orange-500" />,
+      tag: "विकास ट्रैकर",
+      uiPreview: "🏗️ स्वीकृत बजट, कार्य प्रगति व फोटो विवरण"
+    },
+    {
+      num: 8,
+      title: "मेरे क्षेत्र के काम",
+      desc: "अपने गांव, वार्ड और पंचायत के विकास कार्यों की जानकारी प्राप्त करें।",
+      icon: <HiOutlineMapPin className="w-8 h-8 text-blue-600" />,
+      tag: "स्थानीय सूची",
+      uiPreview: "📍 ब्लॉक, ग्राम पंचायत व वार्ड अनुसार फिल्टर"
+    },
+    {
+      num: 9,
+      title: "कार्यक्रम",
+      desc: "आने वाले कार्यक्रमों और बैठकों की जानकारी देखें।",
+      icon: <HiOutlineCalendarDays className="w-8 h-8 text-purple-600" />,
+      tag: "जनसंपर्क कैलेंडर",
+      uiPreview: "📅 बैठक, जनसंवाद व जनसभा का समय व स्थल"
+    },
+    {
+      num: 10,
+      title: "कार्यक्रम में शामिल हों",
+      desc: "कार्यक्रम की जानकारी देखें और शामिल होने की पुष्टि करें।",
+      icon: <HiOutlineCheckCircle className="w-8 h-8 text-teal-600" />,
+      tag: "उपस्थिति पुष्टि",
+      uiPreview: "✅ RSVP पुष्टि + रिमाइंडर नोटिफिकेशन"
+    },
+    {
+      num: 11,
+      title: "जनता की राय",
+      desc: "अलग-अलग विषयों पर अपनी राय और सुझाव दें।",
+      icon: <HiOutlineDocumentCheck className="w-8 h-8 text-indigo-500" />,
+      tag: "पब्लिक पोल",
+      uiPreview: "📊 1-क्लिक वोटिंग एवं जनभावना विश्लेषण"
+    },
+    {
+      num: 12,
+      title: "संकल्प पत्र",
+      desc: "योजनाओं और संकल्प पत्र की जानकारी देखें और डाउनलोड करें।",
+      icon: <HiOutlineShieldCheck className="w-8 h-8 text-rose-500" />,
+      tag: "विजन डॉक्यूमेंट",
+      uiPreview: "📄 पीडीएफ डाउनलोड + प्रमुख संकल्प सूची"
+    },
+    {
+      num: 13,
+      title: "फोटो गैलरी",
+      desc: "कार्यक्रमों और विकास कार्यों की फोटो देखें।",
+      icon: <HiOutlinePhoto className="w-8 h-8 text-cyan-600" />,
+      tag: "एचडी फोटो",
+      uiPreview: "🖼️ कार्यक्रमों व निरीक्षण की हाई-क्वालिटी फोटो"
+    },
+    {
+      num: 14,
+      title: "वीडियो गैलरी",
+      desc: "महत्वपूर्ण कार्यक्रमों और गतिविधियों के वीडियो देखें।",
+      icon: <HiOutlineVideoCamera className="w-8 h-8 text-amber-600" />,
+      tag: "वीडियो हब",
+      uiPreview: "🎥 जनसंवाद व भाषणों के सीधे वीडियो"
+    },
+    {
+      num: 15,
+      title: "अपना पोस्टर बनाएं",
+      desc: "उपलब्ध डिजाइन में अपना नाम और फोटो लगाकर पोस्टर बनाएं।",
+      icon: <HiOutlineSparkles className="w-8 h-8 text-[#f26522]" />,
+      tag: "पोस्टर स्टूडियो",
+      uiPreview: "🎨 त्योहार व बधाई पोस्टर सीधे WhatsApp पर शेयर"
+    },
+    {
+      num: 16,
+      title: "नई खबरें",
+      desc: "अपने क्षेत्र की जरूरी खबरें और जानकारी प्राप्त करें।",
+      icon: <HiOutlineNewspaper className="w-8 h-8 text-slate-700" />,
+      tag: "समाचार बुलेटिन",
+      uiPreview: "📰 स्थानीय प्रेस विज्ञप्ति एवं दैनिक अपडेट्स"
+    },
+    {
+      num: 17,
+      title: "मोबाइल पर सूचना",
+      desc: "महत्वपूर्ण सूचनाएं और घोषणाएं मोबाइल पर प्राप्त करें।",
+      icon: <HiOutlineBellAlert className="w-8 h-8 text-emerald-600" />,
+      tag: "पुश नोटिफिकेशन",
+      uiPreview: "🔔 सीधे मोबाइल स्क्रीन पर जरूरी संदेश"
+    },
+    {
+      num: 18,
+      title: "अपनी जानकारी बदलें",
+      desc: "अपने प्रोफाइल की जानकारी आसानी से अपडेट करें।",
+      icon: <HiOutlineCog6Tooth className="w-8 h-8 text-[#0c2340]" />,
+      tag: "प्रोफाइल सेटिंग",
+      uiPreview: "⚙️ नाम, पता, वार्ड व मोबाइल नंबर संपादन"
+    },
+    {
+      num: 19,
+      title: "अपनी भाषा चुनें",
+      desc: "उपलब्ध भाषाओं में अपनी पसंद की भाषा चुनें।",
+      icon: <HiOutlineLanguage className="w-8 h-8 text-blue-500" />,
+      tag: "बहुभाषी",
+      uiPreview: "🌐 हिंदी व अन्य क्षेत्रीय भाषाओं का समर्थन"
+    },
+    {
+      num: 20,
+      title: "जानकारी खोजें",
+      desc: "ऐप में खबरें, कार्यक्रम और विकास कार्य आसानी से खोजें।",
+      icon: <HiOutlineMagnifyingGlass className="w-8 h-8 text-[#0a8543]" />,
+      tag: "स्मार्ट सर्च",
+      uiPreview: "🔍 कीवर्ड द्वारा किसी भी कार्य या खबर की खोज"
+    }
+  ];
+
+  // Admin Features (22 items with rich icons, tags and color styles)
+  const adminFeatures = [
+    { num: 1, title: "पूरा रिकॉर्ड एक जगह", desc: "नागरिकों, सदस्यों, स्वयंसेवकों और कार्यक्रमों की पूरी जानकारी केंद्रीकृत देखें।", icon: <HiOutlineChartBar className="w-6 h-6 text-orange-500" />, tag: "कंट्रोल डैशबोर्ड", color: "from-orange-500/10 to-transparent" },
+    { num: 2, title: "नागरिकों का प्रबंधन", desc: "ऐप से जुड़े सभी नागरिकों की प्रोफाइल, क्षेत्र व संपर्क सूची संभालें।", icon: <HiOutlineUser className="w-6 h-6 text-blue-600" />, tag: "नागरिक डेटा", color: "from-blue-500/10 to-transparent" },
+    { num: 3, title: "सदस्यता प्रबंधन", desc: "ऑनलाइन सदस्यता के नए आवेदन जांचें, स्वीकृत करें व डिजिटल आईडी बनाएं।", icon: <HiOutlineUserGroup className="w-6 h-6 text-emerald-600" />, tag: "मेम्बरशिप", color: "from-emerald-500/10 to-transparent" },
+    { num: 4, title: "स्वयंसेवक प्रबंधन", desc: "सक्रिय स्वयंसेवकों का रिकॉर्ड, बूथ जिम्मेदारियां व कार्यभार संभालें।", icon: <HiOutlineShieldCheck className="w-6 h-6 text-teal-600" />, tag: "कार्यकर्ता विंग", color: "from-teal-500/10 to-transparent" },
+    { num: 5, title: "जन समस्या प्रबंधन", desc: "जनता की आई समस्याओं को देखें और संबंधित वार्ड टीम को तुरंत सौंपें।", icon: <HiOutlineChatBubbleLeftRight className="w-6 h-6 text-amber-500" />, tag: "शिकायत SLA", color: "from-amber-500/10 to-transparent" },
+    { num: 6, title: "विकास कार्य प्रबंधन", desc: "नए, चल रहे और पूरे हो चुके विकास कार्यों की फोटो व बजट विवरण डालें।", icon: <HiOutlineWrenchScrewdriver className="w-6 h-6 text-rose-500" />, tag: "विकास ट्रैकर", color: "from-rose-500/10 to-transparent" },
+    { num: 7, title: "कार्यक्रम प्रबंधन", desc: "आगामी जनसंवाद, बैठकें बनाएं और उनकी सूचना ऐप पर लाइव दिखाएं।", icon: <HiOutlineCalendarDays className="w-6 h-6 text-purple-600" />, tag: "इवेंट कैलेंडर", color: "from-purple-500/10 to-transparent" },
+    { num: 8, title: "जनता की राय (सर्वे)", desc: "डिजिटल सर्वे व पब्लिक पोल बनाएं और सटीक जनभावना रिपोर्ट देखें।", icon: <HiOutlineDocumentCheck className="w-6 h-6 text-indigo-500" />, tag: "पब्लिक पोल", color: "from-indigo-500/10 to-transparent" },
+    { num: 9, title: "खबरें और प्रेस रिलीज", desc: "दैनिक गतिविधियां, प्रेस विज्ञप्ति और जरूरी समाचार तुरंत प्रकाशित करें।", icon: <HiOutlineNewspaper className="w-6 h-6 text-sky-600" />, tag: "न्यूज पब्लिश", color: "from-sky-500/10 to-transparent" },
+    { num: 10, title: "फोटो और वीडियो गैलरी", desc: "कार्यों एवं जनसंपर्क कार्यक्रमों की एचडी तस्वीरें व वीडियो क्लिप्स अपलोड करें।", icon: <HiOutlinePhoto className="w-6 h-6 text-cyan-600" />, tag: "मीडिया हब", color: "from-cyan-500/10 to-transparent" },
+    { num: 11, title: "संकल्प पत्र व विजन", desc: "क्षेत्रीय विकास का संकल्प पत्र व योजना दस्तावेज नागरिकों के लिए जोड़ें।", icon: <HiOutlineBuildingLibrary className="w-6 h-6 text-emerald-600" />, tag: "संकल्प डॉक्यूमेंट", color: "from-emerald-500/10 to-transparent" },
+    { num: 12, title: "पोस्टर व शुभकामना मेकर", desc: "त्योहारों व विशेष अवसरों के लिए ऑटोमेटेड ब्रांडेड पोस्टर उपलब्ध कराएं।", icon: <HiOutlineSparkles className="w-6 h-6 text-amber-500" />, tag: "डिजिटल ब्रांडिंग", color: "from-amber-500/10 to-transparent" },
+    { num: 13, title: "ऐप मुख्य बैनर बदलें", desc: "मोबाइल ऐप की होम स्क्रीन पर दिखने वाले आकर्षक बैनर 1 क्लिक में बदलें।", icon: <HiOutlineDevicePhoneMobile className="w-6 h-6 text-blue-500" />, tag: "होम स्लाइडर", color: "from-blue-500/10 to-transparent" },
+    { num: 14, title: "पुश नोटिफिकेशन व अलर्ट", desc: "सभी नागरिकों के फोन पर महत्वपूर्ण संदेश व सूचनाएं सीधे भेजें।", icon: <HiOutlineBellAlert className="w-6 h-6 text-orange-600" />, tag: "डायरेक्ट ब्रॉडकास्ट", color: "from-orange-500/10 to-transparent" },
+    { num: 15, title: "क्षेत्र प्रबंधन (बूथ/वार्ड)", desc: "ब्लॉक, ग्राम पंचायत, गांव और वार्ड अनुसार पूरा प्रशासनिक ढांचा बनाएं।", icon: <HiOutlineMapPin className="w-6 h-6 text-rose-600" />, tag: "क्षेत्रीय मैपिंग", color: "from-rose-500/10 to-transparent" },
+    { num: 16, title: "टीम प्रबंधन व रोल्स", desc: "कोर टीम और कार्यकर्ताओं को अलग-अलग जिम्मेदारियां और एक्सेस अधिकार दें।", icon: <HiOutlineLockClosed className="w-6 h-6 text-indigo-600" />, tag: "रोल्स व परमिशन", color: "from-indigo-500/10 to-transparent" },
+    { num: 17, title: "एनालिटिक्स व रिपोर्ट", desc: "सदस्यता वृद्धि, समस्या समाधान दर और जनसहभागिता का विस्तृत ग्राफ देखें।", icon: <HiOutlineChartBar className="w-6 h-6 text-teal-600" />, tag: "लाइव ग्राफ", color: "from-teal-500/10 to-transparent" },
+    { num: 18, title: "डेटा एक्सपोर्ट (Excel/CSV)", desc: "मतदाता सूची, सदस्य डेटा और शिकायत रिकॉर्ड 1-क्लिक में सुरक्षित डाउनलोड करें।", icon: <HiOutlineArrowDownTray className="w-6 h-6 text-blue-600" />, tag: "डेटा एक्सपोर्ट", color: "from-blue-500/10 to-transparent" },
+    { num: 19, title: "ऐप का रंग व थीम बदलें", desc: "ऐप की थीम का रंग, हेडर लोगो, नाम और फ़ॉन्ट अपनी पसंद से सेट करें।", icon: <HiOutlineCog6Tooth className="w-6 h-6 text-purple-600" />, tag: "व्हाइट लेबल", color: "from-purple-500/10 to-transparent" },
+    { num: 20, title: "सुविधाएं चालू या बंद करें", desc: "आवश्यकतानुसार ऐप के किसी भी मॉड्यूल को कभी भी ऑन या ऑफ करें।", icon: <HiOutlineCheckBadge className="w-6 h-6 text-emerald-600" />, tag: "मॉड्यूल कंट्रोल", color: "from-emerald-500/10 to-transparent" },
+    { num: 21, title: "कस्टम रजिस्ट्रेशन फॉर्म", desc: "नागरिकों और कार्यकर्ताओं के फॉर्म में मनचाहे नए सवाल या फ़ील्ड जोड़ें।", icon: <HiOutlineInboxStack className="w-6 h-6 text-amber-600" />, tag: "फॉर्म बिल्डर", color: "from-amber-500/10 to-transparent" },
+    { num: 22, title: "नियम, सुरक्षा व गोपनीयता", desc: "डेटा एन्क्रिप्शन, नियम एवं शर्तें और प्राइवेसी पॉलिसी को नियंत्रित रखें।", icon: <HiOutlineShieldCheck className="w-6 h-6 text-slate-700" />, tag: "सुरक्षा अनुपालन", color: "from-slate-500/10 to-transparent" }
+  ];
+
+  // Admin Benefits (8 items)
+  const adminBenefits = [
+    { title: "सारी जानकारी एक जगह", desc: "नागरिकों, विकास कार्यों और कार्यकर्ताओं का केंद्रीकृत रिकॉर्ड।" },
+    { title: "टीम का आसान प्रबंधन", desc: "अपनी कोर टीम और स्वयंसेवकों को काम और अधिकार सौंपें।" },
+    { title: "समय और मेहनत की बचत", desc: "कागजी झंझट खत्म, सारा प्रबंधन मोबाइल और लैपटॉप से।" },
+    { title: "समस्याओं की स्थिति की जानकारी", desc: "कौन सी समस्या हल हुई और किस पर काम जारी है, तुरंत जानें।" },
+    { title: "विकास कार्यों का पूरा रिकॉर्ड", desc: "फोटो, बजट और स्थिति के साथ पूरा ब्यौरा सुरक्षित रखें।" },
+    { title: "कार्यक्रमों का आसान प्रबंधन", desc: "बैठकों और जनसंपर्क कार्यक्रमों का सुगम आयोजन।" },
+    { title: "जरूरी रिपोर्ट तुरंत देखें", desc: "दैनिक, साप्ताहिक और मासिक प्रगति का स्पष्ट अवलोकन।" },
+    { title: "कहीं से भी ऐप संभालें", desc: "कार्यालय में हों या क्षेत्र में, सुरक्षित क्लाउड एडमिन पैनल।" }
+  ];
+
+  // FAQs
+  const faqs = [
+    {
+      q: "क्या ऐप मेरे नाम से बन सकता है?",
+      a: "हां, ऐप को आपके नाम, फोटो, लोगो और जरूरत के अनुसार पूरी तरह से कस्टमाइज करके तैयार किया जा सकता है।"
+    },
+    {
+      q: "क्या लोग मोबाइल नंबर से जुड़ सकते हैं?",
+      a: "हां, नागरिक अपने मोबाइल नंबर और त्वरित OTP के माध्यम से बड़ी आसानी से ऐप पर जुड़ सकते हैं।"
+    },
+    {
+      q: "क्या मैं अपने विकास कार्य दिखा सकता हूं?",
+      a: "हां, आप अपने द्वारा कराए गए सभी विकास कार्यों की फोटो, पूरा विवरण, लागत और स्थिति ऐप पर जनता को दिखा सकते हैं।"
+    },
+    {
+      q: "क्या जनता अपनी समस्या भेज सकती है?",
+      a: "हां, नागरिक ऐप के माध्यम से अपनी समस्या फोटो और विवरण के साथ भेज सकते हैं और बाद में उसकी स्थिति भी ट्रैक कर सकते हैं।"
+    },
+    {
+      q: "क्या मैं अपनी टीम को ऐप संभालने का काम दे सकता हूं?",
+      a: "हां, एडमिन पैनल से आप अपनी टीम के सदस्यों को अलग-अलग जिम्मेदारियां और एक्सेस अधिकार (Roles & Permissions) दे सकते हैं।"
+    },
+    {
+      q: "क्या ऐप की सुविधाएं बदली जा सकती हैं?",
+      a: "बिल्कुल, उपलब्ध सभी सुविधाओं को आप अपनी सुविधा और आवश्यकता अनुसार कभी भी चालू या बंद कर सकते हैं।"
+    },
+    {
+      q: "क्या पहले डेमो देख सकते हैं?",
+      a: "हां, आप मोबाइल ऐप और एडमिन पैनल दोनों का लाइव डेमो निशुल्क देख और चलाकर परख सकते हैं।"
+    },
+    {
+      q: "ऐप बनवाने का खर्च कितना होगा?",
+      a: "खर्च आपकी आवश्यकता, क्षेत्र के विस्तार और चुनी गई सुविधाओं के अनुसार तय होता है। विस्तृत जानकारी के लिए हमारी टीम से संपर्क करें।"
+    }
+  ];
+
   return (
-    <div className="space-y-16 sm:space-y-20 pb-16 bg-slate-50">
-      
-      {/* 1. HERO & BRAND OVERVIEW SECTION - ULTRA PREMIUM DARK BANNER */}
-      <section id="home" className="scroll-mt-24 relative overflow-hidden bg-gradient-to-br from-[#061816] via-[#08221f] to-[#040f0e] text-white border-b border-teal-900/50 pt-10 pb-14 sm:pt-14 sm:pb-18">
-        
-        {/* Subtle background glow rings & architectural grid lines */}
-        <div className="absolute inset-0 bg-[radial-gradient(#14b8a6_1px,transparent_1px)] [background-size:24px_24px] opacity-10 pointer-events-none"></div>
-        <div className="absolute -top-24 -left-24 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute top-1/2 -right-24 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div className="space-y-16 sm:space-y-24 pb-20 bg-slate-50 text-slate-800">
+
+      {/* ========================================================
+          1. MAIN HERO SECTION WITH DUAL DEVICE PREVIEW (LAPTOP + PHONE)
+      ======================================================== */}
+      <section id="home" className="relative overflow-hidden bg-gradient-to-br from-[#0c2340] via-[#102e52] to-[#06162a] text-white pt-5 pb-16 sm:pt-6 sm:pb-20 border-b border-slate-700/50">
+        <div className="absolute inset-0 bg-[radial-gradient(#f26522_1px,transparent_1px)] [background-size:28px_28px] opacity-10 pointer-events-none"></div>
+        <div className="absolute -top-24 -left-24 w-96 h-96 bg-[#f26522]/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="absolute top-1/2 -right-24 w-96 h-96 bg-[#0a8543]/15 rounded-full blur-3xl pointer-events-none"></div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            
-            {/* Left Column: Heading, Slogan, CTAs and Live Demo Card */}
-            <div className="lg:col-span-6 space-y-5 text-left">
-              
-              {/* Top Pill Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-emerald-400 text-xs font-bold tracking-wide shadow-xs">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>{lang === 'hi' ? 'ऑल-इन-वन डिजिटल गवर्नेंस एवं चुनाव प्रबंधन' : 'All-in-One ERP for Modern Constituency Management'}</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+
+            {/* Left Column: Heading, Slogans & CTAs */}
+            <div className="lg:col-span-5 space-y-4 text-left">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-amber-300 font-bold text-xs sm:text-sm">
+                <HiOutlineSparkles className="w-4 h-4 text-[#f26522]" />
+                <span>डिजिटल जनसंपर्क एवं कम्युनिटी प्लेटफॉर्म</span>
               </div>
 
-              {/* Main Headline with Prominent Vikas Darpan Brand Name */}
-              <div className="space-y-1">
-                <div className="text-sm font-extrabold text-amber-400 uppercase tracking-widest flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-orange-500"></span>
-                  <span>{lang === 'hi' ? 'विकास दर्पण डिजिटल मंच' : 'Vikas Darpan Digital Ecosystem'}</span>
-                </div>
-                <h1 className="font-heading font-black text-3xl sm:text-4xl lg:text-[46px] tracking-tight text-white leading-[1.15]">
-                  {lang === 'hi' ? (
-                    <>
-                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-300 to-emerald-400">
-                        विकास दर्पण
-                      </span> <br />
-                      आपकी आवाज़ | बेहतर कल की ओर — <br />
-                      <span className="text-orange-400 font-extrabold">
-                        काम भी, जनता का भरोसा भी
-                      </span>
-                    </>
-                  ) : (
-                    <>
-                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-300 to-emerald-400">
-                        Vikas Darpan
-                      </span> <br />
-                      Aapki Awaaz | Better Tomorrow — <br />
-                      <span className="text-emerald-400 font-extrabold">
-                        Kaam Bhi, Janta Ka Bharosa Bhi
-                      </span>
-                    </>
-                  )}
-                </h1>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
+                मिशन 2027
+              </h1>
+
+              <div className="text-xl sm:text-2xl md:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-300 to-emerald-400">
+                नेतृत्व आपका, तकनीक हमारी।
               </div>
 
-              {/* Subtitle Description focused entirely on Vikas Darpan */}
-              <p className="text-xs sm:text-sm text-slate-300 max-w-xl leading-relaxed font-normal">
-                {lang === 'hi'
-                  ? 'विकास दर्पण जनप्रतिनिधियों, विधायकों, सांसदों, प्रत्याशियों और राजनीतिक दलों के लिए एक संपूर्ण डिजिटल जन-संवाद एवं सुशासन प्रबंधन प्रणाली है। यह जन समस्या निवारण, विकास कार्य ट्रैकिंग, डिजिटल कार्यकर्ता आईडी और ऑटोमेटेड पोस्टर स्टूडियो को एक क्लिक में सक्षम बनाता है।'
-                  : 'Vikas Darpan is a dedicated political and governance SaaS platform empowering MLAs, MPs, Candidates, and Parties with real-time grievance redressal, public works tracking, verified cadre management, and viral poster generation.'}
+              <div className="text-base sm:text-lg md:text-xl font-bold text-slate-100">
+                जनता से सीधा जुड़ाव, डिजिटल नेतृत्व की नई शुरुआत।
+              </div>
+
+              <div className="inline-block px-3 py-1 rounded-lg bg-white/10 backdrop-blur-md border border-white/20 text-amber-300 font-semibold text-xs tracking-wide">
+                Your Leadership. Your Community. Your Digital Platform.
+              </div>
+
+              <p className="text-sm sm:text-base text-slate-200 font-medium leading-relaxed max-w-xl">
+                अब अपने क्षेत्र के लोगों से जुड़ना हुआ आसान। अपने नाम का मोबाइल ऐप बनवाएं, जनता की समस्याएं सुनें, अपने विकास कार्य दिखाएं और संपूर्ण एडमिन पैनल से सारी जानकारी एक ही जगह संभालें।
               </p>
 
-              {/* Action Buttons Row */}
-              <div className="pt-1 flex flex-wrap items-center gap-3">
+              {/* Action Buttons */}
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
                   onClick={onOpenDemoModal}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-slate-950 bg-gradient-to-r from-orange-400 to-amber-500 hover:from-orange-500 hover:to-amber-600 shadow-lg shadow-orange-500/25 transition-all hover:scale-102 active:scale-98 cursor-pointer"
+                  className="px-5 py-3 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-sm sm:text-base shadow-lg hover:shadow-orange-500/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 cursor-pointer"
                 >
-                  <span>{lang === 'hi' ? 'डेमो का अनुरोध करें' : 'Request a Demo'}</span>
-                  <HiOutlineArrowRight className="w-4 h-4" />
+                  <HiOutlineDevicePhoneMobile className="w-5 h-5" />
+                  <span>अपना ऐप बनवाएं</span>
                 </button>
 
-                <a
-                  href="#admin-panel"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-white/10 hover:bg-white/15 border border-white/20 transition-all hover:scale-102"
+                <button
+                  onClick={onOpenDemoModal}
+                  className="px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-[#0c2340] font-extrabold text-sm sm:text-base shadow-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 cursor-pointer"
                 >
-                  <HiOutlinePlay className="w-4 h-4 text-emerald-400" />
-                  <span>{lang === 'hi' ? 'डेमो वीडियो देखें' : 'Watch Demo'}</span>
-                </a>
+                  <HiOutlineSparkles className="w-5 h-5 text-[#f26522]" />
+                  <span>फ्री डेमो बुक करें</span>
+                </button>
 
-                <a
-                  href={adminAppApk}
-                  download="VikasDarpan-AdminApp.apk"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-xs sm:text-sm text-emerald-300 bg-emerald-950/70 hover:bg-emerald-900/70 border border-emerald-500/50 shadow-md shadow-emerald-950/40 transition-all hover:scale-102"
+                <button
+                  onClick={() => handleScrollTo('#live-demo')}
+                  className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm sm:text-base border border-white/20 transition-all flex items-center gap-2 cursor-pointer"
                 >
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                  <HiOutlineArrowDownTray className="w-4 h-4 text-emerald-400" />
-                  <span>{lang === 'hi' ? 'लाइव एडमिन ऐप (APK)' : 'Live Admin App (APK)'}</span>
-                  <HiOutlineArrowTopRightOnSquare className="w-3.5 h-3.5 text-emerald-400 opacity-75" />
-                </a>
+                  <HiOutlineGlobeAlt className="w-5 h-5 text-emerald-400" />
+                  <span>लाइव ऐप देखें</span>
+                </button>
               </div>
 
-              {/* Demo Credentials Box */}
-              <div className="p-3.5 rounded-xl bg-slate-900/90 border border-teal-700/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-inner backdrop-blur-xs">
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-teal-900/80 border border-teal-600/60 flex items-center justify-center text-teal-300 shrink-0">
-                    <HiOutlineBuildingLibrary className="w-5 h-5" />
-                  </div>
-                  <div className="text-xs">
-                    <div className="font-bold text-white flex items-center gap-1.5">
-                      <span>{lang === 'hi' ? 'लाइव एडमिन ऐप क्रेडेंशियल्स:' : 'Live Admin App Credentials:'}</span>
-                      <span className="text-amber-400 font-extrabold">Vikas Darpan Admin</span>
-                    </div>
-                    <div className="text-slate-300 text-[11px] font-mono mt-0.5 flex flex-wrap items-center gap-x-2">
-                      <span>User: <strong className="text-emerald-400 bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-800/60">admin@testing.com</strong></span>
-                      <span>Pass: <strong className="text-emerald-400 bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-800/60">123456</strong></span>
-                    </div>
-                  </div>
+              {/* Quick Feature Badges */}
+              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-xs text-slate-300 font-medium">
+                <div className="flex items-center gap-1.5">
+                  <HiOutlineCheckBadge className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>100% कस्टमाइजेबल</span>
                 </div>
-
-                <a
-                  href={adminAppApk}
-                  download="VikasDarpan-AdminApp.apk"
-                  className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs inline-flex items-center justify-center gap-1.5 transition-all shadow-md hover:scale-102 cursor-pointer shrink-0"
-                >
-                  <HiOutlineArrowDownTray className="w-3.5 h-3.5 text-slate-950 stroke-[2.5]" />
-                  <span>{lang === 'hi' ? 'डाउनलोड ऐप' : 'Download APK'}</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Right Column: Compact Phone Screen Video Mockup */}
-            <div className="lg:col-span-6 flex justify-center lg:justify-end py-2">
-              <PhoneVideoMockup 
-                badge={lang === 'hi' ? "⚡ लाइव एडमिन व PWA मोबाइल डेमो" : "⚡ Live Admin & Citizen App Demo"} 
-              />
-            </div>
-
-          </div>
-
-          {/* Bottom KPI Metrics Bar */}
-          <div className="mt-12 pt-8 border-t border-slate-800/80 grid grid-cols-2 md:grid-cols-4 gap-6">
-            <div>
-              <div className="font-heading font-black text-2xl sm:text-3xl text-orange-400">500+</div>
-              <div className="text-xs text-slate-300 font-medium mt-0.5">{lang === 'hi' ? 'विधानसभा व नेता जुड़े' : 'Constituencies & Leaders'}</div>
-            </div>
-
-            <div>
-              <div className="font-heading font-black text-2xl sm:text-3xl text-amber-400">100K+</div>
-              <div className="text-xs text-slate-300 font-medium mt-0.5">{lang === 'hi' ? 'नागरिक व मतदाता कनेक्टेड' : 'Voters & Citizens Connected'}</div>
-            </div>
-
-            <div>
-              <div className="font-heading font-black text-2xl sm:text-3xl text-emerald-400">98.4%</div>
-              <div className="text-xs text-slate-300 font-medium mt-0.5">{lang === 'hi' ? 'जन समस्या निस्तारण दर' : 'Grievance Redressal Rate'}</div>
-            </div>
-
-            <div>
-              <div className="font-heading font-black text-2xl sm:text-3xl text-teal-400">99.9%</div>
-              <div className="text-xs text-slate-300 font-medium mt-0.5">{lang === 'hi' ? 'क्लाउड अपटाइम व 24x7 सपोर्ट' : 'Cloud Uptime & 24x7 War Room'}</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. SECTION A OVERVIEW: ELECTION ADMIN PANEL */}
-      <section id="admin-panel" className="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-xs space-y-8">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200">
-            <div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-orange-50 border border-orange-200 text-[#0c2340] text-xs font-black">
-                <HiOutlineComputerDesktop className="w-3.5 h-3.5 text-[#f26522]" />
-                <span>{lang === 'hi' ? 'भाग A: प्रशासनिक कंट्रोल हब' : 'Part A: Election Admin Panel'}</span>
-              </div>
-              <h2 className="font-heading font-black text-2xl sm:text-3xl text-[#0c2340] tracking-tight mt-1.5">
-                {lang === 'hi' ? 'कार्यकारी डैशबोर्ड एवं संपूर्ण अभियान प्रबंधन' : 'Executive Dashboard & Central Management Hub'}
-              </h2>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5">
-              <a
-                href={adminAppApk}
-                download="VikasDarpan-AdminApp.apk"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-bold text-xs text-slate-950 bg-emerald-400 hover:bg-emerald-300 shadow-xs transition-all hover:scale-102 cursor-pointer"
-              >
-                <HiOutlineArrowDownTray className="w-4 h-4 text-slate-950 stroke-[2.5]" />
-                <span>{lang === 'hi' ? 'एडमिन ऐप डाउनलोड (APK)' : 'Download Admin APK'}</span>
-              </a>
-
-              <button
-                onClick={onOpenDemoModal}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-bold text-xs text-white bg-[#0c2340] hover:bg-[#16365f] shadow-xs cursor-pointer"
-              >
-                <HiOutlineSparkles className="w-3.5 h-3.5 text-[#f26522]" />
-                <span>{lang === 'hi' ? 'एडमिन डेमो बुक करें' : 'Book Admin Demo'}</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Quick Demo Credentials Reminder Box */}
-          <div className="p-3 sm:p-4 rounded-xl bg-slate-900 border border-teal-700/60 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-teal-800/60 border border-teal-600/50 flex items-center justify-center text-emerald-400 shrink-0">
-                <HiOutlineShieldCheck className="w-4 h-4" />
-              </div>
-              <div className="text-xs">
-                <span className="font-bold text-amber-300">Live Admin App Test Credentials:</span>
-                <div className="text-slate-300 text-[11px] font-mono mt-0.5 flex flex-wrap items-center gap-x-3">
-                  <span>User: <strong className="text-emerald-400 bg-black/40 px-1.5 py-0.5 rounded border border-emerald-800/40">admin@testing.com</strong></span>
-                  <span>Pass: <strong className="text-emerald-400 bg-black/40 px-1.5 py-0.5 rounded border border-emerald-800/40">123456</strong></span>
+                <div className="flex items-center gap-1.5">
+                  <HiOutlineCheckBadge className="w-4 h-4 text-amber-400 shrink-0" />
+                  <span>सरल हिंदी इंटरफेस</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <HiOutlineCheckBadge className="w-4 h-4 text-orange-400 shrink-0" />
+                  <span>24x7 सहायता</span>
                 </div>
               </div>
             </div>
 
-            <a
-              href={adminAppApk}
-              download="VikasDarpan-AdminApp.apk"
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shadow-xs transition-all hover:scale-102 cursor-pointer shrink-0"
-            >
-              <HiOutlineArrowDownTray className="w-3.5 h-3.5 stroke-[2.5]" />
-              <span>{lang === 'hi' ? 'APK डाउनलोड करें' : 'Download APK'}</span>
-            </a>
-          </div>
+            {/* Right Column: Combined Dual Device Mockup (Maximized Size filling the Hero space) */}
+            <div className="lg:col-span-7 flex justify-center items-center relative py-2 lg:py-0 w-full">
+              {/* Vibrant Ambient Glows */}
+              <div className="absolute w-[98%] h-[98%] bg-gradient-to-tr from-[#f26522]/20 via-amber-500/15 to-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
 
-          {/* Admin Panel Interactive Showcase Grid with Live Phone Video Mockup */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            
-            {/* Left Column: Phone Frame Video */}
-            <div className="lg:col-span-5 flex justify-center">
-              <PhoneVideoMockup 
-                badge={lang === 'hi' ? "⚡ एडमिन मोबाइल कंट्रोल रूम" : "⚡ Mobile Admin Command Center"} 
-              />
-            </div>
+              <div className="relative w-full max-w-[760px] flex items-end justify-start">
 
-            {/* Right Column: 3 Feature Cards */}
-            <div className="lg:col-span-7 space-y-4">
-            {/* Card 1: Operational Metrics */}
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-              <span className="text-[10px] font-black uppercase tracking-wider text-[#0c2340] bg-white border border-slate-200 px-2 py-0.5 rounded">
-                1. {lang === 'hi' ? 'लाइव मैट्रिक्स' : 'Live Metrics'}
-              </span>
-              <h4 className="font-heading font-black text-base text-[#0c2340]">
-                {lang === 'hi' ? 'रियल-टाइम मॉनिटरिंग' : 'Real-Time Oversight'}
-              </h4>
-              <ul className="space-y-1.5 text-xs text-slate-700 font-medium">
-                <li className="flex items-center gap-1.5">
-                  <HiOutlineCheck className="w-3.5 h-3.5 text-[#0a8543] shrink-0" />
-                  <span><strong>Total Citizens:</strong> {lang === 'hi' ? 'पंजीकृत मतदाता आधार' : 'Registered constituent base'}</span>
-                </li>
-                <li className="flex items-center gap-1.5">
-                  <HiOutlineCheck className="w-3.5 h-3.5 text-[#0a8543] shrink-0" />
-                  <span><strong>Members & Volunteers:</strong> {lang === 'hi' ? 'सत्यापित कार्यकर्ता टीम' : 'Verified field helpers'}</span>
-                </li>
-                <li className="flex items-center gap-1.5">
-                  <HiOutlineCheck className="w-3.5 h-3.5 text-[#0a8543] shrink-0" />
-                  <span><strong>Complaints:</strong> {lang === 'hi' ? 'लंबित व निस्तारित समस्याओं की लाइव स्थिति' : 'Pending vs Resolved breakdown'}</span>
-                </li>
-                <li className="flex items-center gap-1.5">
-                  <HiOutlineCheck className="w-3.5 h-3.5 text-[#0a8543] shrink-0" />
-                  <span><strong>Active Polls:</strong> {lang === 'hi' ? 'सक्रिय जनमत सर्वेक्षण व परिणाम' : 'Active engagement surveys'}</span>
-                </li>
-              </ul>
-            </div>
+                {/* 1. LAPTOP MOCKUP (Admin Panel Screen Recording - Maximized) */}
+                <div className="w-[84%] sm:w-[83%] flex flex-col items-center relative z-10">
+                  {/* Laptop Display Lid */}
+                  <div className="w-full rounded-t-2xl sm:rounded-t-3xl bg-[#1a202c] p-2 sm:p-2.5 border-2 border-slate-600/90 shadow-2xl relative">
+                    {/* Camera Dot */}
+                    <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-slate-800 border border-slate-600 flex items-center justify-center">
+                      <span className="w-0.5 h-0.5 rounded-full bg-sky-400"></span>
+                    </div>
 
-            {/* Card 2: Operations & Redressal */}
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-              <span className="text-[10px] font-black uppercase tracking-wider text-[#f26522] bg-white border border-slate-200 px-2 py-0.5 rounded">
-                2. {lang === 'hi' ? 'जन समस्या निवारण' : 'Grievance Redressal'}
-              </span>
-              <h4 className="font-heading font-black text-base text-[#0c2340]">
-                {lang === 'hi' ? 'समस्या निस्तारण तंत्र' : 'Workflow & Delegation'}
-              </h4>
-              <ul className="space-y-1.5 text-xs text-slate-700 font-medium">
-                <li className="flex items-center gap-1.5">
-                  <HiOutlineCheck className="w-3.5 h-3.5 text-[#0a8543] shrink-0" />
-                  <span>{lang === 'hi' ? 'पब्लिक व प्राइवेट गोपनीयता मोड' : 'Public & Private confidentiality modes'}</span>
-                </li>
-                <li className="flex items-center gap-1.5">
-                  <HiOutlineCheck className="w-3.5 h-3.5 text-[#0a8543] shrink-0" />
-                  <span>{lang === 'hi' ? 'वार्ड/बूथ स्तर पर ऑटो-डेलिगेशन' : 'Auto-delegation to ward representatives'}</span>
-                </li>
-                <li className="flex items-center gap-1.5">
-                  <HiOutlineCheck className="w-3.5 h-3.5 text-[#0a8543] shrink-0" />
-                  <span>{lang === 'hi' ? 'नागरिकों से थ्रेडेड चैट एवं समाधान फोटो' : 'Threaded resolution log & photo proof'}</span>
-                </li>
-                <li className="flex items-center gap-1.5">
-                  <HiOutlineCheck className="w-3.5 h-3.5 text-[#0a8543] shrink-0" />
-                  <span>{lang === 'hi' ? 'एक्सेल एवं CSV में संपूर्ण डाटा एक्सपोर्ट' : 'Full Excel/CSV reports download'}</span>
-                </li>
-              </ul>
-            </div>
+                    {/* Browser Bar */}
+                    <div className="bg-slate-900 rounded-t-lg px-3 py-1.5 flex items-center justify-between border-b border-slate-800 text-xs">
+                      <div className="flex items-center gap-1.5">
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
+                      </div>
+                      <span className="text-slate-200 font-bold px-3 py-0.5 bg-slate-800/90 rounded text-xs sm:text-sm border border-slate-700/60 shadow-xs">
+                        केंद्रीय एडमिन पोर्टल
+                      </span>
+                      <span className="text-[10px] sm:text-xs font-bold text-emerald-400 flex items-center gap-1 bg-emerald-950/70 border border-emerald-500/30 px-2 py-0.5 rounded">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        लाइव
+                      </span>
+                    </div>
 
-            {/* Card 3: Governance & Controls */}
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-              <span className="text-[10px] font-black uppercase tracking-wider text-[#0a8543] bg-white border border-slate-200 px-2 py-0.5 rounded">
-                3. {lang === 'hi' ? 'कंट्रोल व परमिशन्स' : 'Governance & Roles'}
-              </span>
-              <h4 className="font-heading font-black text-base text-[#0c2340]">
-                {lang === 'hi' ? 'सिस्टम सेटअप व भूमिकाएं' : 'Roles & Customization'}
-              </h4>
-              <ul className="space-y-1.5 text-xs text-slate-700 font-medium">
-                <li className="flex items-center gap-1.5">
-                  <HiOutlineCheck className="w-3.5 h-3.5 text-[#0a8543] shrink-0" />
-                  <span>{lang === 'hi' ? 'स्टाफ डायरेक्टरी एवं रोल परमिशन्स' : 'Granular staff permissions & roles'}</span>
-                </li>
-                <li className="flex items-center gap-1.5">
-                  <HiOutlineCheck className="w-3.5 h-3.5 text-[#0a8543] shrink-0" />
-                  <span>{lang === 'hi' ? '11 मॉड्यूल्स को ऑन/ऑफ करने की सुविधा' : 'Toggle 11 tenant modules on/off'}</span>
-                </li>
-                <li className="flex items-center gap-1.5">
-                  <HiOutlineCheck className="w-3.5 h-3.5 text-[#0a8543] shrink-0" />
-                  <span>{lang === 'hi' ? 'नेताजी का प्रोफाइल, फोटो व अचीवमेंट्स' : 'Leader profile & milestone showcase'}</span>
-                </li>
-                <li className="flex items-center gap-1.5">
-                  <HiOutlineCheck className="w-3.5 h-3.5 text-[#0a8543] shrink-0" />
-                  <span>{lang === 'hi' ? 'हाई-प्रायोरिटी मोबाइल ब्रॉडकास्ट' : 'Direct mobile push notification center'}</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
+                    {/* Admin Video Screen (16/9.5 larger visible area) */}
+                    <div className="aspect-[16/9.8] bg-black overflow-hidden relative rounded-b-lg">
+                      <video
+                        src={adminPromoVideo}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute bottom-2 left-2 px-2.5 py-1 rounded-md bg-black/85 backdrop-blur-xs text-amber-300 text-xs font-bold border border-white/10 flex items-center gap-1.5 shadow-md">
+                        <HiOutlineComputerDesktop className="w-4 h-4 text-[#f26522]" />
+                        <span>एडमिन डैशबोर्ड रिकॉर्डिंग</span>
+                      </div>
+                    </div>
+                  </div>
 
-        {/* Admin App Screenshots Carousel */}
-        <div className="pt-6 border-t border-slate-100">
-          <AppScreensSlider
-            images={Object.values(adminAppImages)}
-            title={lang === 'hi' ? "एडमिन ऐप इंटरफेस एवं लाइव स्क्रीनशॉट्स" : "Admin Panel Mobile App Screen Tours"}
-            subtitle={lang === 'hi' ? "डैशबोर्ड, कार्यकर्ता प्रबंधन, जन समस्या ट्रैकिंग और रोल परमिशन्स की वास्तविक झलकियां" : "Live glimpses of executive dashboards, voter registries, issue delegation, and governance tools"}
-            badge={lang === 'hi' ? "एडमिन स्क्रीनशॉट्स" : "Admin Mobile Screens"}
-            accentColor="sky"
-          />
-        </div>
-      </div>
-    </section>
+                  {/* Laptop Base */}
+                  <div className="w-[104%] h-3.5 sm:h-5 bg-gradient-to-b from-[#2d3748] to-[#1a202c] rounded-b-xl border-t border-slate-600 shadow-2xl relative flex justify-center">
+                    <div className="w-20 h-1.5 bg-[#1a202c] rounded-b-md"></div>
+                  </div>
+                  {/* Laptop Shadow */}
+                  <div className="w-[92%] h-3 bg-black/70 blur-md rounded-full mt-0.5"></div>
+                </div>
 
-      {/* 3. SECTION B OVERVIEW: CITIZEN MOBILE WEB APP (PWA) */}
-      <section id="citizen-app" className="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6">
+                {/* 2. SMARTPHONE MOCKUP (Citizen App Screen Recording - Maximized Height & Width) */}
+                <div className="absolute right-0 bottom-1 w-[150px] sm:w-[185px] md:w-[220px] z-20 transform hover:scale-104 transition-all duration-300 drop-shadow-2xl">
+                  <div className="rounded-[2.2rem] sm:rounded-[2.6rem] p-2 sm:p-2.5 bg-gradient-to-b from-slate-700 via-slate-800 to-slate-900 border-2 sm:border-[3px] border-slate-500/90 shadow-2xl relative">
+                    
+                    {/* Notch / Speaker */}
+                    <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-16 h-3 bg-black rounded-full z-40 flex items-center justify-center">
+                      <div className="w-1.5 h-1.5 rounded-full bg-slate-800 mr-1.5"></div>
+                      <div className="w-6 h-0.5 rounded-full bg-slate-700"></div>
+                    </div>
 
-        <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200">
-            <div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#0a8543] text-xs font-black">
-                <HiOutlineDevicePhoneMobile className="w-3.5 h-3.5 text-[#0a8543]" />
-                <span>{lang === 'hi' ? 'भाग B: नागरिक मोबाइल ऐप (PWA)' : 'Part B: Citizen Mobile App (PWA)'}</span>
-              </div>
-              <h2 className="font-heading font-black text-2xl sm:text-3xl text-[#0c2340] tracking-tight mt-1.5">
-                {lang === 'hi' ? 'प्रत्येक नागरिक एवं कार्यकर्ता के लिए डिजिटल मंच' : 'Constituent Mobile Services & Viral Reach'}
-              </h2>
-            </div>
-            
-            <div className="flex flex-wrap items-center gap-2.5">
-              <a
-                href={citizenAppApk}
-                download="VikasDarpan-CitizenApp.apk"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-bold text-xs text-white bg-[#0a8543] hover:bg-[#086b36] shadow-xs transition-all hover:scale-102 cursor-pointer"
-              >
-                <HiOutlineArrowDownTray className="w-4 h-4 text-white stroke-[2.5]" />
-                <span>{lang === 'hi' ? 'नागरिक ऐप डाउनलोड (APK)' : 'Download Citizen APK'}</span>
-              </a>
+                    {/* Status Bar */}
+                    <div className="absolute top-2 left-2 right-2 h-4 bg-black/95 z-30 flex items-center justify-between px-3 text-white text-[8px] sm:text-[9px] font-bold rounded-t-[1.6rem] pointer-events-none select-none">
+                      <span>9:41</span>
+                      <div className="flex items-center gap-1 text-[7.5px] sm:text-[8px] text-slate-300">
+                        <span>5G</span>
+                        <span>100%</span>
+                      </div>
+                    </div>
 
-              <button
-                onClick={onOpenDemoModal}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-bold text-xs text-white bg-[#f26522] hover:bg-[#d95314] shadow-xs cursor-pointer self-start md:self-auto"
-              >
-                <HiOutlineSparkles className="w-3.5 h-3.5" />
-                <span>{lang === 'hi' ? 'नागरिक ऐप देखें' : 'Explore Citizen PWA'}</span>
-              </button>
-            </div>
-          </div>
+                    {/* Mobile Screen with Citizen App Video */}
+                    <div className="relative rounded-[1.6rem] sm:rounded-[2rem] overflow-hidden bg-black aspect-[9/18.5] border border-slate-800 shadow-inner">
+                      <video
+                        src={citizenPromoVideo}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        className="w-full h-full object-cover"
+                      />
 
-          {/* Citizen App Interactive Grid with Video Mockup */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2">
-            
-            {/* Left Column: Citizen Video Phone Mockup */}
-            <div className="lg:col-span-5 flex justify-center">
-              <PhoneVideoMockup 
-                videoSrc={citizenPromoVideo}
-                badge={lang === 'hi' ? "📱 नागरिक मोबाइल वेब PWA डेमो" : "📱 Citizen Mobile PWA Live Demo"} 
-                badgeColor="text-emerald-400 border-emerald-500/40"
-              />
-            </div>
+                      {/* Floating Badge */}
+                      <div className="absolute bottom-2 left-1.5 right-1.5 px-2 py-1 rounded-lg bg-black/85 backdrop-blur-xs text-white text-[9px] sm:text-[10px] font-extrabold border border-white/15 flex items-center justify-center gap-1 shadow-md">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span className="text-amber-300">नागरिक ऐप</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
 
-            {/* Right Column: 4 Key Citizen Modules */}
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                <div className="w-8 h-8 rounded-lg bg-orange-100 text-[#f26522] flex items-center justify-center font-bold">1</div>
-                <h5 className="font-heading font-black text-sm text-[#0c2340]">{lang === 'hi' ? 'ओटीपी फास्ट लॉगिन' : 'Mobile OTP Login'}</h5>
-                <p className="text-xs text-slate-600 font-medium">
-                  {lang === 'hi' ? 'सरल मोबाइल नंबर से 2 सेकंड में लॉगिन और बहुभाषी चयन (हिन्दी / English)।' : 'Instant phone number OTP login with multi-language switcher.'}
-                </p>
-              </div>
-
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                <div className="w-8 h-8 rounded-lg bg-emerald-100 text-[#0a8543] flex items-center justify-center font-bold">2</div>
-                <h5 className="font-heading font-black text-sm text-[#0c2340]">{lang === 'hi' ? 'जन समस्या दर्ज' : 'Grievance Filing'}</h5>
-                <p className="text-xs text-slate-600 font-medium">
-                  {lang === 'hi' ? 'फोटो एवं लोकेशन के साथ जन समस्या दर्ज करने और समाधान ट्रैक करने की सुविधा।' : 'Submit issues with photos, track SLA status (Pending ➔ Resolved).'}
-                </p>
-              </div>
-
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                <div className="w-8 h-8 rounded-lg bg-blue-100 text-[#0c2340] flex items-center justify-center font-bold">3</div>
-                <h5 className="font-heading font-black text-sm text-[#0c2340]">{lang === 'hi' ? 'पोस्टर स्टूडियो' : 'Dynamic Poster Studio'}</h5>
-                <p className="text-xs text-slate-600 font-medium">
-                  {lang === 'hi' ? 'कार्यकर्ता व समर्थक अपनी फोटो, नाम व पद के साथ 1-क्लिक में आधिकारिक पोस्टर बना सकते हैं।' : 'Constituents overlay photo, name & role to create viral posters.'}
-                </p>
-              </div>
-
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                <div className="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center font-bold">4</div>
-                <h5 className="font-heading font-black text-sm text-[#0c2340]">{lang === 'hi' ? 'डिजिटल आईडी कार्ड' : 'Digital ID Badge'}</h5>
-                <p className="text-xs text-slate-600 font-medium">
-                  {lang === 'hi' ? 'सत्यापित कार्यकर्ताओं के लिए क्यूआर कोड युक्त ऑफिशियल डिजिटल पहचान पत्र।' : 'Verified cadre receive official QR-enabled digital party credentials.'}
-                </p>
               </div>
             </div>
-          </div>
 
-          {/* Citizen App Screenshots Carousel */}
-          <div className="pt-6 border-t border-slate-100">
-            <AppScreensSlider
-              images={Object.values(citizenAppImages)}
-              title={lang === 'hi' ? "नागरिक मोबाइल ऐप (PWA) स्क्रीनशॉट्स" : "Citizen Web App (PWA) Interactive Screenshots"}
-              subtitle={lang === 'hi' ? "ओटीपी लॉगिन, विकास कार्य, जन समस्या, सदस्यता कार्ड और पोस्टर मेकर की मोबाइल स्क्रीन" : "Take a closer look at the actual constituent portal screens built for seamless reach"}
-              badge={lang === 'hi' ? "नागरिक स्क्रीनशॉट्स" : "Citizen Mobile Screens"}
-              accentColor="emerald"
-            />
-          </div>
-
-          {/* Interactive Poster Demo Spotlight */}
-          <div className="pt-2">
-            <PosterStudioInteractive />
           </div>
         </div>
       </section>
 
-      {/* 4. 11 ACTIVE TENANT MODULES RECAP (PDF PAGE 6) */}
-      <section id="modules" className="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
-          <span className="text-[#0c2340] text-xs font-black uppercase tracking-widest bg-orange-50 border border-orange-200 px-3.5 py-1 rounded-full">
-            {lang === 'hi' ? '11 सक्रिय टेनेन्ट मॉड्यूल्स (PDF स्पेसिफिकेशन)' : '11 Active Tenant Modules (PDF Specification)'}
-          </span>
-          <h2 className="font-heading font-black text-2xl sm:text-3xl text-[#0c2340] tracking-tight">
-            {lang === 'hi' ? 'आवश्यकतानुसार ऑन/ऑफ किए जाने वाले 11 मुख्य मॉड्यूल्स' : '11 Modular Pillars Configured by Admin'}
+      {/* ========================================================
+          2. CITIZEN APP BENEFITS SECTION (DIRECTLY AFTER HERO)
+      ======================================================== */}
+      <section id="citizen-benefits" className="max-w-7xl mx-auto px-4 sm:px-6 pt-4">
+        <div className="text-center max-w-3xl mx-auto space-y-4 mb-12">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-[#f26522] font-bold text-base">
+            <HiOutlineSparkles className="w-5 h-5" />
+            <span>सीधे जनता तक पहुंच</span>
+          </div>
+
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-[#0c2340]">
+            अपना ऐप बनवाने से आपको क्या फायदा होगा?
           </h2>
-          <p className="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">
-            {lang === 'hi'
-              ? 'प्रत्येक मॉड्यूल को एडमिन पैनल से सीधे नियंत्रित व कस्टमाइज किया जा सकता है।'
-              : 'Each module can be independently enabled or disabled based on your campaign requirements.'}
+
+          <p className="text-lg sm:text-xl text-slate-600 font-medium">
+            डिजिटल माध्यम से जनसंपर्क को सुव्यवस्थित करें और अपने क्षेत्र के हर नागरिक से सीधा संपर्क बनाएं।
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {tenantModules.map((mod, index) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          {citizenBenefits.map((b) => (
             <div
-              key={mod.id}
-              className="p-4 rounded-xl bg-white border border-slate-200 hover:border-[#f26522] transition-all shadow-xs space-y-2"
+              key={b.id}
+              className="premium-card p-6 sm:p-8 flex flex-col justify-between space-y-5 relative overflow-hidden group hover:border-[#f26522] transition-all bg-white"
             >
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-[#0c2340] text-white">
-                  #{index + 1} {mod.badge}
-                </span>
-                <span className="text-[11px] font-bold text-[#f26522]">{mod.id}</span>
+              {/* Subtle Neutral Abstract Vector Backdrop */}
+              <div className={`absolute top-0 right-0 w-36 h-36 bg-gradient-to-bl ${b.svgBg} rounded-bl-full pointer-events-none`}></div>
+
+              <div className="space-y-4 relative z-10">
+                {/* Special Real Image for Card 1 (जनता से सीधा संपर्क) */}
+                {b.id === 1 && (
+                  <div className="w-full h-44 rounded-2xl overflow-hidden mb-3 border border-slate-200 shadow-sm group-hover:scale-102 transition-transform duration-300">
+                    <img
+                      src={jantaSamparkImg}
+                      alt="जनता से सीधा संपर्क"
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                )}
+
+                {/* Special Real Image for Card 2 (अपना डिजिटल समुदाय) */}
+                {b.id === 2 && (
+                  <div className="w-full h-44 rounded-2xl overflow-hidden mb-3 border border-slate-200 shadow-sm group-hover:scale-102 transition-transform duration-300">
+                    <img
+                      src={digitalCommunityImg}
+                      alt="अपना डिजिटल समुदाय"
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                )}
+
+                {/* Special Real Image for Card 3 (अपनी अलग पहचान) */}
+                {b.id === 3 && (
+                  <div className="w-full h-44 rounded-2xl overflow-hidden mb-3 border border-slate-200 shadow-sm group-hover:scale-102 transition-transform duration-300">
+                    <img
+                      src={apniPehchanImg}
+                      alt="अपनी अलग पहचान"
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                )}
+
+                {/* Special Real Image for Card 4 (अपने काम की जानकारी) */}
+                {b.id === 4 && (
+                  <div className="w-full h-44 rounded-2xl overflow-hidden mb-3 border border-slate-200 shadow-sm group-hover:scale-102 transition-transform duration-300">
+                    <img
+                      src={kaamKiJaankariImg}
+                      alt="अपने काम की जानकारी"
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                )}
+
+                {/* Special Real Image for Card 5 (जनता की समस्याएं जानें) */}
+                {b.id === 5 && (
+                  <div className="w-full h-44 rounded-2xl overflow-hidden mb-3 border border-slate-200 shadow-sm group-hover:scale-102 transition-transform duration-300">
+                    <img
+                      src={jantaSamasyaImg}
+                      alt="जनता की समस्याएं जानें"
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                )}
+
+                {/* Special Real Image for Card 6 (समय की बचत) */}
+                {b.id === 6 && (
+                  <div className="w-full h-44 rounded-2xl overflow-hidden mb-3 border border-slate-200 shadow-sm group-hover:scale-102 transition-transform duration-300">
+                    <img
+                      src={samayKiBachatImg}
+                      alt="समय की बचत"
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                )}
+
+                {/* Special Real Image for Card 7 (जरूरी सूचना पहुंचाएं) */}
+                {b.id === 7 && (
+                  <div className="w-full h-44 rounded-2xl overflow-hidden mb-3 border border-slate-200 shadow-sm group-hover:scale-102 transition-transform duration-300">
+                    <img
+                      src={jarooriSoochanaImg}
+                      alt="जरूरी सूचना पहुंचाएं"
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                )}
+
+                {/* Special Real Image for Card 8 (जनता की राय जानें) */}
+                {b.id === 8 && (
+                  <div className="w-full h-44 rounded-2xl overflow-hidden mb-3 border border-slate-200 shadow-sm group-hover:scale-102 transition-transform duration-300">
+                    <img
+                      src={jantaKiRaayImg}
+                      alt="जनता की राय जानें"
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                )}
+
+                {/* Special Real Image for Card 9 (अपनी टीम संभालें) */}
+                {b.id === 9 && (
+                  <div className="w-full h-44 rounded-2xl overflow-hidden mb-3 border border-slate-200 shadow-sm group-hover:scale-102 transition-transform duration-300">
+                    <img
+                      src={apniTeamImg}
+                      alt="अपनी टीम संभालें"
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                )}
+
+                {/* Special Real Image for Card 10 (काम का पूरा रिकॉर्ड) */}
+                {b.id === 10 && (
+                  <div className="w-full h-44 rounded-2xl overflow-hidden mb-3 border border-slate-200 shadow-sm group-hover:scale-102 transition-transform duration-300">
+                    <img
+                      src={kaamKaRecordImg}
+                      alt="काम का पूरा रिकॉर्ड"
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                )}
+
+                {/* Special Real Image for Card 11 (गांव और वार्ड की जानकारी) */}
+                {b.id === 11 && (
+                  <div className="w-full h-44 rounded-2xl overflow-hidden mb-3 border border-slate-200 shadow-sm group-hover:scale-102 transition-transform duration-300">
+                    <img
+                      src={gaonWardJaankariImg}
+                      alt="गांव और वार्ड की जानकारी"
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                )}
+
+                {/* Special Real Image for Card 12 (कहीं से भी काम संभालें) */}
+                {b.id === 12 && (
+                  <div className="w-full h-44 rounded-2xl overflow-hidden mb-3 border border-slate-200 shadow-sm group-hover:scale-102 transition-transform duration-300">
+                    <img
+                      src={kahinSeBhiKaamImg}
+                      alt="कहीं से भी काम संभालें"
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                )}
+
+                <div className="flex items-center gap-3.5">
+                  <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center shadow-xs shrink-0">
+                    {b.icon}
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#0c2340]">
+                    {b.title}
+                  </h3>
+                </div>
+
+                <p className="text-base sm:text-lg text-slate-600 font-medium leading-relaxed">
+                  {b.desc}
+                </p>
               </div>
-              <h4 className="font-heading font-black text-base text-[#0c2340]">{mod.name}</h4>
-              <p className="text-xs text-[#0a8543] font-bold leading-snug">{mod.tagline}</p>
-              <p className="text-xs text-slate-600 font-medium leading-relaxed">{mod.description}</p>
+
+              <div className="pt-2 flex items-center justify-between border-t border-slate-100 text-sm font-bold text-[#f26522] relative z-10">
+                <span>डिजिटल सुविधा</span>
+                <span className="flex items-center gap-1 text-emerald-600">
+                  <HiOutlineCheckCircle className="w-5 h-5" />
+                  <span>सक्रिय</span>
+                </span>
+              </div>
             </div>
           ))}
         </div>
+
+        {/* Demo CTA between sections */}
+        <div className="text-center pt-8">
+          <button
+            onClick={onOpenDemoModal}
+            className="px-8 py-4 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-xl shadow-lg transition-all transform hover:scale-103"
+          >
+            फ्री डेमो बुक करें
+          </button>
+        </div>
       </section>
 
-      {/* 5. 4-LEVEL GEOGRAPHIC AREA HIERARCHY (PDF PAGE 5) */}
-      <section id="hierarchy" className="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6">
-        <HierarchyMap />
-      </section>
-
-      {/* 6. CONTACT & VIP ONBOARDING SECTION */}
-      <section id="contact" className="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-xs space-y-8">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-[#0c2340] text-xs font-black uppercase tracking-widest bg-orange-50 border border-orange-200 px-3.5 py-1 rounded-full">
-              {lang === 'hi' ? 'सीधा संपर्क एवं ऑनबोर्डिंग' : 'Direct Support & Deployment'}
-            </span>
-            <h2 className="font-heading font-black text-2xl sm:text-3xl text-[#0c2340] tracking-tight">
-              {lang === 'hi' ? 'विकास दर्पण की टीम से सीधे संपर्क करें' : 'Deploy Vikas Darpan for Your Constituency'}
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-700 font-medium">
-              {lang === 'hi'
-                ? 'अपने क्षेत्र में लाइव डेमो देखने, कस्टमाइजेशन या तत्काल ऑनबोर्डिंग के लिए कॉल या व्हाट्सएप करें।'
-                : 'Connect directly with DigiCoders senior strategist for instant onboarding and walkthrough.'}
-            </p>
+      {/* ========================================================
+          3. MISSION 2027 ELECTION TARGET SECTION
+      ======================================================== */}
+      <section id="mission-2027" className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="rounded-3xl shadow-2xl overflow-hidden border border-slate-200/60 bg-white group">
+          {/* Main Visual Banner */}
+          <div className="w-full relative overflow-hidden">
+            <img
+              src={mission2027BannerImg}
+              alt="2027 चुनावों के लिए आज से ही करें डिजिटल तैयारी"
+              className="w-full h-auto object-cover block"
+            />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* Left Col: Contact cards */}
-            <div className="lg:col-span-5 space-y-3">
-              {/* Phone Card */}
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-orange-100 text-[#f26522] flex items-center justify-center">
-                    <HiOutlinePhone className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-[10px] font-extrabold uppercase text-slate-500">{lang === 'hi' ? 'फोन हेल्पलाइन' : 'Helpline'}</span>
-                    <h5 className="font-heading font-black text-base text-[#0c2340]">{CONTACT_INFO.phone}</h5>
-                  </div>
-                </div>
-                <a
-                  href={`tel:${CONTACT_INFO.phoneRaw}`}
-                  className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-lg font-bold text-xs bg-[#0c2340] hover:bg-[#16365f] text-white shadow-2xs"
-                >
-                  <HiOutlinePhone className="w-3.5 h-3.5 text-[#0a8543]" />
-                  <span>{t.nav.callBtn}</span>
-                </a>
-              </div>
-
-              {/* WhatsApp Card */}
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-emerald-100 text-[#0a8543] flex items-center justify-center">
-                    <FaWhatsapp className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-[10px] font-extrabold uppercase text-slate-500">{lang === 'hi' ? 'व्हाट्सएप डेस्क' : 'WhatsApp Desk'}</span>
-                    <h5 className="font-heading font-black text-base text-[#0c2340]">{CONTACT_INFO.whatsapp}</h5>
-                  </div>
-                </div>
-                <a
-                  href={CONTACT_INFO.whatsappLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-lg font-bold text-xs bg-[#0a8543] hover:bg-[#086b36] text-white shadow-2xs"
-                >
-                  <FaWhatsapp className="w-3.5 h-3.5" />
-                  <span>{t.brand.whatsappChat}</span>
-                </a>
-              </div>
-
-              {/* Office Location Card */}
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-xs text-slate-700">
-                <div className="flex items-center gap-2 text-[#0c2340] font-black">
-                  <HiOutlineMapPin className="w-4 h-4 text-[#f26522]" />
-                  <span>{lang === 'hi' ? 'कार्यालय पता (DigiCoders Lucknow):' : 'Headquarters (DigiCoders Lucknow):'}</span>
-                </div>
-                <p className="font-medium">{CONTACT_INFO.address}</p>
-                <p className="text-[#0a8543] font-bold">{CONTACT_INFO.supportHours}</p>
-              </div>
-
-              {/* Social Channels */}
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                <span className="text-[10px] font-black uppercase text-slate-500">
-                  {lang === 'hi' ? 'सोशल मीडिया प्रोफाइल्स (DigiCoders)' : 'Social Profiles (DigiCoders)'}
-                </span>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-pink-50 text-pink-700 border border-pink-200 hover:bg-pink-600 hover:text-white transition-all text-xs font-bold flex items-center gap-1">
-                    <FaInstagram className="w-3.5 h-3.5" />
-                    <span>Instagram</span>
-                  </a>
-                  <a href={SOCIAL_LINKS.facebook} target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-600 hover:text-white transition-all text-xs font-bold flex items-center gap-1">
-                    <FaFacebook className="w-3.5 h-3.5" />
-                    <span>Facebook</span>
-                  </a>
-                  <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-sky-50 text-[#0c2340] border border-sky-200 hover:bg-[#0c2340] hover:text-white transition-all text-xs font-bold flex items-center gap-1">
-                    <FaLinkedin className="w-3.5 h-3.5" />
-                    <span>LinkedIn</span>
-                  </a>
-                  <a href={SOCIAL_LINKS.whatsappChannel} target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-emerald-50 text-[#0a8543] border border-emerald-200 hover:bg-[#0a8543] hover:text-white transition-all text-xs font-bold flex items-center gap-1">
-                    <FaWhatsapp className="w-3.5 h-3.5" />
-                    <span>Channel</span>
-                  </a>
-                  <a href={SOCIAL_LINKS.youtube} target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-red-50 text-red-700 border border-red-200 hover:bg-red-600 hover:text-white transition-all text-xs font-bold flex items-center gap-1">
-                    <FaYoutube className="w-3.5 h-3.5" />
-                    <span>YouTube</span>
-                  </a>
-                </div>
-              </div>
+          {/* Bottom Action Strip with Direct Interactive Buttons */}
+          <div className="p-4 sm:p-6 bg-gradient-to-r from-[#0c2340] via-[#163a69] to-[#0a8543] flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3 text-white">
+              <span className="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></span>
+              <span className="font-extrabold text-base sm:text-lg">
+                मिशन 2027 चुनाव डिजिटल मैनेजमेंट प्लेटफॉर्म
+              </span>
             </div>
 
-            {/* Right Col: Instant Inquiry Form */}
-            <div className="lg:col-span-7 p-5 sm:p-6 rounded-xl bg-slate-50 border border-slate-200">
-              {!submitted ? (
-                <form onSubmit={handleSubmit} className="space-y-3">
-                  <h4 className="font-heading font-black text-lg text-[#0c2340]">
-                    {lang === 'hi' ? 'ऑनलाइन ऑनबोर्डिंग अनुरोध भेजें' : 'Send VIP Onboarding Request'}
-                  </h4>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                onClick={onOpenDemoModal}
+                className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-base sm:text-lg shadow-md transition-all flex items-center gap-2 transform hover:scale-102"
+              >
+                <HiOutlineSparkles className="w-5 h-5" />
+                <span>मिशन 2027 की तैयारी शुरू करें →</span>
+              </button>
 
-                  <div>
-                    <label className="block text-xs font-bold text-slate-800 mb-1">{t.modal.nameLabel}</label>
-                    <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                        <HiOutlineUser className="w-4 h-4" />
-                      </div>
-                      <input
-                        type="text"
-                        required
-                        placeholder={lang === 'hi' ? "उदा. रमेश चन्द्र" : "e.g. Ramesh Chandra"}
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full pl-9 pr-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-950 font-medium focus:outline-hidden focus:border-[#f26522] transition-all"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <label className="block text-xs font-bold text-slate-800 mb-1">{t.modal.phoneLabel}</label>
-                      <div className="relative">
-                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                          <HiOutlinePhone className="w-4 h-4" />
-                        </div>
-                        <input
-                          type="tel"
-                          required
-                          placeholder="+91 91409 67607"
-                          value={formData.phone}
-                          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          className="w-full pl-9 pr-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-950 font-medium focus:outline-hidden focus:border-[#f26522] transition-all"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold text-slate-800 mb-1">{t.modal.roleLabel}</label>
-                      <select
-                        value={formData.role}
-                        onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-950 font-medium focus:outline-hidden focus:border-[#f26522] transition-all"
-                      >
-                        <option value={lang === 'hi' ? "विधायक / विधानसभा प्रत्याशी" : "MLA / Assembly Candidate"}>{lang === 'hi' ? "विधायक / विधानसभा प्रत्याशी" : "MLA / Assembly Candidate"}</option>
-                        <option value={lang === 'hi' ? "सांसद / लोकसभा प्रत्याशी" : "MP / Parliamentary Candidate"}>{lang === 'hi' ? "सांसद / लोकसभा प्रत्याशी" : "MP / Parliamentary Candidate"}</option>
-                        <option value={lang === 'hi' ? "जिला पंचायत / नगर अध्यक्ष" : "Zila Panchayat / Mayor / Chairman"}>{lang === 'hi' ? "जिला पंचायत / नगर अध्यक्ष" : "Zila Panchayat / Mayor / Chairman"}</option>
-                        <option value={lang === 'hi' ? "अभियान प्रभारी / आईटी सेल" : "Campaign Director / IT Cell"}>{lang === 'hi' ? "अभियान प्रभारी / आईटी सेल" : "Campaign Director / IT Cell"}</option>
-                        <option value={lang === 'hi' ? "संगठन पदाधिकारी" : "Party Official / Supporter"}>{lang === 'hi' ? "संगठन पदाधिकारी" : "Party Official / Supporter"}</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <label className="block text-xs font-bold text-slate-800 mb-1">{t.modal.areaLabel}</label>
-                      <div className="relative">
-                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                          <HiOutlineBuildingLibrary className="w-4 h-4" />
-                        </div>
-                        <input
-                          type="text"
-                          required
-                          placeholder={lang === 'hi' ? "उदा. गोरखपुर ग्रामीण" : "e.g. Gorakhpur Rural"}
-                          value={formData.constituency}
-                          onChange={(e) => setFormData({ ...formData, constituency: e.target.value })}
-                          className="w-full pl-9 pr-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-950 font-medium focus:outline-hidden focus:border-[#f26522] transition-all"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold text-slate-800 mb-1">{t.modal.stateLabel}</label>
-                      <input
-                        type="text"
-                        placeholder={lang === 'hi' ? "उदा. उत्तर प्रदेश" : "e.g. Uttar Pradesh"}
-                        value={formData.state}
-                        onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-950 font-medium focus:outline-hidden focus:border-[#f26522] transition-all"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-slate-800 mb-1">{t.modal.msgLabel}</label>
-                    <textarea
-                      rows={2}
-                      placeholder={lang === 'hi' ? "अपने क्षेत्र का आकार या कस्टमाइजेशन आवश्यकता लिखें..." : "Specify your constituency size or requirements..."}
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-950 font-medium focus:outline-hidden focus:border-[#f26522] transition-all"
-                    ></textarea>
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="w-full py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#f26522] hover:bg-[#d95314] shadow-xs shadow-orange-500/25 transition-all cursor-pointer flex items-center justify-center gap-1.5"
-                  >
-                    <HiOutlineSparkles className="w-4 h-4" />
-                    <span>{t.modal.submitBtn}</span>
-                  </button>
-                </form>
-              ) : (
-                <div className="text-center py-8 space-y-3">
-                  <div className="w-12 h-12 bg-emerald-100 text-[#0a8543] border border-emerald-300 rounded-full flex items-center justify-center mx-auto">
-                    <HiOutlineCheckBadge className="w-6 h-6" />
-                  </div>
-                  <h4 className="font-heading font-black text-lg text-[#0c2340]">{t.modal.thankYou}, {formData.name}!</h4>
-                  <p className="text-xs text-slate-700 max-w-sm mx-auto font-medium">
-                    {t.modal.thankYouMsg}
-                  </p>
-                  <a
-                    href={CONTACT_INFO.whatsappLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#0a8543] hover:bg-[#086b36] text-white font-bold rounded-xl text-xs"
-                  >
-                    <FaWhatsapp className="w-4 h-4" />
-                    <span>{t.modal.openWa}</span>
-                  </a>
-                </div>
-              )}
+              <a
+                href={`tel:${CONTACT_INFO.phoneRaw}`}
+                className="px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-[#0c2340] font-extrabold text-base sm:text-lg shadow-md transition-all flex items-center gap-2"
+              >
+                <HiOutlinePhone className="w-5 h-5 text-[#f26522]" />
+                <span>हमारी टीम से संपर्क करें</span>
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 7. BOTTOM CTA BANNER */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="rounded-2xl bg-gradient-to-r from-[#0c2340] via-[#16365f] to-[#0c2340] p-8 sm:p-10 text-white shadow-xl text-center space-y-4 border border-orange-400/30">
-          <div className="max-w-2xl mx-auto space-y-3">
-            <span className="inline-block bg-orange-500/20 text-orange-300 border border-orange-400/40 px-3.5 py-0.5 rounded-full text-xs font-extrabold tracking-wider uppercase">
-              {lang === 'hi' ? 'विकास दर्पण ऑनबोर्डिंग' : 'Vikas Darpan Live Deployment'}
-            </span>
+      {/* ========================================================
+          4. MARQUEE BANNER SLIDER GALLERY
+      ======================================================== */}
+      <section className="relative z-10">
+        <HeroBannerSlider onOpenDemoModal={onOpenDemoModal} />
+      </section>
 
-            <h2 className="font-heading font-black text-2xl sm:text-3xl tracking-tight text-white !text-white">
-              {brand.name} — {brand.slogan2}
+      {/* ========================================================
+          5. HOW CITIZENS CONNECT (4 Easy Steps)
+      ======================================================== */}
+      <section id="citizen-features" className="max-w-7xl mx-auto px-4 sm:px-6 pt-6">
+        <div className="text-center max-w-3xl mx-auto space-y-4 mb-12">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-sky-700 font-bold text-base">
+            <HiOutlineQrCode className="w-5 h-5" />
+            <span>सरल प्रक्रिया</span>
+          </div>
+
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-[#0c2340]">
+            सिर्फ 4 आसान कदमों में जुड़ें।
+          </h2>
+
+          <p className="text-lg sm:text-xl text-slate-600 font-medium">
+            नागरिकों के लिए ऐप से जुड़ना बेहद आसान और सुरक्षित है।
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {[
+            { step: "कदम 1", title: "QR कोड स्कैन करें", desc: "या ऐप का लिंक खोलें।", icon: <HiOutlineQrCode className="w-10 h-10 text-[#f26522]" /> },
+            { step: "कदम 2", title: "ऐप डाउनलोड करें", desc: "अपने मोबाइल में ऐप इंस्टॉल करें।", icon: <HiOutlineArrowDownTray className="w-10 h-10 text-[#0c2340]" /> },
+            { step: "कदम 3", title: "मोबाइल नंबर डालें", desc: "OTP से अपना अकाउंट बनाएं।", icon: <HiOutlineDevicePhoneMobile className="w-10 h-10 text-[#0a8543]" /> },
+            { step: "कदम 4", title: "ऐप से जुड़ जाएं", desc: "सभी उपलब्ध सुविधाओं का लाभ लें।", icon: <HiOutlineCheckBadge className="w-10 h-10 text-amber-500" /> }
+          ].map((s, idx) => (
+            <div key={idx} className="premium-card p-6 sm:p-8 text-center space-y-4 relative">
+              <span className="inline-block px-3 py-1 rounded-full bg-[#f26522]/10 text-[#f26522] font-extrabold text-sm">
+                {s.step}
+              </span>
+              <div className="w-20 h-20 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center mx-auto shadow-xs">
+                {s.icon}
+              </div>
+              <h3 className="text-2xl font-extrabold text-[#0c2340]">
+                {s.title}
+              </h3>
+              <p className="text-lg text-slate-600 font-medium">
+                {s.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="text-center pt-8">
+          <button
+            onClick={() => handleScrollTo('#live-demo')}
+            className="px-8 py-4 rounded-xl bg-gradient-to-r from-[#0a8543] to-emerald-700 hover:from-emerald-700 hover:to-[#0a8543] text-white font-extrabold text-xl shadow-lg transition-all flex items-center gap-3 mx-auto transform hover:scale-103"
+          >
+            <HiOutlineDevicePhoneMobile className="w-6 h-6" />
+            <span>अभी ऐप चलाकर देखें</span>
+          </button>
+        </div>
+      </section>
+
+      {/* ========================================================
+          7. DIGITAL COMMUNITY SECTION
+      ======================================================== */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-6">
+        <div className="rounded-3xl bg-white border border-slate-200 p-8 sm:p-14 shadow-xl">
+          <div className="text-center max-w-3xl mx-auto space-y-4 mb-12">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-[#f26522] font-bold text-base">
+              <HiOutlineUserGroup className="w-5 h-5" />
+              <span>डिजिटल कम्युनिटी नेटवर्क</span>
+            </div>
+
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-[#0c2340]">
+              अपने क्षेत्र के लोगों को एक ही ऐप पर जोड़ें।
             </h2>
 
-            <p className="text-slate-100 text-xs sm:text-sm max-w-lg mx-auto leading-relaxed font-medium">
-              {lang === 'hi' 
-                ? 'अपने निर्वाचन क्षेत्र में आज ही विकास दर्पण डिजिटल प्लेटफॉर्म शुरू करें। लाइव वॉकथ्रू एवं कोटेशन के लिए संपर्क करें।'
-                : 'Launch Vikas Darpan for your constituency today. Contact our technical team for custom deployment.'}
+            <p className="text-lg sm:text-2xl text-slate-600 font-medium">
+              अपने क्षेत्र के लोगों की जानकारी और सार्वजनिक गतिविधियों का रिकॉर्ड एक ही डिजिटल प्लेटफॉर्म पर संभालें।
             </p>
+          </div>
 
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href={`tel:${CONTACT_INFO.phoneRaw}`}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-white hover:bg-slate-100 text-[#0c2340] shadow-xs transition-all hover:scale-102"
-              >
-                <HiOutlinePhone className="w-4 h-4 text-[#0a8543]" />
-                <span>{t.ctaSection.callBtn} {CONTACT_INFO.phone}</span>
-              </a>
-
-              <a
-                href={CONTACT_INFO.whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-[#0a8543] hover:bg-[#086b36] text-white shadow-xs transition-all hover:scale-102"
-              >
-                <FaWhatsapp className="w-4 h-4" />
-                <span>{t.ctaSection.whatsappBtn}</span>
-              </a>
-
-              <button
-                onClick={onOpenDemoModal}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-[#f26522] hover:bg-[#d95314] text-white shadow-xs shadow-orange-500/30 transition-all cursor-pointer hover:scale-102"
-              >
-                <HiOutlineSparkles className="w-4 h-4" />
-                <span>{t.ctaSection.demoBtn}</span>
-              </button>
+          <div className="relative py-4">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 text-center">
+              {[
+                { name: "नागरिक", color: "border-orange-500 bg-orange-50 text-[#f26522]" },
+                { name: "सदस्य", color: "border-blue-500 bg-blue-50 text-blue-700" },
+                { name: "स्वयंसेवक", color: "border-emerald-500 bg-emerald-50 text-[#0a8543]" },
+                { name: "टीम", color: "border-purple-500 bg-purple-50 text-purple-700" },
+                { name: "गांव", color: "border-amber-500 bg-amber-50 text-amber-700" },
+                { name: "वार्ड", color: "border-sky-500 bg-sky-50 text-sky-700" },
+                { name: "पंचायत", color: "border-teal-500 bg-teal-50 text-teal-700" },
+                { name: "ब्लॉक", color: "border-indigo-500 bg-indigo-50 text-indigo-700" }
+              ].map((item, idx) => (
+                <div
+                  key={idx}
+                  className={`p-6 rounded-2xl border-2 ${item.color} shadow-sm font-extrabold text-xl sm:text-2xl transition-all duration-300 hover:scale-105`}
+                >
+                  {item.name}
+                </div>
+              ))}
             </div>
+
+            <div className="mt-8 p-6 bg-slate-50 border border-slate-200 rounded-2xl text-center">
+              <div className="text-lg sm:text-xl font-bold text-[#0c2340]">
+                एक केंद्रीय ऐप से जुड़े सभी 8 घटक — पारदर्शी, सुरक्षित एवं गतिशील प्रबंधन।
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================
+          8. ADMIN PANEL SECTION
+      ======================================================== */}
+      <section id="admin-panel" className="max-w-7xl mx-auto px-4 sm:px-6 pt-10">
+        <div className="text-center max-w-3xl mx-auto space-y-4 mb-12">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900 text-white font-bold text-base">
+            <HiOutlineComputerDesktop className="w-5 h-5 text-amber-400" />
+            <span>केंद्रीय नियंत्रण कक्ष</span>
+          </div>
+
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-[#0c2340]">
+            पूरा ऐप संभालें, एक ही जगह से।
+          </h2>
+
+          <div className="text-xl sm:text-2xl font-bold text-[#f26522]">
+            आपका ऐप, आपका कंट्रोल, आपकी अपनी टीम।
+          </div>
+
+          <p className="text-lg sm:text-xl text-slate-600 font-medium leading-relaxed">
+            अपने मोबाइल ऐप की सारी जानकारी, नागरिकों का रिकॉर्ड, विकास कार्य, शिकायतें, कार्यक्रम और जरूरी सूचनाएं एक ही एडमिन पैनल से संभालें।
+          </p>
+        </div>
+
+        {/* 22 Admin Features with Visual Avatars, Real Admin Screens & Rich Badges */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {adminFeatures.map((af, idx) => {
+            const adminImg = adminScreenshots[idx % adminScreenshots.length];
+            return (
+              <div
+                key={af.num}
+                className="premium-card p-5 flex flex-col justify-between space-y-4 border border-slate-200/90 hover:border-[#0c2340] transition-all bg-white group rounded-2xl shadow-sm hover:shadow-xl relative overflow-hidden"
+              >
+                {/* Background Subtle Gradient Glow */}
+                <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl ${af.color} rounded-bl-full pointer-events-none`}></div>
+
+                <div className="space-y-3 relative z-10">
+                  {/* Top Thumbnail Image from Admin Screenshots */}
+                  <div className="w-full h-36 rounded-xl overflow-hidden bg-slate-900 border border-slate-200 relative group-hover:scale-102 transition-transform duration-300">
+                    <img
+                      src={adminImg}
+                      alt={af.title}
+                      className="w-full h-full object-cover object-top"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
+
+                    {/* Top Left Module Tag */}
+                    <span className="absolute top-2 left-2 px-2.5 py-0.5 rounded-md bg-[#0c2340]/90 backdrop-blur-md text-amber-300 text-[11px] font-bold border border-white/10">
+                      {af.tag}
+                    </span>
+
+                    {/* Top Right Feature Number Avatar */}
+                    <span className="absolute top-2 right-2 w-7 h-7 rounded-full bg-white text-[#0c2340] text-xs font-extrabold flex items-center justify-center shadow-md">
+                      {af.num}
+                    </span>
+                  </div>
+
+                  {/* Header: Icon Avatar + Feature Title */}
+                  <div className="flex items-center gap-3 pt-1">
+                    <div className="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 shadow-2xs group-hover:bg-[#0c2340] group-hover:text-white transition-colors">
+                      {af.icon}
+                    </div>
+                    <h3 className="text-xl font-extrabold text-[#0c2340] group-hover:text-[#f26522] transition-colors leading-snug">
+                      {af.title}
+                    </h3>
+                  </div>
+
+                  {/* Description */}
+                  <p className="text-sm text-slate-600 font-medium leading-relaxed">
+                    {af.desc}
+                  </p>
+                </div>
+
+                <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold relative z-10">
+                  <span className="text-slate-500">एडमिन कंट्रोल</span>
+                  <span className="text-[#0a8543] flex items-center gap-1">
+                    <HiOutlineCheckCircle className="w-4 h-4" />
+                    <span>पूर्ण अधिकार</span>
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ========================================================
+          9. LIVE DEMO SECTION (Zigzag Video Recordings & Features)
+      ======================================================== */}
+      <section id="live-demo" className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-10">
+        <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#0a8543] font-bold text-base shadow-xs">
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>100% लाइव डेमो और पारदर्शी उत्पाद</span>
+          </div>
+
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-[#0c2340] tracking-tight">
+            पहले ऐप चलाकर देखें, फिर फैसला करें।
+          </h2>
+
+          <p className="text-lg sm:text-2xl text-slate-600 font-medium">
+            हमारे तीनों माध्यमों का लाइव डेमो अभी देखें — पारदर्शी और वास्तविक उत्पाद।
+          </p>
+        </div>
+
+        {/* ZIG-ZAG SHOWCASE 1: Citizen Mobile App Recording (Phone Left, Features Right) */}
+        <div className="bg-gradient-to-br from-orange-50/50 via-white to-amber-50/30 rounded-3xl p-6 sm:p-10 border border-orange-100 shadow-xl mb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+            {/* Left: Smartphone Recording Frame */}
+            <div className="lg:col-span-5 flex justify-center">
+              <div className="relative w-[280px] sm:w-[310px] h-[580px] sm:h-[620px] bg-slate-900 rounded-[44px] p-3 shadow-2xl border-4 border-slate-700/80 ring-1 ring-slate-900/10">
+                {/* Phone Speaker & Notch */}
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-5 bg-slate-900 rounded-b-2xl z-20 flex items-center justify-center">
+                  <div className="w-10 h-1 bg-slate-700 rounded-full"></div>
+                </div>
+
+                {/* Video Container */}
+                <div className="w-full h-full rounded-[34px] overflow-hidden bg-black relative">
+                  <video
+                    src={citizenPromoVideo}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-amber-300 text-xs font-bold border border-white/20 whitespace-nowrap">
+                    📱 सिटिजन मोबाइल ऐप लाइव स्क्रीन
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Citizen App Info & Top Features */}
+            <div className="lg:col-span-7 space-y-6 text-left">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-100 text-[#f26522] font-bold text-sm border border-orange-200">
+                <HiOutlineDevicePhoneMobile className="w-4 h-4" />
+                सिटिजन मोबाइल ऐप
+              </div>
+
+              <h3 className="text-3xl sm:text-4xl font-extrabold text-[#0c2340] leading-tight">
+                जनता से सीधा जुड़ाव — आपके नाम का ब्रांडेड मोबाइल ऐप
+              </h3>
+
+              <p className="text-lg text-slate-600 font-medium leading-relaxed">
+                नागरिकों को किसी दफ्तर के चक्कर नहीं लगाने पड़ेंगे। एक क्लिक में वे अपनी समस्याएं दर्ज कर सकते हैं, विकास कार्यों की प्रगति देख सकते हैं और सीधे आपके साथ जुड़ सकते हैं।
+              </p>
+
+              {/* 4 Key Features Pill Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+                {[
+                  { title: "आसान OTP रजिस्ट्रेशन", desc: "बिना पासवर्ड झंझट, मोबाइल नंबर से 1-क्लिक लॉगिन" },
+                  { title: "फोटो सहित समस्या दर्ज", desc: "स्थान (लोकेशन) व फोटो के साथ त्वरित शिकायत निवारण" },
+                  { title: "विकास कार्य व योजनाएं", desc: "क्षेत्र में चल रहे सभी कार्यों की फोटो व बजट विवरण" },
+                  { title: "डिजिटल पहचान पत्र (ID)", desc: "QR कोड युक्त सदस्य पहचान पत्र सीधे मोबाइल में" }
+                ].map((item, idx) => (
+                  <div key={idx} className="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-start gap-3">
+                    <HiOutlineCheckCircle className="w-5 h-5 text-[#f26522] shrink-0 mt-0.5" />
+                    <div>
+                      <h4 className="text-sm font-extrabold text-[#0c2340]">{item.title}</h4>
+                      <p className="text-xs text-slate-500 font-medium mt-0.5">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex flex-wrap items-center gap-4 pt-3">
+                <button
+                  onClick={onOpenDemoModal}
+                  className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-lg shadow-lg hover:shadow-orange-500/30 transition-all flex items-center gap-2 transform hover:scale-102 cursor-pointer"
+                >
+                  <HiOutlineSparkles className="w-5 h-5" />
+                  <span>फ्री डेमो अभी बुक करें</span>
+                </button>
+
+                <a
+                  href="https://play.google.com/store/apps/details?id=digi.coders.drrkpatel&hl=en_IN"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-[#0c2340] font-extrabold text-base shadow-sm transition-all flex items-center gap-2 cursor-pointer"
+                >
+                  <FaGooglePlay className="w-5 h-5 text-[#0a8543]" />
+                  <span>Play Store ऐप देखें</span>
+                  <HiOutlineArrowTopRightOnSquare className="w-4 h-4 text-slate-400" />
+                </a>
+
+                <a
+                  href="https://election-app-pwa.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0c2340] font-bold text-base transition-all flex items-center gap-2 cursor-pointer"
+                >
+                  <HiOutlineGlobeAlt className="w-5 h-5 text-sky-600" />
+                  <span>ऑनलाइन PWA ऐप</span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        {/* ZIG-ZAG SHOWCASE 2: Admin Panel Recording (Features Left, Laptop Right) */}
+        <div className="bg-gradient-to-br from-slate-900 via-[#0c2340] to-slate-900 rounded-3xl p-6 sm:p-10 border border-slate-800 shadow-2xl text-white">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+            {/* Left: Admin Panel Info & Key Features */}
+            <div className="lg:col-span-7 space-y-6 text-left order-2 lg:order-1">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-amber-300 font-bold text-sm border border-white/20">
+                <HiOutlineComputerDesktop className="w-4 h-4 text-[#f26522]" />
+                कंट्रोल एडमिन पैनल
+              </div>
+
+              <h3 className="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+                संपूर्ण चुनावी व संगठनात्मक नियंत्रण — एक केंद्रीय एडमिन डैशबोर्ड
+              </h3>
+
+              <p className="text-lg text-slate-200 font-medium leading-relaxed">
+                अपने पूरे क्षेत्र की गतिविधियों को कंप्यूटर या मोबाइल से आसानी से मॉनिटर करें। कार्यकर्ताओं को काम सौंपें, समस्याओं के निस्तारण की लाइव स्थिति देखें और डेटा-आधारित रणनीति बनाएं।
+              </p>
+
+              {/* 4 Key Features Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+                {[
+                  { title: "बूथ एवं वार्ड प्रबंधन", desc: "हर बूथ स्तर पर कार्यकर्ताओं और वोटर्स का सुरक्षित डेटाबेस" },
+                  { title: "लाइव शिकायत SLA ट्रैकर", desc: "नागरिक शिकायतों को टीम को सौंपना व 24 घंटे में समाधान" },
+                  { title: "विकास कार्य अपलोड व ट्रैकिंग", desc: "स्वीकृत बजट, कार्य प्रगति और फोटो सीधे पोर्टल पर जोड़ें" },
+                  { title: "डायरेक्ट ब्रॉडकास्ट व सर्वे", desc: "एक क्लिक में सभी नागरिकों को पुश नोटिफिकेशन व व्हाट्सएप अलर्ट" }
+                ].map((item, idx) => (
+                  <div key={idx} className="p-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 flex items-start gap-3">
+                    <HiOutlineCheckCircle className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                    <div>
+                      <h4 className="text-sm font-extrabold text-white">{item.title}</h4>
+                      <p className="text-xs text-slate-300 font-medium mt-0.5">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex flex-wrap items-center gap-4 pt-3">
+                <button
+                  onClick={onOpenDemoModal}
+                  className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-lg shadow-lg hover:shadow-orange-500/30 transition-all flex items-center gap-2 transform hover:scale-102 cursor-pointer"
+                >
+                  <HiOutlineSparkles className="w-5 h-5" />
+                  <span>एडमिन डेमो अभी बुक करें</span>
+                </button>
+
+                <a
+                  href="https://admin-panel-beta-taupe.vercel.app/login"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-extrabold text-base shadow-sm transition-all flex items-center gap-2 cursor-pointer"
+                >
+                  <HiOutlineComputerDesktop className="w-5 h-5 text-amber-300" />
+                  <span>लाइव एडमिन पोर्टल लॉगिन</span>
+                  <HiOutlineArrowTopRightOnSquare className="w-4 h-4 text-slate-400" />
+                </a>
+              </div>
+            </div>
+
+            {/* Right: Realistic Apple/Modern Laptop Device Mockup with Admin Video Recording */}
+            <div className="lg:col-span-5 flex justify-center order-1 lg:order-2">
+              <div className="w-full max-w-[540px] flex flex-col items-center">
+
+                {/* Laptop Display Lid */}
+                <div className="w-full rounded-t-2xl sm:rounded-t-[20px] bg-[#1a202c] p-2.5 sm:p-3 border-2 border-slate-700 shadow-2xl relative">
+                  {/* Web Camera Dot */}
+                  <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-slate-800 border border-slate-600 flex items-center justify-center">
+                    <span className="w-0.5 h-0.5 rounded-full bg-sky-400"></span>
+                  </div>
+
+                  {/* Browser Window Header */}
+                  <div className="bg-slate-900 rounded-t-lg px-3 py-1.5 flex items-center justify-between border-b border-slate-800">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
+                    </div>
+                    <div className="bg-slate-800/80 px-4 py-0.5 rounded-md text-[11px] font-medium text-slate-300 border border-slate-700/60 max-w-[200px] truncate">
+
+                    </div>
+                    <span className="text-[10px] font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-1.5 py-0.5 rounded">
+                      लाइव रिकॉर्डिंग
+                    </span>
+                  </div>
+
+                  {/* Screen Display Frame */}
+                  <div className="aspect-[16/10] bg-black overflow-hidden relative rounded-b-lg">
+                    <video
+                      src={adminPromoVideo}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute bottom-2 left-2 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-md text-amber-300 text-[11px] font-bold border border-white/10 flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                      <span>एडमिन पैनल स्क्रीन रिकॉर्डिंग</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Laptop Base / Keyboard Hinge Bottom */}
+                <div className="w-[106%] h-3.5 sm:h-4.5 bg-gradient-to-b from-[#2d3748] to-[#1a202c] rounded-b-xl border-t border-slate-600/70 shadow-2xl relative flex justify-center">
+                  {/* Laptop Opening Notch */}
+                  <div className="w-16 h-1 bg-[#1a202c] rounded-b-md"></div>
+                </div>
+                {/* Bottom Shadow Footprint */}
+                <div className="w-[88%] h-3 bg-black/60 blur-md rounded-full mt-0.5"></div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+      {/* ========================================================
+          10. FREQUENTLY ASKED QUESTIONS (FAQ Accordion)
+      ======================================================== */}
+      <section id="contact-faq" className="max-w-4xl mx-auto px-4 sm:px-6 pt-10">
+        <div className="text-center space-y-4 mb-10">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-[#f26522] font-bold text-base">
+            <HiOutlineQuestionMarkCircle className="w-5 h-5" />
+            <span>प्रश्नोत्तरी</span>
+          </div>
+
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-[#0c2340]">
+            आपके सवाल, हमारे जवाब।
+          </h2>
+
+          <p className="text-lg sm:text-xl text-slate-600 font-medium">
+            प्लेटफॉर्म से संबंधित अक्सर पूछे जाने वाले जरूरी सवाल।
+          </p>
+        </div>
+
+        <div className="space-y-4">
+          {faqs.map((faq, idx) => {
+            const isOpen = openFaq === idx;
+            return (
+              <div
+                key={idx}
+                className="premium-card overflow-hidden transition-all duration-300"
+              >
+                <button
+                  onClick={() => toggleFaq(idx)}
+                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-extrabold text-xl sm:text-2xl text-[#0c2340] hover:text-[#f26522] transition-colors"
+                >
+                  <span>{faq.q}</span>
+                  <div className={`p-2 rounded-full bg-slate-100 transition-transform duration-300 shrink-0 ${isOpen ? 'rotate-180 bg-orange-100 text-[#f26522]' : 'text-slate-600'}`}>
+                    <HiOutlineChevronDown className="w-5 h-5" />
+                  </div>
+                </button>
+
+                {isOpen && (
+                  <div className="px-5 pb-6 sm:px-6 text-lg sm:text-xl text-slate-600 font-medium border-t border-slate-100 pt-4 leading-relaxed animate-fadeIn">
+                    {faq.a}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ========================================================
+          11. FINAL CTA SECTION (Mission 2027)
+      ======================================================== */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-10">
+        <div className="rounded-3xl bg-gradient-to-br from-[#0c2340] via-[#103058] to-[#040f1c] text-white p-8 sm:p-16 shadow-2xl relative overflow-hidden text-center space-y-6">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-amber-300 font-bold text-base border border-white/15">
+            <HiOutlineSparkles className="w-5 h-5 text-[#f26522]" />
+            <span>मिशन 2027</span>
+          </div>
+
+          <h2 className="text-4xl sm:text-6xl font-extrabold text-white">
+            नेतृत्व आपका, तकनीक हमारी।
+          </h2>
+
+          <div className="text-2xl sm:text-3xl font-extrabold text-amber-300">
+            जनता से सीधा जुड़ाव, डिजिटल नेतृत्व की नई शुरुआत।
+          </div>
+
+          <div className="inline-block px-5 py-2 rounded-xl bg-white/10 border border-white/20 text-orange-200 font-bold text-base sm:text-lg">
+            Your Leadership. Your Community. Your Digital Platform.
+          </div>
+
+          <p className="text-lg sm:text-2xl text-slate-200 font-medium max-w-3xl mx-auto leading-relaxed">
+            अपने क्षेत्र की जानकारी, जनता की समस्याएं, विकास कार्य और सार्वजनिक सूचनाएं — सब कुछ एक ही डिजिटल प्लेटफॉर्म पर।
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+            <button
+              onClick={onOpenDemoModal}
+              className="px-8 py-4 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-xl shadow-lg transition-all transform hover:scale-103"
+            >
+              आज ही फ्री डेमो बुक करें
+            </button>
+
+            <a
+              href={`tel:${CONTACT_INFO.phoneRaw}`}
+              className="px-8 py-4 rounded-xl bg-white hover:bg-slate-100 text-[#0c2340] font-extrabold text-xl shadow-lg transition-all flex items-center gap-2"
+            >
+              <HiOutlinePhone className="w-6 h-6 text-[#f26522]" />
+              <span>हमारी टीम से बात करें</span>
+            </a>
+
+            <button
+              onClick={() => handleScrollTo('#live-demo')}
+              className="px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xl border border-white/20 transition-all flex items-center gap-2"
+            >
+              <HiOutlineGlobeAlt className="w-6 h-6 text-emerald-400" />
+              <span>लाइव ऐप देखें</span>
+            </button>
           </div>
         </div>
       </section>

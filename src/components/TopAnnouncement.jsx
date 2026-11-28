@@ -1,46 +1,42 @@
 import React from 'react';
 import { HiOutlineSparkles, HiOutlinePhone } from 'react-icons/hi2';
 import { FaWhatsapp } from 'react-icons/fa';
-import { useLanguage } from '../context/LanguageContext';
-import { CONTACT_INFO, getBrandInfo } from '../data/platformData';
+import { CONTACT_INFO } from '../data/platformData';
 
 export default function TopAnnouncement() {
-  const { lang, t } = useLanguage();
-  const brand = getBrandInfo(lang);
-
   return (
-    <div className="bg-sky-800 text-white text-xs font-semibold py-1.5 px-4 border-b border-sky-900 shadow-xs">
-      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span className="flex h-2 w-2 relative">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-300 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+    <div className="bg-[#0c2340] text-white py-2 px-3 sm:px-6 border-b border-white/10 text-center relative z-50">
+      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-sm sm:text-base">
+        <div className="flex items-center gap-2 mx-auto sm:mx-0">
+          <span className="flex h-2.5 w-2.5 relative">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#f26522] opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#f26522]"></span>
           </span>
-          <span className="font-extrabold flex items-center gap-1.5 text-white tracking-wide">
-            <HiOutlineSparkles className="w-3.5 h-3.5 text-amber-300" />
-            {brand.name}
+          <span className="font-bold text-amber-300 flex items-center gap-1.5 tracking-wide">
+            <HiOutlineSparkles className="w-4 h-4 text-[#f26522]" />
+            मिशन 2027 —
           </span>
-          <span className="hidden md:inline text-sky-100 font-medium">
-            — {brand.tagline}
+          <span className="font-medium text-slate-100">
+            जनता से सीधा जुड़ाव, डिजिटल नेतृत्व की नई शुरुआत।
           </span>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="hidden md:flex items-center gap-3">
           <a 
             href={`tel:${CONTACT_INFO.phoneRaw}`} 
-            className="inline-flex items-center gap-1.5 text-white hover:text-sky-100 transition-colors bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-md font-bold text-xs"
+            className="inline-flex items-center gap-1.5 text-white hover:text-orange-200 transition-colors bg-white/10 hover:bg-white/20 px-3 py-1 rounded-full font-semibold text-xs sm:text-sm"
           >
-            <HiOutlinePhone className="w-3.5 h-3.5 text-amber-300" />
-            <span>{t.brand.callUs} {CONTACT_INFO.phone}</span>
+            <HiOutlinePhone className="w-4 h-4 text-orange-400" />
+            <span>कॉल: {CONTACT_INFO.phone}</span>
           </a>
           <a 
             href={CONTACT_INFO.whatsappLink} 
             target="_blank" 
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-white transition-colors bg-emerald-600 hover:bg-emerald-500 px-2.5 py-1 rounded-md font-bold text-xs shadow-xs"
+            className="inline-flex items-center gap-1.5 text-white transition-colors bg-[#0a8543] hover:bg-[#086b36] px-3 py-1 rounded-full font-semibold text-xs sm:text-sm shadow-xs"
           >
-            <FaWhatsapp className="w-3.5 h-3.5" />
-            <span>{lang === 'hi' ? 'व्हाट्सएप' : 'WhatsApp'}</span>
+            <FaWhatsapp className="w-4 h-4" />
+            <span>व्हाट्सएप</span>
           </a>
         </div>
       </div>

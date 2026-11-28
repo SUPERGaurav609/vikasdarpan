@@ -1,15 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
 import { 
-  HiOutlineSparkles, 
   HiOutlineBars3, 
   HiOutlineXMark,
+  HiOutlineSparkles,
   HiOutlinePhone
 } from 'react-icons/hi2';
-import { useLanguage } from '../context/LanguageContext';
-import { CONTACT_INFO, getBrandInfo } from '../data/platformData';
-import LanguageSelector from './LanguageSelector';
-
+import { FaWhatsapp } from 'react-icons/fa';
+import { CONTACT_INFO } from '../data/platformData';
 import headerLogoImg from '../assets/header-logo.png';
 
 export default function Navbar({ onOpenDemoModal }) {
@@ -17,38 +14,32 @@ export default function Navbar({ onOpenDemoModal }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [scrollProgress, setScrollProgress] = useState(0);
-  const location = useLocation();
-  const { lang, t } = useLanguage();
-  const brand = getBrandInfo(lang);
 
   const navLinks = [
-    { id: "home", name: lang === 'hi' ? "होम" : "Home", href: "#home" },
-    { id: "admin-panel", name: lang === 'hi' ? "प्रशासनिक हब" : "Admin Panel", href: "#admin-panel" },
-    { id: "citizen-app", name: lang === 'hi' ? "नागरिक ऐप" : "Citizen App", href: "#citizen-app" },
-    { id: "modules", name: lang === 'hi' ? "11 मॉड्यूल्स" : "11 Modules", href: "#modules" },
-    { id: "hierarchy", name: lang === 'hi' ? "पदानुक्रम" : "Hierarchy", href: "#hierarchy" },
-    { id: "contact", name: lang === 'hi' ? "संपर्क" : "Contact", href: "#contact" },
+    { id: "home", name: "होम", href: "#home" },
+    { id: "citizen-benefits", name: "ऐप के फायदे", href: "#citizen-benefits" },
+    { id: "mission-2027", name: "मिशन 2027 चुनाव", href: "#mission-2027" },
+    { id: "citizen-features", name: "ऐप की सुविधाएं", href: "#citizen-features" },
+    { id: "admin-panel", name: "एडमिन पैनल", href: "#admin-panel" },
+    { id: "live-demo", name: "लाइव डेमो", href: "#live-demo" },
+    { id: "faq", name: "संपर्क करें", href: "#contact-faq" },
   ];
 
-  // Scroll Spy and Progress Tracker
   useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY;
       setIsScrolled(scrollY > 20);
 
-      // Calculate total page scroll progress percentage
       const winHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
       if (winHeight > 0) {
         setScrollProgress((scrollY / winHeight) * 100);
       }
 
-      // Detect current active section in view
-      const sectionIds = ['home', 'admin-panel', 'citizen-app', 'modules', 'hierarchy', 'contact'];
+      const sectionIds = ['home', 'citizen-intro', 'citizen-benefits', 'citizen-features', 'admin-panel', 'live-demo', 'contact-faq'];
       for (let i = sectionIds.length - 1; i >= 0; i--) {
         const el = document.getElementById(sectionIds[i]);
         if (el) {
           const rect = el.getBoundingClientRect();
-          // If top of section is within 250px of top viewport
           if (rect.top <= 250) {
             setActiveSection(sectionIds[i]);
             break;
@@ -73,165 +64,147 @@ export default function Navbar({ onOpenDemoModal }) {
   };
 
   return (
-    <nav className={`sticky top-0 z-40 transition-all duration-300 ${
-      isScrolled 
-        ? 'bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-md py-0' 
-        : 'bg-white border-b border-slate-200 shadow-xs'
-    }`}>
-      {/* Scroll Progress Bar at top of header */}
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm transition-all duration-300">
+      {/* Scroll Progress Indicator */}
       <div 
-        className="h-1 bg-gradient-to-r from-[#f26522] via-[#0284c7] to-[#0a8543] transition-all duration-150 ease-out origin-left"
+        className="h-1 bg-gradient-to-r from-[#f26522] via-[#0c2340] to-[#0a8543] transition-all duration-150 ease-out origin-left"
         style={{ width: `${scrollProgress}%` }}
       />
 
-      <div className="max-w-7xl mx-auto px-3 sm:px-6">
-        <div className={`flex items-center justify-between transition-all duration-300 gap-4 ${
-          isScrolled ? 'h-18 sm:h-20' : 'h-20 sm:h-22'
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className={`flex items-center justify-between gap-4 transition-all duration-300 ${
+          isScrolled ? 'h-20' : 'h-22'
         }`}>
-          {/* Brand Logo with cropped prominent header-logo.png */}
-          <a href="#home" onClick={(e) => handleNavClick(e, "#home", "home")} className="flex items-center gap-2 group shrink-0 py-1">
+          {/* Logo with high brand visibility */}
+          <a 
+            href="#home" 
+            onClick={(e) => handleNavClick(e, "#home", "home")} 
+            className="flex items-center gap-3 shrink-0 py-1"
+          >
             <img 
               src={headerLogoImg} 
-              alt={brand.name} 
-              className={`w-auto object-contain transition-all duration-300 group-hover:scale-103 ${
-                isScrolled ? 'h-12 sm:h-14 md:h-16' : 'h-14 sm:h-16 md:h-18'
-              }`}
+              alt="मिशन 2027" 
+              className="h-14 sm:h-16 md:h-18 w-auto object-contain transition-transform hover:scale-102"
             />
           </a>
 
-          {/* Desktop Nav Links with Active Indicator & Smooth Transitions */}
-          <div className="hidden xl:flex items-center gap-1.5 shrink-0">
+          {/* Desktop Menu */}
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
                 <a
-                  key={link.href}
+                  key={link.id}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href, link.id)}
-                  className={`relative px-3.5 py-2 rounded-xl text-xs font-bold transition-all duration-200 whitespace-nowrap cursor-pointer ${
+                  className={`px-3 py-2 rounded-lg font-bold text-lg transition-all duration-200 relative ${
                     isActive 
-                      ? 'text-[#f26522] bg-orange-50/90 font-extrabold shadow-2xs' 
-                      : 'text-slate-700 hover:text-[#f26522] hover:bg-orange-50/50'
-                  }`}
-                >
-                  {link.name}
-                  {/* Active animated bottom dot & highlight bar */}
-                  {isActive && (
-                    <span className="absolute bottom-0.5 left-3 right-3 h-0.5 bg-gradient-to-r from-[#f26522] to-amber-500 rounded-full animate-in fade-in zoom-in duration-200"></span>
-                  )}
-                </a>
-              );
-            })}
-          </div>
-
-          {/* Mid desktop fallback: between lg and xl */}
-          <div className="hidden lg:flex xl:hidden items-center gap-1 shrink-0">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.id;
-              return (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={(e) => handleNavClick(e, link.href, link.id)}
-                  className={`relative px-2.5 py-2 rounded-xl text-xs font-bold transition-all duration-200 whitespace-nowrap cursor-pointer ${
-                    isActive 
-                      ? 'text-[#f26522] bg-orange-50/90 font-extrabold shadow-2xs' 
-                      : 'text-slate-700 hover:text-[#f26522] hover:bg-orange-50/50'
+                      ? 'text-[#f26522] bg-orange-50 font-extrabold' 
+                      : 'text-slate-700 hover:text-[#0c2340] hover:bg-slate-100'
                   }`}
                 >
                   {link.name}
                   {isActive && (
-                    <span className="absolute bottom-0.5 left-2 right-2 h-0.5 bg-[#f26522] rounded-full"></span>
+                    <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#f26522] rounded-full" />
                   )}
                 </a>
               );
             })}
-          </div>
+          </nav>
 
-          {/* Action CTAs & Language Selector */}
-          <div className="hidden md:flex items-center gap-2.5 shrink-0">
-            {/* Clean Language Selector Dropdown */}
-            <LanguageSelector variant="navbar" />
-
-            <a
-              href={`tel:${CONTACT_INFO.phoneRaw}`}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-extrabold text-[#0c2340] bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-all shadow-2xs whitespace-nowrap hover:scale-102"
-            >
-              <HiOutlinePhone className="w-3.5 h-3.5 text-[#0a8543] shrink-0" />
-              <span>{CONTACT_INFO.phone}</span>
-            </a>
-
+          {/* Desktop CTA Button */}
+          <div className="hidden lg:flex items-center gap-3">
             <button
               onClick={onOpenDemoModal}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-extrabold text-white bg-[#f26522] hover:bg-[#d95314] shadow-xs shadow-orange-500/25 transition-all hover:scale-102 active:scale-98 cursor-pointer whitespace-nowrap"
+              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold text-lg shadow-md hover:shadow-lg hover:shadow-orange-500/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2"
             >
-              <HiOutlineSparkles className="w-3.5 h-3.5 shrink-0" />
-              <span>{t.nav.bookDemoBtn}</span>
+              <HiOutlineSparkles className="w-5 h-5" />
+              <span>फ्री डेमो बुक करें</span>
             </button>
           </div>
 
-          {/* Mobile / Tablet Menu Button */}
-          <div className="lg:hidden flex items-center gap-2 shrink-0">
-            <div className="md:hidden">
-              <LanguageSelector variant="navbar" />
-            </div>
+          {/* Mobile Menu Button */}
+          <div className="flex items-center gap-2 lg:hidden">
+            <button
+              onClick={onOpenDemoModal}
+              className="px-3.5 py-2 rounded-lg bg-[#f26522] text-white font-bold text-sm shadow-sm"
+            >
+              फ्री डेमो
+            </button>
+
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-slate-800 hover:text-slate-950 hover:bg-slate-100 focus:outline-hidden cursor-pointer"
-              aria-label="Toggle menu"
+              className="p-2.5 rounded-lg text-slate-700 hover:bg-slate-100 transition-colors focus:outline-none"
+              aria-label="Toggle Navigation"
             >
-              {mobileMenuOpen ? <HiOutlineXMark className="w-5 h-5" /> : <HiOutlineBars3 className="w-5 h-5" />}
+              {mobileMenuOpen ? (
+                <HiOutlineXMark className="w-8 h-8 text-slate-900" />
+              ) : (
+                <HiOutlineBars3 className="w-8 h-8 text-slate-900" />
+              )}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-1.5 shadow-lg animate-fadeIn">
-          <div className="space-y-1">
-            {navLinks.map((link) => (
+      {/* Mobile Drawer Navigation */}
+      <div 
+        className={`lg:hidden fixed inset-x-0 top-full bg-white border-b border-slate-200 shadow-xl transition-all duration-300 ease-in-out overflow-hidden ${
+          mobileMenuOpen ? 'max-h-[85vh] py-4 opacity-100' : 'max-h-0 py-0 opacity-0 pointer-events-none'
+        }`}
+      >
+        <div className="px-5 space-y-2">
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.id;
+            return (
               <a
-                key={link.href}
+                key={link.id}
                 href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
-                className="block px-3 py-2 rounded-lg text-sm font-bold text-slate-800 hover:text-[#f26522] hover:bg-orange-50/60"
+                onClick={(e) => handleNavClick(e, link.href, link.id)}
+                className={`block px-4 py-3 rounded-xl text-lg font-bold transition-colors ${
+                  isActive 
+                    ? 'text-[#f26522] bg-orange-50 font-extrabold' 
+                    : 'text-slate-800 hover:bg-slate-100'
+                }`}
               >
                 {link.name}
               </a>
-            ))}
-          </div>
+            );
+          })}
 
-          <div className="pt-3 border-t border-slate-200 flex flex-col gap-2">
+          <div className="pt-4 border-t border-slate-200 space-y-3">
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenDemoModal();
               }}
-              className="w-full py-2.5 rounded-lg text-center font-extrabold text-xs text-white bg-[#f26522] hover:bg-[#d95314] shadow-xs cursor-pointer"
+              className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-600 text-white font-bold text-lg shadow-md text-center flex items-center justify-center gap-2"
             >
-              {t.nav.bookDemoBtn}
+              <HiOutlineSparkles className="w-5 h-5" />
+              <span>फ्री डेमो बुक करें</span>
             </button>
-            <div className="flex gap-2">
+
+            <div className="grid grid-cols-2 gap-2 pt-1">
               <a
                 href={`tel:${CONTACT_INFO.phoneRaw}`}
-                className="flex-1 flex items-center justify-center gap-1.5 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold text-[#0c2340]"
+                className="py-2.5 px-3 rounded-lg bg-slate-100 text-slate-800 font-bold text-sm text-center flex items-center justify-center gap-1.5"
               >
-                <HiOutlinePhone className="w-3.5 h-3.5 text-[#0a8543]" />
-                <span>{t.nav.callBtn}</span>
+                <HiOutlinePhone className="w-4 h-4 text-[#0c2340]" />
+                <span>कॉल करें</span>
               </a>
               <a
                 href={CONTACT_INFO.whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 flex items-center justify-center gap-1.5 py-2 bg-[#0a8543] hover:bg-[#086b36] rounded-lg text-xs font-bold text-white shadow-xs"
+                className="py-2.5 px-3 rounded-lg bg-emerald-50 text-[#0a8543] border border-emerald-200 font-bold text-sm text-center flex items-center justify-center gap-1.5"
               >
+                <FaWhatsapp className="w-4 h-4" />
                 <span>WhatsApp</span>
               </a>
             </div>
           </div>
         </div>
-      )}
-    </nav>
+      </div>
+    </header>
   );
 }
