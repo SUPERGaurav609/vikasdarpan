@@ -51,12 +51,13 @@ export default function ContactPage() {
     confetti({ particleCount: 70, spread: 60 });
 
     const waText = encodeURIComponent(
-      `*New Inquiry - ${brand.name} Contact Form*\n\n` +
-      `👤 Name: ${formData.name}\n` +
-      `📞 Phone: ${formData.phone}\n` +
-      `🏛️ Role: ${formData.role}\n` +
-      `📍 Constituency: ${formData.constituency}, ${formData.state}\n` +
-      `💬 Message: ${formData.message || 'I want to discuss deploying the Vikas Darpan platform for my constituency.'}`
+      `*नया संपर्क व डेमो अनुरोध — विकास दर्पण*\n` +
+      `_आपकी आवाज़ | बेहतर कल की ओर — जनता से जनहित तक_\n\n` +
+      `👤 नाम: ${formData.name}\n` +
+      `📞 फोन: ${formData.phone}\n` +
+      `🏛️ पद/भूमिका: ${formData.role || 'जनप्रतिनिधि / नागरिक'}\n` +
+      `📍 क्षेत्र / विधानसभा: ${formData.constituency}, ${formData.state}\n` +
+      `💬 संदेश: ${formData.message || 'कृपया मुझे विकास दर्पण ऐप और एडमिन पैनल का लाइव डेमो प्रदान करें।'}`
     );
     
     setTimeout(() => {

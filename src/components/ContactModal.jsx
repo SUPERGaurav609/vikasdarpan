@@ -51,11 +51,12 @@ export default function ContactModal({ isOpen, onClose }) {
     });
 
     const waText = encodeURIComponent(
-      `*नया फ्री डेमो अनुरोध - मिशन 2027*\n\n` +
+      `*नया फ्री डेमो अनुरोध — विकास दर्पण*\n` +
+      `_आपकी आवाज़ | बेहतर कल की ओर — जनता से जनहित तक_\n\n` +
       `👤 नाम: ${formData.name}\n` +
       `📞 मोबाइल नंबर: ${formData.phone}\n` +
       `📍 शहर / जिला: ${formData.city}\n\n` +
-      `कृपया मुझे ऐप और एडमिन पैनल का फ्री डेमो प्रदान करें।`
+      `कृपया मुझे विकास दर्पण ऐप और एडमिन पैनल का फ्री डेमो प्रदान करें।`
     );
 
     setTimeout(() => {
@@ -108,7 +109,7 @@ export default function ContactModal({ isOpen, onClose }) {
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-100 text-[#f26522] font-bold text-xs mb-2">
                 <HiOutlineSparkles className="w-3.5 h-3.5" />
-                मिशन 2027 डिजिटल डेमो
+                विकास दर्पण डिजिटल डेमो
               </div>
               <h2 className="text-2xl font-extrabold text-[#0c2340]">
                 फ्री डेमो अभी बुक करें

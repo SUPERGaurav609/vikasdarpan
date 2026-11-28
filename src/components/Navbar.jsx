@@ -64,7 +64,7 @@ export default function Navbar({ onOpenDemoModal }) {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm transition-all duration-300">
+    <header className="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-xs transition-all duration-300">
       {/* Scroll Progress Indicator */}
       <div 
         className="h-1 bg-gradient-to-r from-[#f26522] via-[#0c2340] to-[#0a8543] transition-all duration-150 ease-out origin-left"

@@ -3,7 +3,8 @@ import {
   HiOutlinePhone, 
   HiOutlineMapPin, 
   HiOutlineSparkles,
-  HiOutlineEnvelope
+  HiOutlineEnvelope,
+  HiOutlineGlobeAlt
 } from 'react-icons/hi2';
 import { FaWhatsapp, FaFacebook, FaInstagram, FaYoutube, FaLinkedin } from 'react-icons/fa';
 import { CONTACT_INFO, SOCIAL_LINKS } from '../data/platformData';
@@ -45,9 +46,23 @@ export default function Footer() {
                 className="h-16 w-auto object-contain"
               />
             </a>
+
+            {/* Official DigiCoders Product Badge */}
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-bold border border-slate-700 shadow-xs">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>An Official Flagship Product of</span>
+              <a 
+                href="https://digicoders.in" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="text-amber-400 hover:text-amber-300 underline font-extrabold"
+              >
+                DigiCoders
+              </a>
+            </div>
             
             <p className="text-base font-medium text-slate-600 leading-relaxed">
-              जनसंपर्क, जनसेवा और सार्वजनिक गतिविधियों के आसान डिजिटल प्रबंधन के लिए एक संपूर्ण प्लेटफॉर्म।
+              <strong>मिशन 2027</strong> एवं <strong>विकास दर्पण</strong> — यह संपूर्ण डिजिटल इलेक्शन व जनसंवाद प्लेटफॉर्म <a href="https://digicoders.in" target="_blank" rel="noopener noreferrer" className="text-[#f26522] font-bold hover:underline">DigiCoders Technologies (digicoders.in)</a> द्वारा विकसित एवं संचालित किया गया है।
             </p>
 
             <div className="pt-1 flex items-center gap-3">
@@ -178,6 +193,18 @@ export default function Footer() {
                 <span>{CONTACT_INFO.email}</span>
               </a>
 
+              <a 
+                href="https://digicoders.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2.5 hover:text-[#f26522] transition-colors"
+              >
+                <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                  <HiOutlineGlobeAlt className="w-4 h-4" />
+                </div>
+                <span className="font-bold text-slate-800 hover:text-[#f26522]">www.digicoders.in</span>
+              </a>
+
               <div className="flex items-start gap-2.5 text-sm text-slate-500 pt-1">
                 <div className="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 mt-0.5">
                   <HiOutlineMapPin className="w-4 h-4" />
@@ -192,9 +219,26 @@ export default function Footer() {
         {/* Bottom Strip */}
         <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500 font-medium">
           <div>
-            © {new Date().getFullYear()} मिशन 2027. सर्वाधिकार सुरक्षित (A Product by DigiCoders Technologies).
+            © {new Date().getFullYear()} मिशन 2027. सर्वाधिकार सुरक्षित | Developed & Managed by{' '}
+            <a 
+              href="https://digicoders.in" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="font-bold text-[#f26522] hover:underline"
+            >
+              DigiCoders Technologies (digicoders.in)
+            </a>
           </div>
           <div className="flex items-center gap-4 text-xs">
+            <a 
+              href="https://digicoders.in" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="text-slate-600 hover:text-[#f26522] font-semibold"
+            >
+              digicoders.in
+            </a>
+            <span>•</span>
             <span>गोपनीयता सुरक्षित</span>
             <span>•</span>
             <span>Made in India 🇮🇳</span>
