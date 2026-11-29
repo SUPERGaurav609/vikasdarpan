@@ -26,14 +26,28 @@ export default async function handler(req, res) {
       return res.status(400).json({ success: false, message: 'Name and Phone are required' });
     }
 
-    // SMTP Transporter configuration with official credentials
+    // SMTP Transporter strictly driven by environment variables (with secure defaults)
+    const smtpHost = process.env.SMTP_HOST || 'mail.vikasdarpan.com';
+    const smtpPort = Number(process.env.SMTP_PORT) || 465;
+    const smtpSecure = process.env.SMTP_SECURE ? process.env.SMTP_SECURE === 'true' : smtpPort === 465;
+    const smtpUser = process.env.SMTP_USER;
+    const smtpPass = process.env.SMTP_PASS;
+
+    if (!smtpUser || !smtpPass) {
+      console.error('[SMTP Config Error] SMTP_USER or SMTP_PASS environment variable is missing.');
+      return res.status(500).json({
+        success: false,
+        message: 'SMTP configuration error: credentials not configured in environment',
+      });
+    }
+
     const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST || 'mail.vikasdarpan.com',
-      port: Number(process.env.SMTP_PORT) || 465,
-      secure: true, // Port 465 uses SSL/TLS
+      host: smtpHost,
+      port: smtpPort,
+      secure: smtpSecure,
       auth: {
-        user: process.env.SMTP_USER || 'mail@vikasdarpan.com',
-        pass: process.env.SMTP_PASS || '-schW%e4hyV]+fEZ',
+        user: smtpUser,
+        pass: smtpPass,
       },
       tls: {
         rejectUnauthorized: false,
@@ -104,13 +118,17 @@ export default async function handler(req, res) {
       </div>
     `;
 
-    // Send email to digicoderstech@gmail.com and mail@vikasdarpan.com
-    const recipients = ['digicoderstech@gmail.com', 'mail@vikasdarpan.com'];
+    // Dynamic receiver emails from INQUIRY_RECEIVER_EMAIL env (supports comma-separated emails)
+    const envReceivers = process.env.INQUIRY_RECEIVER_EMAIL
+      ? process.env.INQUIRY_RECEIVER_EMAIL.split(',').map((e) => e.trim()).filter(Boolean)
+      : ['digicoderstech@gmail.com', 'mail@vikasdarpan.com'];
+
+    const fromAddress = process.env.SMTP_FROM || `"Vikas Darpan Inquiries" <${smtpUser}>`;
 
     const info = await transporter.sendMail({
-      from: `"Vikas Darpan Inquiries" <mail@vikasdarpan.com>`,
-      to: recipients.join(', '),
-      replyTo: email || 'mail@vikasdarpan.com',
+      from: fromAddress,
+      to: envReceivers.join(', '),
+      replyTo: email || smtpUser,
       subject: mailSubject,
       text: `New Inquiry:\nName: ${name}\nPhone: ${phone}\nLocation: ${city || constituency || ''}\nMessage: ${message || ''}`,
       html: htmlContent,
