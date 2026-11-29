@@ -250,9 +250,16 @@ export default function ContactPage() {
                       <input
                         type="tel"
                         required
-                        placeholder="+91 91409 67607"
+                        inputMode="numeric"
+                        maxLength={10}
+                        pattern="[0-9]{10}"
+                        title={lang === 'hi' ? "कृपया 10 अंकों का मान्य मोबाइल नंबर दर्ज करें" : "Please enter a valid 10-digit mobile number"}
+                        placeholder={lang === 'hi' ? "10 अंकों का मोबाइल नंबर" : "10-digit mobile number"}
                         value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        onChange={(e) => {
+                          const numericVal = e.target.value.replace(/[^0-9]/g, '').slice(0, 10);
+                          setFormData({ ...formData, phone: numericVal });
+                        }}
                         className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs text-slate-950 font-medium focus:outline-hidden focus:border-sky-600 focus:bg-white transition-all"
                       />
                     </div>

@@ -152,11 +152,16 @@ export default function ContactModal({ isOpen, onClose }) {
                   <input
                     type="tel"
                     required
+                    inputMode="numeric"
+                    maxLength={10}
                     pattern="[0-9]{10}"
-                    title="कृपया 10 अंकों का मोबाइल नंबर दर्ज करें"
+                    title="कृपया 10 अंकों का मान्य मोबाइल नंबर दर्ज करें"
                     placeholder="10 अंकों का मोबाइल नंबर"
                     value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    onChange={(e) => {
+                      const numericVal = e.target.value.replace(/[^0-9]/g, '').slice(0, 10);
+                      setFormData({ ...formData, phone: numericVal });
+                    }}
                     className="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#f26522] focus:border-[#f26522] text-base font-medium outline-none transition-all"
                   />
                 </div>
