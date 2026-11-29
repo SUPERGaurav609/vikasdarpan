@@ -13,18 +13,7 @@ export const submitWebsiteInquiry = async (formData) => {
     source: formData.source || 'website',
   };
 
-  // 1. Send Email Notification via serverless endpoint (SMTP to mail@vikasdarpan.com)
-  try {
-    fetch('/api/send-inquiry-email', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    }).catch((err) => console.warn('Serverless email trigger note:', err));
-  } catch (e) {
-    console.warn('Email dispatch error:', e);
-  }
-
-  // 2. Also register in backend database (if endpoint available)
+  // 1. Submit directly to backend API (Backend will automatically save to DB & dispatch email notification)
   try {
     const res = await fetch(`${BASE_URL}/public/inquiries`, {
       method: 'POST',
@@ -41,6 +30,15 @@ export const submitWebsiteInquiry = async (formData) => {
   } catch (error) {
     console.error('Failed to submit website inquiry to backend API:', error);
   }
+
+  // 2. Client-side serverless fallback (if backend API is unreachable)
+  try {
+    fetch('/api/send-inquiry-email', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }).catch(() => {});
+  } catch (_) {}
 
   return { success: true };
 };
