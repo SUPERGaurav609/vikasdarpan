@@ -104,10 +104,12 @@ export default async function handler(req, res) {
       </div>
     `;
 
-    // Send email to mail@vikasdarpan.com
+    // Send email to digicoderstech@gmail.com and mail@vikasdarpan.com
+    const recipients = ['digicoderstech@gmail.com', 'mail@vikasdarpan.com'];
+
     const info = await transporter.sendMail({
       from: `"Vikas Darpan Inquiries" <mail@vikasdarpan.com>`,
-      to: 'mail@vikasdarpan.com',
+      to: recipients.join(', '),
       replyTo: email || 'mail@vikasdarpan.com',
       subject: mailSubject,
       text: `New Inquiry:\nName: ${name}\nPhone: ${phone}\nLocation: ${city || constituency || ''}\nMessage: ${message || ''}`,
