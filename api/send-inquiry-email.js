@@ -37,6 +37,10 @@ export default async function handler(req, res) {
       return res.status(503).json({ success: false, message: 'Email service is not configured' });
     }
 
+    const phoneDigits = phone.replace(/\D/g, '');
+    const phoneNumber = phoneDigits.length === 10 ? `+91${phoneDigits}` : `+${phoneDigits}`;
+    const whatsappNumber = phoneDigits.length === 10 ? `91${phoneDigits}` : phoneDigits;
+
     const transporter = nodemailer.createTransport({
       host: smtpHost,
       port: smtpPort,
@@ -70,9 +74,7 @@ export default async function handler(req, res) {
             <tr>
               <td style="padding: 8px 0; font-weight: bold; color: #64748b;">मोबाइल (Phone):</td>
               <td style="padding: 8px 0; color: #0f172a;">
-                <a href="tel:${phone}" style="color: #f26522; font-weight: bold; text-decoration: none;">${phone}</a>
-                &nbsp;|&nbsp;
-                <a href="https://wa.me/${phone.replace(/[^0-9]/g, '')}" style="color: #0a8543; font-weight: bold; text-decoration: none;">WhatsApp</a>
+                <a href="tel:${phoneNumber}" style="color: #f26522; font-weight: bold; text-decoration: none;">${phone}</a>
               </td>
             </tr>
             ${email ? `
@@ -103,6 +105,19 @@ export default async function handler(req, res) {
               <td style="padding: 8px 0; color: #64748b; font-size: 13px;">${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}</td>
             </tr>
           </table>
+          <table role="presentation" style="border-collapse: collapse; margin-top: 20px;">
+            <tr>
+              <td style="padding: 0 8px 8px 0;">
+                <a href="tel:${phoneNumber}" style="display: inline-block; padding: 12px 18px; border-radius: 6px; background-color: #f26522; color: #ffffff; font-weight: bold; text-decoration: none;">Call</a>
+              </td>
+              <td style="padding: 0 8px 8px 0;">
+                <a href="https://wa.me/${whatsappNumber}" style="display: inline-block; padding: 12px 18px; border-radius: 6px; background-color: #0a8543; color: #ffffff; font-weight: bold; text-decoration: none;">WhatsApp</a>
+              </td>
+              <td style="padding: 0 8px 8px 0;">
+                <a href="sms:${phoneNumber}" style="display: inline-block; padding: 12px 18px; border-radius: 6px; background-color: #0c2340; color: #ffffff; font-weight: bold; text-decoration: none;">SMS</a>
+              </td>
+            </tr>
+          </table>
         </div>
         
         <div style="background-color: #f8fafc; padding: 16px; text-align: center; font-size: 12px; color: #94a3b8; border-top: 1px solid #e2e8f0;">
@@ -117,7 +132,7 @@ export default async function handler(req, res) {
       to: 'digicoderstech@gmail.com',
       replyTo: email || smtpUser,
       subject: mailSubject,
-      text: `New Inquiry:\nName: ${name}\nPhone: ${phone}\nLocation: ${city || constituency || ''}\nMessage: ${message || ''}`,
+      text: `New Inquiry:\nName: ${name}\nPhone: ${phone}\nCall: tel:${phoneNumber}\nWhatsApp: https://wa.me/${whatsappNumber}\nSMS: sms:${phoneNumber}\nLocation: ${city || constituency || ''}\nMessage: ${message || ''}`,
       html: htmlContent,
     });
 
