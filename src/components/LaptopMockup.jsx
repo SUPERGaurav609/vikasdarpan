@@ -38,7 +38,6 @@ export default function LaptopMockup() {
           {/* Autoplaying Admin Video */}
           <DeferredVideo
             src={promoVideo}
-            label="एडमिन पैनल वीडियो देखें"
             className="w-full h-[calc(100%-24px)] object-cover bg-black"
           />
         </div>

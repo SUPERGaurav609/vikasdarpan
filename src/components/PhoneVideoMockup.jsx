@@ -36,7 +36,6 @@ export default function PhoneVideoMockup({
           <div className="w-full h-full overflow-hidden relative">
             <DeferredVideo
               src={videoSrc}
-              label="मोबाइल ऐप वीडियो देखें"
               className="w-full h-[106%] object-cover -mt-[5%] rounded-[28px]"
             />
           </div>
