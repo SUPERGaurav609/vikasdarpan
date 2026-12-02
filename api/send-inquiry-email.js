@@ -26,7 +26,11 @@ export default async function handler(req, res) {
       return res.status(400).json({ success: false, message: 'Name and Phone are required' });
     }
 
-    const smtpHost = process.env.SMTP_HOST;
+    const configuredSmtpHost = process.env.SMTP_HOST?.trim();
+    const smtpHost =
+      !configuredSmtpHost || configuredSmtpHost.toLowerCase() === 'mail.vikasdarpan.com'
+        ? '103.120.179.212'
+        : configuredSmtpHost;
     const smtpPort = Number(process.env.SMTP_PORT) || 465;
     const smtpSecure = process.env.SMTP_SECURE ? process.env.SMTP_SECURE === 'true' : smtpPort === 465;
     const smtpUser = process.env.SMTP_USER;
@@ -48,6 +52,9 @@ export default async function handler(req, res) {
       auth: {
         user: smtpUser,
         pass: smtpPass,
+      },
+      tls: {
+        servername: process.env.SMTP_TLS_SERVERNAME || 'mail.vikasdarpan.com',
       },
     });
 

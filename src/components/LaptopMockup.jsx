@@ -1,5 +1,6 @@
 import React from 'react';
 import promoVideo from '../assets/meadia/admin-panel-promo.mp4';
+import DeferredVideo from './DeferredVideo';
 
 export default function LaptopMockup() {
   return (
@@ -35,13 +36,10 @@ export default function LaptopMockup() {
           </div>
 
           {/* Autoplaying Admin Video */}
-          <video
+          <DeferredVideo
             src={promoVideo}
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-[calc(100%-24px)] object-cover bg-black pointer-events-none select-none"
+            label="एडमिन पैनल वीडियो देखें"
+            className="w-full h-[calc(100%-24px)] object-cover bg-black"
           />
         </div>
       </div>

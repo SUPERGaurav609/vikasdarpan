@@ -1,5 +1,6 @@
 import React from 'react';
 import defaultPromoVideo from '../assets/meadia/admin-panel-promo.mp4';
+import DeferredVideo from './DeferredVideo';
 
 export default function PhoneVideoMockup({ 
   videoSrc = defaultPromoVideo, 
@@ -33,13 +34,10 @@ export default function PhoneVideoMockup({
 
           {/* Autoplaying Video - Scaled & Translated to crop out recorded system battery/time status bar */}
           <div className="w-full h-full overflow-hidden relative">
-            <video
+            <DeferredVideo
               src={videoSrc}
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="w-full h-[106%] object-cover -mt-[5%] rounded-[28px] pointer-events-none select-none"
+              label="मोबाइल ऐप वीडियो देखें"
+              className="w-full h-[106%] object-cover -mt-[5%] rounded-[28px]"
             />
           </div>
 

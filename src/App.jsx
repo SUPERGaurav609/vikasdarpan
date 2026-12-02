@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { lazy, Suspense, useState, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import TopAnnouncement from './components/TopAnnouncement';
 import Navbar from './components/Navbar';
@@ -7,15 +7,14 @@ import FloatingCTA from './components/FloatingCTA';
 import ContactModal from './components/ContactModal';
 import BottomDemoToast from './components/BottomDemoToast';
 
-// Pages
-import HomePage from './pages/HomePage';
-import FeaturesPage from './pages/FeaturesPage';
-import AdminPanelPage from './pages/AdminPanelPage';
-import CitizenAppPage from './pages/CitizenAppPage';
-import PosterStudioPage from './pages/PosterStudioPage';
-import PricingPage from './pages/PricingPage';
-import ContactPage from './pages/ContactPage';
-import PrivacyTermsPage from './pages/PrivacyTermsPage';
+const HomePage = lazy(() => import('./pages/HomePage'));
+const FeaturesPage = lazy(() => import('./pages/FeaturesPage'));
+const AdminPanelPage = lazy(() => import('./pages/AdminPanelPage'));
+const CitizenAppPage = lazy(() => import('./pages/CitizenAppPage'));
+const PosterStudioPage = lazy(() => import('./pages/PosterStudioPage'));
+const PricingPage = lazy(() => import('./pages/PricingPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const PrivacyTermsPage = lazy(() => import('./pages/PrivacyTermsPage'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -42,18 +41,20 @@ export default function App() {
 
       {/* Main Body Routes */}
       <main className="flex-grow">
-        <Routes>
-          <Route path="/" element={<HomePage onOpenDemoModal={() => setIsDemoModalOpen(true)} />} />
-          <Route path="/features" element={<FeaturesPage onOpenDemoModal={() => setIsDemoModalOpen(true)} />} />
-          <Route path="/admin-panel" element={<AdminPanelPage onOpenDemoModal={() => setIsDemoModalOpen(true)} />} />
-          <Route path="/citizen-app" element={<CitizenAppPage onOpenDemoModal={() => setIsDemoModalOpen(true)} />} />
-          <Route path="/poster-studio" element={<PosterStudioPage onOpenDemoModal={() => setIsDemoModalOpen(true)} />} />
-          <Route path="/pricing" element={<PricingPage onOpenDemoModal={() => setIsDemoModalOpen(true)} />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/privacy" element={<PrivacyTermsPage />} />
-          <Route path="/terms" element={<PrivacyTermsPage />} />
-          <Route path="*" element={<HomePage onOpenDemoModal={() => setIsDemoModalOpen(true)} />} />
-        </Routes>
+        <Suspense fallback={<div className="min-h-[40vh]" aria-busy="true" />}>
+          <Routes>
+            <Route path="/" element={<HomePage onOpenDemoModal={() => setIsDemoModalOpen(true)} />} />
+            <Route path="/features" element={<FeaturesPage onOpenDemoModal={() => setIsDemoModalOpen(true)} />} />
+            <Route path="/admin-panel" element={<AdminPanelPage onOpenDemoModal={() => setIsDemoModalOpen(true)} />} />
+            <Route path="/citizen-app" element={<CitizenAppPage onOpenDemoModal={() => setIsDemoModalOpen(true)} />} />
+            <Route path="/poster-studio" element={<PosterStudioPage onOpenDemoModal={() => setIsDemoModalOpen(true)} />} />
+            <Route path="/pricing" element={<PricingPage onOpenDemoModal={() => setIsDemoModalOpen(true)} />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/privacy" element={<PrivacyTermsPage />} />
+            <Route path="/terms" element={<PrivacyTermsPage />} />
+            <Route path="*" element={<HomePage onOpenDemoModal={() => setIsDemoModalOpen(true)} />} />
+          </Routes>
+        </Suspense>
       </main>
 
       {/* Global Footer */}

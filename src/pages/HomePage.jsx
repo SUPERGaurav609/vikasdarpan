@@ -49,6 +49,7 @@ import {
 import confetti from 'canvas-confetti';
 import { CONTACT_INFO } from '../data/platformData';
 import HeroBannerSlider from '../components/HeroBannerSlider';
+import DeferredVideo from '../components/DeferredVideo';
 import citizenPromoVideo from '../assets/meadia/citizen-app-promo.mp4';
 import adminPromoVideo from '../assets/meadia/admin-panel-promo.mp4';
 import jantaSamparkImg from '../assets/features/janta-sampark.jpg';
@@ -447,15 +448,7 @@ export default function HomePage({ onOpenDemoModal }) {
 
                     {/* Admin Video Screen (Taller Aspect 16/10.8) */}
                     <div className="aspect-[16/10.8] bg-black overflow-hidden relative rounded-b-lg">
-                      <video
-                        src={adminPromoVideo}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        preload="none"
-                        className="w-full h-full object-cover"
-                      />
+                      <DeferredVideo src={adminPromoVideo} label="एडमिन डैशबोर्ड वीडियो देखें" className="w-full h-full object-cover" />
                       <div className="absolute bottom-2 left-2 px-2.5 py-1 rounded-md bg-black/85 backdrop-blur-xs text-amber-300 text-xs font-bold border border-white/10 flex items-center gap-1.5 shadow-md">
                         <HiOutlineComputerDesktop className="w-4 h-4 text-[#f26522]" />
                         <span>एडमिन डैशबोर्ड रिकॉर्डिंग</span>
@@ -492,14 +485,7 @@ export default function HomePage({ onOpenDemoModal }) {
 
                     {/* Mobile Screen with Citizen App Video (Taller Aspect 9/19.5) */}
                     <div className="relative rounded-[1.8rem] sm:rounded-[2.2rem] overflow-hidden bg-black aspect-[9/19.5] border border-slate-800 shadow-inner">
-                      <video
-                        src={citizenPromoVideo}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        className="w-full h-full object-cover"
-                      />
+                      <DeferredVideo src={citizenPromoVideo} label="नागरिक ऐप वीडियो देखें" className="w-full h-full object-cover" />
 
                       {/* Floating Badge */}
                       <div className="absolute bottom-2.5 left-1.5 right-1.5 px-2.5 py-1 rounded-lg bg-black/85 backdrop-blur-xs text-white text-[9.5px] sm:text-[10.5px] font-extrabold border border-white/15 flex items-center justify-center gap-1 shadow-md">
@@ -868,14 +854,7 @@ export default function HomePage({ onOpenDemoModal }) {
 
                 {/* Video Container */}
                 <div className="w-full h-full rounded-[34px] overflow-hidden bg-black relative">
-                  <video
-                    src={citizenPromoVideo}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="w-full h-full object-cover"
-                  />
+                  <DeferredVideo src={citizenPromoVideo} label="नागरिक ऐप वीडियो देखें" className="w-full h-full object-cover" />
                   <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-amber-300 text-xs font-bold border border-white/20 whitespace-nowrap">
                     📱 सिटिजन मोबाइल ऐप लाइव स्क्रीन
                   </div>
@@ -1041,14 +1020,7 @@ export default function HomePage({ onOpenDemoModal }) {
 
                   {/* Screen Display Frame */}
                   <div className="aspect-[16/10] bg-black overflow-hidden relative rounded-b-lg">
-                    <video
-                      src={adminPromoVideo}
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      className="w-full h-full object-cover"
-                    />
+                    <DeferredVideo src={adminPromoVideo} label="एडमिन पैनल वीडियो देखें" className="w-full h-full object-cover" />
                     <div className="absolute bottom-2 left-2 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-md text-amber-300 text-[11px] font-bold border border-white/10 flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                       <span>Admin Panel Screen Recording</span>
