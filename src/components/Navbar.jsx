@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { 
   HiOutlineBars3, 
   HiOutlineXMark,
@@ -10,6 +11,9 @@ import { CONTACT_INFO } from '../data/platformData';
 import headerLogoImg from '../assets/header-logo.png';
 
 export default function Navbar({ onOpenDemoModal }) {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const isHomePage = pathname === '/';
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
@@ -56,6 +60,10 @@ export default function Navbar({ onOpenDemoModal }) {
   const handleNavClick = (e, href, id) => {
     e.preventDefault();
     setMobileMenuOpen(false);
+    if (!isHomePage) {
+      navigate('/' + href);
+      return;
+    }
     setActiveSection(id || href.replace('#', ''));
     const element = document.querySelector(href);
     if (element) {
@@ -77,8 +85,8 @@ export default function Navbar({ onOpenDemoModal }) {
         }`}>
           {/* Logo with high brand visibility */}
           <a 
-            href="#home" 
-            onClick={(e) => handleNavClick(e, "#home", "home")} 
+            href="/" 
+            onClick={(e) => { e.preventDefault(); navigate('/'); }} 
             className="flex items-center gap-3 shrink-0 py-1"
           >
             <img 

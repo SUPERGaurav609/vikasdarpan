@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { 
   HiOutlinePhone, 
   HiOutlineMapPin, 
@@ -12,6 +12,7 @@ import { CONTACT_INFO, SOCIAL_LINKS } from '../data/platformData';
 import headerLogoImg from '../assets/header-logo.png';
 
 export default function Footer() {
+  const navigate = useNavigate();
   const quickLinks = [
     { name: "होम", href: "#home" },
     { name: "ऐप के फायदे", href: "#citizen-benefits" },
@@ -24,9 +25,8 @@ export default function Footer() {
 
   const handleNavClick = (e, href) => {
     e.preventDefault();
-    const el = document.querySelector(href);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+    if (href.startsWith('#')) {
+      navigate('/' + href);
     }
   };
 
@@ -40,7 +40,7 @@ export default function Footer() {
           
           {/* Col 1: Brand Info & Description */}
           <div className="space-y-4 lg:col-span-1">
-            <a href="#home" onClick={(e) => handleNavClick(e, "#home")} className="inline-block">
+            <a href="/" onClick={(e) => { e.preventDefault(); navigate('/'); }} className="inline-block">
               <img 
                 src={headerLogoImg} 
                 alt="मिशन 2027" 
