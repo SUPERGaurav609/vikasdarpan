@@ -453,6 +453,7 @@ export default function HomePage({ onOpenDemoModal }) {
                         loop
                         muted
                         playsInline
+                        preload="none"
                         className="w-full h-full object-cover"
                       />
                       <div className="absolute bottom-2 left-2 px-2.5 py-1 rounded-md bg-black/85 backdrop-blur-xs text-amber-300 text-xs font-bold border border-white/10 flex items-center gap-1.5 shadow-md">
