@@ -371,14 +371,14 @@ export default function HomePage({ onOpenDemoModal }) {
 
               <div className="space-y-2">
                 <h1 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-2xl sm:text-3xl lg:text-[1.65rem] xl:text-[2.05rem] font-black text-white tracking-tight leading-[1.15]">
-                  <span className="whitespace-nowrap">मिशन 2027</span>
+                  <span className="whitespace-nowrap">Mission 2027</span>
                   <span className="whitespace-nowrap text-slate-100">
-                    <span className="text-[#f26522] mr-1.5">•</span>
+                    <span className="text-[#f26522] mr-1.5">&bull;</span>
                     आपका अपना <span className="text-sky-300">Platform</span>
                   </span>
                 </h1>
                 <div className="text-xl sm:text-2xl xl:text-[1.75rem] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-300 to-emerald-400 tracking-tight leading-snug">
-                  विकास दर्पण
+                  Vikas Darpan • Digital Platform
                 </div>
               </div>
 
@@ -601,7 +601,7 @@ export default function HomePage({ onOpenDemoModal }) {
             <div className="flex items-center gap-3 text-white">
               <span className="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></span>
               <span className="font-extrabold text-base sm:text-lg">
-                मिशन 2027 चुनाव डिजिटल मैनेजमेंट प्लेटफॉर्म
+                Mission 2027 — Election Digital Management Platform
               </span>
             </div>
 
@@ -611,7 +611,7 @@ export default function HomePage({ onOpenDemoModal }) {
                 className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-base sm:text-lg shadow-md transition-all flex items-center gap-2 transform hover:scale-102"
               >
                 <HiOutlineSparkles className="w-5 h-5" />
-                <span>मिशन 2027 की तैयारी शुरू करें →</span>
+                <span>Mission 2027 की तैयारी शुरू करें →</span>
               </button>
 
               <a
@@ -640,15 +640,15 @@ export default function HomePage({ onOpenDemoModal }) {
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-12">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-sky-700 font-bold text-base">
             <HiOutlineQrCode className="w-5 h-5" />
-            <span>सरल प्रक्रिया</span>
+            <span>Simple Process</span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-extrabold text-[#0c2340]">
-            सिर्फ 4 आसान कदमों में जुड़ें।
+            सिर्फ 4 आसान Steps में जुड़ें।
           </h2>
 
           <p className="text-lg sm:text-xl text-slate-600 font-medium">
-            नागरिकों के लिए ऐप से जुड़ना बेहद आसान और सुरक्षित है।
+            नागरिकों के लिए App से जुड़ना बेहद आसान और Secure है।
           </p>
         </div>
 
@@ -695,15 +695,15 @@ export default function HomePage({ onOpenDemoModal }) {
           <div className="text-center max-w-3xl mx-auto space-y-4 mb-12">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-[#f26522] font-bold text-base">
               <HiOutlineUserGroup className="w-5 h-5" />
-              <span>डिजिटल कम्युनिटी नेटवर्क</span>
+              <span>Digital Community Network</span>
             </div>
 
             <h2 className="text-3xl sm:text-5xl font-extrabold text-[#0c2340]">
-              अपने क्षेत्र के लोगों को एक ही ऐप पर जोड़ें।
+              अपने क्षेत्र के लोगों को एक ही App पर जोड़ें।
             </h2>
 
             <p className="text-lg sm:text-2xl text-slate-600 font-medium">
-              अपने क्षेत्र के लोगों की जानकारी और सार्वजनिक गतिविधियों का रिकॉर्ड एक ही डिजिटल प्लेटफॉर्म पर संभालें।
+              अपने क्षेत्र के लोगों की जानकारी और activities का Record एक ही Digital Platform पर संभालें।
             </p>
           </div>
 
@@ -752,15 +752,15 @@ export default function HomePage({ onOpenDemoModal }) {
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-extrabold text-[#0c2340]">
-            पूरा ऐप संभालें, एक ही जगह से।
+            पूरा App संभालें, एक ही जगह से।
           </h2>
 
           <div className="text-xl sm:text-2xl font-bold text-[#f26522]">
-            आपका ऐप, आपका कंट्रोल, आपकी अपनी टीम।
+            आपका App, आपका Control, आपकी अपनी Team।
           </div>
 
           <p className="text-lg sm:text-xl text-slate-600 font-medium leading-relaxed">
-            अपने मोबाइल ऐप की सारी जानकारी, नागरिकों का रिकॉर्ड, विकास कार्य, शिकायतें, कार्यक्रम और जरूरी सूचनाएं एक ही एडमिन पैनल से संभालें।
+            अपने Mobile App की सारी जानकारी, नागरिकों का Record, विकास कार्य, Complaints, Events और जरूरी Notifications एक ही Admin Panel से संभालें।
           </p>
         </div>
 
@@ -841,15 +841,15 @@ export default function HomePage({ onOpenDemoModal }) {
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#0a8543] font-bold text-base shadow-xs">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>100% लाइव डेमो और पारदर्शी उत्पाद</span>
+            <span>100% Live Demo — Transparent Product</span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-extrabold text-[#0c2340] tracking-tight">
-            पहले ऐप चलाकर देखें, फिर फैसला करें।
+            पहले App चलाकर देखें, फिर Decision लें।
           </h2>
 
           <p className="text-lg sm:text-2xl text-slate-600 font-medium">
-            हमारे तीनों माध्यमों का लाइव डेमो अभी देखें — पारदर्शी और वास्तविक उत्पाद।
+            हमारे तीनों माध्यमों का Live Demo अभी देखें — Transparent और Real Product।
           </p>
         </div>
 
@@ -886,24 +886,24 @@ export default function HomePage({ onOpenDemoModal }) {
             <div className="lg:col-span-7 space-y-6 text-left">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-100 text-[#f26522] font-bold text-sm border border-orange-200">
                 <HiOutlineDevicePhoneMobile className="w-4 h-4" />
-                सिटिजन मोबाइल ऐप
+                Citizen Mobile App
               </div>
 
               <h3 className="text-3xl sm:text-4xl font-extrabold text-[#0c2340] leading-tight">
-                जनता से सीधा जुड़ाव — आपके नाम का ब्रांडेड मोबाइल ऐप
+                जनता से सीधा जुड़ाव — आपके नाम का Branded Mobile App
               </h3>
 
               <p className="text-lg text-slate-600 font-medium leading-relaxed">
-                नागरिकों को किसी दफ्तर के चक्कर नहीं लगाने पड़ेंगे। एक क्लिक में वे अपनी समस्याएं दर्ज कर सकते हैं, विकास कार्यों की प्रगति देख सकते हैं और सीधे आपके साथ जुड़ सकते हैं।
+                नागरिकों को किसी दफ्तर के चक्कर नहीं लगाने पड़ेंगे। एक Click में वे अपनी Problems दर्ज कर सकते हैं, विकास कार्यों की Progress देख सकते हैं और सीधे आपके साथ जुड़ सकते हैं।
               </p>
 
               {/* 4 Key Features Pill Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
                 {[
-                  { title: "आसान OTP रजिस्ट्रेशन", desc: "बिना पासवर्ड झंझट, मोबाइल नंबर से 1-क्लिक लॉगिन" },
-                  { title: "फोटो सहित समस्या दर्ज", desc: "स्थान (लोकेशन) व फोटो के साथ त्वरित शिकायत निवारण" },
-                  { title: "विकास कार्य व योजनाएं", desc: "क्षेत्र में चल रहे सभी कार्यों की फोटो व बजट विवरण" },
-                  { title: "डिजिटल पहचान पत्र (ID)", desc: "QR कोड युक्त सदस्य पहचान पत्र सीधे मोबाइल में" }
+                  { title: "आसान OTP Registration", desc: "बिना Password झंझट, Mobile Number से 1-Click Login" },
+                  { title: "Photo सहित समस्या दर्ज", desc: "Location व Photo के साथ त्वरित Complaint निवारण" },
+                  { title: "विकास कार्य व Schemes", desc: "क्षेत्र में चल रहे सभी कार्यों की Photo व Budget विवरण" },
+                  { title: "Digital पहचान पत्र (ID Card)", desc: "QR Code युक्त Member ID Card सीधे Mobile में" }
                 ].map((item, idx) => (
                   <div key={idx} className="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-start gap-3">
                     <HiOutlineCheckCircle className="w-5 h-5 text-[#f26522] shrink-0 mt-0.5" />
@@ -932,7 +932,7 @@ export default function HomePage({ onOpenDemoModal }) {
                   className="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-[#0c2340] font-extrabold text-base shadow-sm transition-all flex items-center gap-2 cursor-pointer"
                 >
                   <FaGooglePlay className="w-5 h-5 text-[#0a8543]" />
-                  <span>Play Store ऐप देखें</span>
+                  <span>Play Store App देखें</span>
                   <HiOutlineArrowTopRightOnSquare className="w-4 h-4 text-slate-400" />
                 </a>
               </div>
@@ -949,24 +949,24 @@ export default function HomePage({ onOpenDemoModal }) {
             <div className="lg:col-span-7 space-y-6 text-left order-2 lg:order-1">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-amber-300 font-bold text-sm border border-white/20">
                 <HiOutlineComputerDesktop className="w-4 h-4 text-[#f26522]" />
-                कंट्रोल एडमिन पैनल
+                Control Admin Panel
               </div>
 
               <h3 className="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
-                संपूर्ण चुनावी व संगठनात्मक नियंत्रण — एक केंद्रीय एडमिन डैशबोर्ड
+                संपूर्ण Election व Organizational Control — एक Central Admin Dashboard
               </h3>
 
               <p className="text-lg text-slate-200 font-medium leading-relaxed">
-                अपने पूरे क्षेत्र की गतिविधियों को कंप्यूटर या मोबाइल से आसानी से मॉनिटर करें। कार्यकर्ताओं को काम सौंपें, समस्याओं के निस्तारण की लाइव स्थिति देखें और डेटा-आधारित रणनीति बनाएं।
+                अपने पूरे क्षेत्र की Activities को Computer या Mobile से आसानी से Monitor करें। Workers को काम सौंपें, Complaints की Live Status देखें और Data-based Strategy बनाएं।
               </p>
 
               {/* 4 Key Features Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
                 {[
-                  { title: "बूथ एवं वार्ड प्रबंधन", desc: "हर बूथ स्तर पर कार्यकर्ताओं और वोटर्स का सुरक्षित डेटाबेस" },
-                  { title: "लाइव शिकायत SLA ट्रैकर", desc: "नागरिक शिकायतों को टीम को सौंपना व 24 घंटे में समाधान" },
-                  { title: "विकास कार्य अपलोड व ट्रैकिंग", desc: "स्वीकृत बजट, कार्य प्रगति और फोटो सीधे पोर्टल पर जोड़ें" },
-                  { title: "डायरेक्ट ब्रॉडकास्ट व सर्वे", desc: "एक क्लिक में सभी नागरिकों को पुश नोटिफिकेशन व व्हाट्सएप अलर्ट" }
+                  { title: "Booth एवं Ward Management", desc: "हर Booth Level पर Workers और Voters का Secure Database" },
+                  { title: "Live Complaint SLA Tracker", desc: "नागरिक Complaints को Team को सौंपना व 24 घंटे में Solution" },
+                  { title: "विकास कार्य Upload व Tracking", desc: "Approved Budget, कार्य Progress और Photo सीधे Portal पर जोड़ें" },
+                  { title: "Direct Broadcast व Survey", desc: "एक Click में सभी नागरिकों को Push Notification व WhatsApp Alert" }
                 ].map((item, idx) => (
                   <div key={idx} className="p-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 flex items-start gap-3">
                     <HiOutlineCheckCircle className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
@@ -1039,7 +1039,7 @@ export default function HomePage({ onOpenDemoModal }) {
                     />
                     <div className="absolute bottom-2 left-2 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-md text-amber-300 text-[11px] font-bold border border-white/10 flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                      <span>एडमिन पैनल स्क्रीन रिकॉर्डिंग</span>
+                      <span>Admin Panel Screen Recording</span>
                     </div>
                   </div>
                 </div>
@@ -1067,7 +1067,7 @@ export default function HomePage({ onOpenDemoModal }) {
         <div className="text-center space-y-4 mb-10">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-[#f26522] font-bold text-base">
             <HiOutlineQuestionMarkCircle className="w-5 h-5" />
-            <span>प्रश्नोत्तरी</span>
+            <span>FAQ — अक्सर पूछे जाने वाले सवाल</span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-extrabold text-[#0c2340]">
@@ -1075,7 +1075,7 @@ export default function HomePage({ onOpenDemoModal }) {
           </h2>
 
           <p className="text-lg sm:text-xl text-slate-600 font-medium">
-            प्लेटफॉर्म से संबंधित अक्सर पूछे जाने वाले जरूरी सवाल।
+            Platform से related अक्सर पूछे जाने वाले जरूरी Questions।
           </p>
         </div>
 
@@ -1119,11 +1119,11 @@ export default function HomePage({ onOpenDemoModal }) {
           </div>
 
           <h2 className="text-4xl sm:text-6xl font-extrabold text-white">
-            नेतृत्व आपका, तकनीक हमारी।
+            Leadership आपका, Technology हमारी।
           </h2>
 
           <div className="text-2xl sm:text-3xl font-extrabold text-amber-300">
-            जनता से सीधा जुड़ाव, डिजिटल नेतृत्व की नई शुरुआत।
+            जनता से सीधा जुड़ाव, Digital Leadership की नई शुरुआत।
           </div>
 
           <div className="inline-block px-5 py-2 rounded-xl bg-white/10 border border-white/20 text-orange-200 font-bold text-base sm:text-lg">
@@ -1131,7 +1131,7 @@ export default function HomePage({ onOpenDemoModal }) {
           </div>
 
           <p className="text-lg sm:text-2xl text-slate-200 font-medium max-w-3xl mx-auto leading-relaxed">
-            अपने क्षेत्र की जानकारी, जनता की समस्याएं, विकास कार्य और सार्वजनिक सूचनाएं — सब कुछ एक ही डिजिटल प्लेटफॉर्म पर।
+            अपने क्षेत्र की जानकारी, जनता की Problems, विकास कार्य और Public Notifications — सब कुछ एक ही Digital Platform पर।
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
@@ -1147,7 +1147,7 @@ export default function HomePage({ onOpenDemoModal }) {
               className="px-8 py-4 rounded-xl bg-white hover:bg-slate-100 text-[#0c2340] font-extrabold text-xl shadow-lg transition-all flex items-center gap-2"
             >
               <HiOutlinePhone className="w-6 h-6 text-[#f26522]" />
-              <span>हमारी टीम से बात करें</span>
+              <span>हमारी Team से बात करें</span>
             </a>
 
             <button
@@ -1155,7 +1155,7 @@ export default function HomePage({ onOpenDemoModal }) {
               className="px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xl border border-white/20 transition-all flex items-center gap-2"
             >
               <HiOutlineGlobeAlt className="w-6 h-6 text-emerald-400" />
-              <span>लाइव ऐप देखें</span>
+              <span>Live App देखें</span>
             </button>
           </div>
         </div>
