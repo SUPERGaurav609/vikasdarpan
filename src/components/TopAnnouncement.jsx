@@ -16,8 +16,11 @@ export default function TopAnnouncement() {
             <HiOutlineSparkles className="w-4 h-4 text-[#f26522]" />
             मिशन 2027 —
           </span>
-          <span className="font-medium text-slate-100">
-            जनता से सीधा जुड़ाव, डिजिटल नेतृत्व की नई शुरुआत।
+          <span className="font-bold text-white">
+            अपना मोबाइल ऐप बनवाएं
+          </span>
+          <span className="hidden xl:inline font-medium text-slate-200">
+            • जनता से सीधा जुड़ाव, डिजिटल नेतृत्व की नई शुरुआत।
           </span>
         </div>
 

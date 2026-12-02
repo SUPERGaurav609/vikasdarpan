@@ -446,47 +446,50 @@ export default function HomePage({ onOpenDemoModal }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
 
-            {/* Left Column: Heading & Slogans focused on Vikas Darpan */}
-            <div className="lg:col-span-5 space-y-4 text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-orange-500/20 via-amber-500/15 to-transparent backdrop-blur-md border border-orange-400/30 text-amber-300 font-bold text-xs sm:text-sm">
-                <HiOutlineSparkles className="w-4 h-4 text-[#f26522]" />
-                <span>जनप्रतिनिधियों एवं डिजिटल नेतृत्व का सशक्त माध्यम</span>
+            {/* Left Column: Heading & CTA Buttons */}
+            <div className="lg:col-span-5 space-y-5 text-left">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-orange-500/20 via-amber-500/15 to-transparent backdrop-blur-md border border-orange-400/30 text-amber-300 font-bold text-sm sm:text-base shadow-sm">
+                <HiOutlineSparkles className="w-4 h-4 text-[#f26522] shrink-0" />
+                <span>अपना मोबाइल ऐप बनवाएं</span>
               </div>
 
-              <div className="space-y-1">
-                <div className="text-sm sm:text-base font-extrabold uppercase tracking-widest text-[#f26522]">
-                  मिशन 2027 चुनावी तैयारी
-                </div>
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight flex flex-wrap items-center gap-2">
-                  <span>विकास दर्पण</span>
-                  <span className="text-base sm:text-lg px-2.5 py-0.5 rounded-md bg-white/10 text-emerald-400 border border-white/15 font-bold self-center">
-                    डिजिटल प्लेटफॉर्म
-                  </span>
+              <div className="space-y-2">
+                <h1 className="text-5xl sm:text-6xl xl:text-7xl font-black text-white tracking-tight leading-[1.08]">
+                  मिशन 2027
                 </h1>
+                <div className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-300 to-emerald-400 tracking-tight leading-snug">
+                  विकास दर्पण
+                </div>
               </div>
 
-              <div className="text-xl sm:text-2xl md:text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-300 to-emerald-400">
-                नेतृत्व आपका, तकनीक हमारी — विकास का असली दर्पण।
-              </div>
+              {/* Hero CTA Buttons: Call, Book Free Demo, WhatsApp in distinct colors */}
+              <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                <a
+                  href={`tel:${CONTACT_INFO.phoneRaw}`}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-blue-500/25 border border-sky-400/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+                >
+                  <HiOutlinePhone className="w-5 h-5 shrink-0" />
+                  <span>कॉल करें</span>
+                </a>
 
-              <p className="text-sm sm:text-base text-slate-200 font-medium leading-relaxed max-w-xl">
-                जनता के बीच अपनी मजबूत पकड़ बनाएं। <strong className="text-amber-300 font-bold">विकास दर्पण</strong> के साथ अपने नाम व पहचान का व्यक्तिगत मोबाइल ऐप और केंद्रीय एडमिन पैनल पाएं।
-              </p>
+                <button
+                  type="button"
+                  onClick={onOpenDemoModal}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-orange-500/30 border border-orange-300/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+                >
+                  <HiOutlineSparkles className="w-5 h-5 shrink-0" />
+                  <span>फ्री डेमो बुक करें</span>
+                </button>
 
-              {/* Quick Feature Badges */}
-              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-xs text-slate-300 font-medium">
-                <div className="flex items-center gap-1.5">
-                  <HiOutlineCheckBadge className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>100% कस्टमाइजेबल</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <HiOutlineCheckBadge className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>सरल हिंदी इंटरफेस</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <HiOutlineCheckBadge className="w-4 h-4 text-orange-400 shrink-0" />
-                  <span>24x7 सहायता</span>
-                </div>
+                <a
+                  href={CONTACT_INFO.whatsappLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-[#25D366] to-[#0a8543] hover:from-emerald-500 hover:to-[#086b36] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-500/25 border border-emerald-300/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+                >
+                  <FaWhatsapp className="w-5 h-5 shrink-0" />
+                  <span>WhatsApp</span>
+                </a>
               </div>
             </div>
 
