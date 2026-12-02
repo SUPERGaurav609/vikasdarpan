@@ -25,6 +25,22 @@ export const submitWebsiteInquiry = async (formData) => {
     throw new Error(`Inquiry submission failed with status ${response.status}`);
   }
 
+  void fetch('/api/send-inquiry-email', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+    keepalive: true,
+  })
+    .then(async (emailResponse) => {
+      const emailResult = await emailResponse.json();
+      if (!emailResponse.ok || !emailResult.success) {
+        throw new Error(emailResult.message || `Email dispatch failed with status ${emailResponse.status}`);
+      }
+    })
+    .catch((error) => {
+      console.warn('Inquiry email dispatch failed:', error);
+    });
+
   return {
     success: true,
     dbSaved: true,
