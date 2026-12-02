@@ -8,7 +8,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
-  assetsInclude: ['**/*.apk'],
+  assetsInclude: ['**/*.apk', '**/*.pdf'],
   server: {
     port: 5173,
     open: false

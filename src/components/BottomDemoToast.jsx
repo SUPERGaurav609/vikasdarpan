@@ -65,7 +65,7 @@ export default function BottomDemoToast({ onOpenDemoModal }) {
             मिशन 2027 ऐप डेमो देखें
           </h4>
           <p className="text-xs text-slate-500 font-medium line-clamp-1">
-            क्लिक करके 1 सेकंड में फ्री डेमो बुक करें
+            1 क्लिक में Book Free Demo
           </p>
         </div>
 

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { 
   HiOutlinePhone, 
   HiOutlineMapPin, 
@@ -133,14 +134,14 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-base font-semibold text-slate-600">
               <li>
-                <a href="#contact-faq" onClick={(e) => handleNavClick(e, "#contact-faq")} className="hover:text-[#f26522] transition-colors">
+                <Link to="/privacy" className="hover:text-[#f26522] transition-colors">
                   गोपनीयता नीति (Privacy Policy)
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#contact-faq" onClick={(e) => handleNavClick(e, "#contact-faq")} className="hover:text-[#f26522] transition-colors">
+                <Link to="/terms" className="hover:text-[#f26522] transition-colors">
                   नियम और शर्तें (Terms & Conditions)
-                </a>
+                </Link>
               </li>
               <li>
                 <span className="text-slate-500 font-normal text-sm">

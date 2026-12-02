@@ -11,7 +11,7 @@ export const translations = {
       heroTitle1: "आपकी आवाज़ | बेहतर कल की ओर — ",
       heroTitle2: "जन-संवाद एवं विकास को दें डिजिटल गति",
       heroDesc: "विकास दर्पण (A Product by DigiCoders) — जनता से जनहित तक। प्रशासनिक कंट्रोल हब और नागरिकों के लिए सहज मोबाइल ऐप। जन समस्या निवारण, विकास कार्य रिपोर्ट, डायनेमिक पोस्टर मेकर और डिजिटल कार्यकर्ता प्रबंधन।",
-      bookDemo: "लाइव डेमो बुक करें",
+      bookDemo: "Book Free Demo",
       callUs: "कॉल करें:",
       whatsappChat: "व्हाट्सएप संदेश",
       support24x7: "24x7 सेवा एवं तकनीकी सहायता"
@@ -24,7 +24,7 @@ export const translations = {
       posterStudio: "पोस्टर स्टूडियो",
       pricing: "प्लान",
       contact: "संपर्क",
-      bookDemoBtn: "डेमो बुक करें",
+      bookDemoBtn: "Book Free Demo",
       callBtn: "कॉल करें"
     },
     metrics: {
@@ -170,7 +170,7 @@ export const translations = {
       desc: "लाइव प्रदर्शन देखने और अपने क्षेत्र के लिए कस्टम ऑनबोर्डिंग हेतु कॉल अथवा व्हाट्सएप पर संपर्क करें।",
       callBtn: "कॉल:",
       whatsappBtn: "व्हाट्सएप संदेश",
-      demoBtn: "डेमो बुक करें"
+      demoBtn: "Book Free Demo"
     },
     footer: {
       desc: "जनप्रतिनिधियों, विधायकों, सांसदों, प्रधानों और चुनाव टीमों के लिए संपूर्ण डिजिटल जन-संवाद एवं सुशासन प्रबंधन प्रणाली।",
@@ -184,7 +184,7 @@ export const translations = {
     },
     modal: {
       badge: "डिजिटल प्लेटफॉर्म डेमो",
-      title: "लाइव प्लेटफॉर्म डेमो बुक करें",
+      title: "Book Free Demo",
       desc: "हमारे विशेषज्ञ आपके विधानसभा/संसदीय क्षेत्र के अनुसार संपूर्ण समाधान का लाइव प्रदर्शन करेंगे।",
       nameLabel: "आपका पूरा नाम *",
       phoneLabel: "मोबाइल / व्हाट्सएप नं. *",
@@ -213,7 +213,7 @@ export const translations = {
       heroTitle1: "Aapki Awaaz | Behtar Kal Ki Ore — ",
       heroTitle2: "Empower Your Constituency With Data & Speed",
       heroDesc: "Vikas Darpan (A Product by DigiCoders) — Janta Se Janhit Tak. Central Command Center & Fast Citizen Mobile App. Jan Samasya Grievance Redressal, Vikas Karya Progress Tracker, Dynamic Poster Studio, and Cadre Management.",
-      bookDemo: "Book VIP Demo",
+      bookDemo: "Book Free Demo",
       callUs: "Call:",
       whatsappChat: "WhatsApp Chat",
       support24x7: "24x7 Campaign & Tech Support"
@@ -226,7 +226,7 @@ export const translations = {
       posterStudio: "Poster Studio",
       pricing: "Pricing",
       contact: "Contact",
-      bookDemoBtn: "Book Demo",
+      bookDemoBtn: "Book Free Demo",
       callBtn: "Call Now"
     },
     metrics: {
@@ -372,7 +372,7 @@ export const translations = {
       desc: "Call or WhatsApp our election tech strategist for a live demonstration, custom walkthrough, and custom quotation.",
       callBtn: "Call:",
       whatsappBtn: "WhatsApp Message",
-      demoBtn: "Book Live Demo"
+      demoBtn: "Book Free Demo"
     },
     footer: {
       desc: "The complete Political Campaign & Constituency Engagement Platform. Empowering elected leaders, MLAs, MPs, and campaign teams with modern governance.",
@@ -386,7 +386,7 @@ export const translations = {
     },
     modal: {
       badge: "Digital Platform Demo",
-      title: "Book a 1-on-1 VIP Demo",
+      title: "Book Free Demo",
       desc: "Our constituency specialists will demonstrate the platform tailored for your assembly or parliamentary area.",
       nameLabel: "Your Full Name *",
       phoneLabel: "Mobile / WhatsApp No. *",

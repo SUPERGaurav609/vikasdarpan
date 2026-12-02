@@ -169,7 +169,7 @@ export default function HeroBannerSlider({ onOpenDemoModal }) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity flex items-end p-2 pointer-events-none rounded-lg">
                   <span className="text-[11px] font-bold text-amber-300 flex items-center gap-1">
-                    <span>डेमो बुक करें</span>
+                    <span>Book Free Demo</span>
                     <HiOutlineArrowRight className="w-3 h-3" />
                   </span>
                 </div>

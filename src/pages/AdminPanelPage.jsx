@@ -160,7 +160,7 @@ export default function AdminPanelPage({ onOpenDemoModal }) {
             onClick={onOpenDemoModal}
             className="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-sky-600 hover:bg-sky-700 shadow-xs transition-all cursor-pointer"
           >
-            {lang === 'hi' ? 'स्क्रीन वॉकथ्रू बुक करें' : 'Book Screen Walkthrough'}
+            Book Free Demo
           </button>
           <a
             href={`tel:${CONTACT_INFO.phoneRaw}`}

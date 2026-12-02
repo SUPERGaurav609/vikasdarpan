@@ -112,7 +112,7 @@ export default function ContactModal({ isOpen, onClose }) {
                 विकास दर्पण डिजिटल डेमो
               </div>
               <h2 className="text-2xl font-extrabold text-[#0c2340]">
-                फ्री डेमो अभी बुक करें
+                Book Free Demo
               </h2>
               <p className="text-sm text-slate-600 font-medium mt-1">
                 अपनी जानकारी दर्ज करें। हमारी टीम 24 घंटे में आपको लाइव डेमो दिखाएगी।
@@ -195,7 +195,7 @@ export default function ContactModal({ isOpen, onClose }) {
                   className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-lg shadow-lg hover:shadow-orange-500/40 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
                 >
                   <HiOutlineSparkles className="w-5 h-5" />
-                  <span>{submitting ? 'भेजा जा रहा है...' : 'फ्री डेमो बुक करें'}</span>
+                  <span>{submitting ? 'भेजा जा रहा है...' : 'Book Free Demo'}</span>
                   <HiOutlineArrowRight className="w-5 h-5" />
                 </button>
               </div>

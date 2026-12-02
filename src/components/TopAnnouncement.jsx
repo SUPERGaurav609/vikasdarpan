@@ -1,9 +1,10 @@
 import React from 'react';
-import { HiOutlineSparkles, HiOutlinePhone } from 'react-icons/hi2';
+import { HiOutlineSparkles, HiOutlinePhone, HiOutlineArrowDownTray } from 'react-icons/hi2';
 import { FaWhatsapp } from 'react-icons/fa';
 import { CONTACT_INFO } from '../data/platformData';
+import brochurePdf from '../assets/meadia/Brochure - Vikas Darpan - Leader Mobile App.pdf';
 
-export default function TopAnnouncement() {
+export default function TopAnnouncement({ onOpenDemoModal }) {
   return (
     <div className="bg-[#0c2340] text-white py-2 px-3 sm:px-6 border-b border-white/10 text-center relative z-50">
       <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-sm sm:text-base">
@@ -22,9 +23,24 @@ export default function TopAnnouncement() {
           <span className="hidden xl:inline font-medium text-slate-200">
             • जनता से सीधा जुड़ाव, डिजिटल नेतृत्व की नई शुरुआत।
           </span>
+          <button
+            onClick={onOpenDemoModal}
+            className="ml-2 inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-[#f26522] hover:bg-orange-600 text-white font-bold text-xs transition-all cursor-pointer"
+          >
+            <HiOutlineSparkles className="w-3 h-3" />
+            Book Free Demo
+          </button>
         </div>
 
         <div className="hidden md:flex items-center gap-3">
+          <a
+            href={brochurePdf}
+            download="Brochure-Vikas-Darpan.pdf"
+            className="inline-flex items-center gap-1.5 text-white transition-colors bg-sky-600 hover:bg-sky-700 px-3 py-1 rounded-full font-semibold text-xs sm:text-sm shadow-xs"
+          >
+            <HiOutlineArrowDownTray className="w-4 h-4" />
+            <span>Download App Brochure</span>
+          </a>
           <a 
             href={`tel:${CONTACT_INFO.phoneRaw}`} 
             className="inline-flex items-center gap-1.5 text-white hover:text-orange-200 transition-colors bg-white/10 hover:bg-white/20 px-3 py-1 rounded-full font-semibold text-xs sm:text-sm"

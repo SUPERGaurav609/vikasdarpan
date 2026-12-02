@@ -100,104 +100,20 @@ export default function HomePage({ onOpenDemoModal }) {
     document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // Section 2 (Directly after Hero): 12 Citizen App Benefits with Neutral Visual Graphics
+  // Section 2: Citizen App Benefits — reordered by priority, minimal detail
   const citizenBenefits = [
-    {
-      id: 1,
-      title: "जनता से सीधा संपर्क",
-      desc: "लोगों को आपसे सीधे जुड़ने का आसान माध्यम मिलेगा।",
-      icon: <HiOutlinePhone className="w-10 h-10 text-[#f26522]" />,
-      svgBg: "from-orange-500/10 via-amber-500/5 to-transparent",
-      graphicType: "connect"
-    },
-    {
-      id: 2,
-      title: "अपना डिजिटल समुदाय",
-      desc: "अपने क्षेत्र के नागरिकों, सदस्यों और स्वयंसेवकों को एक ही जगह जोड़ें।",
-      icon: <HiOutlineUserGroup className="w-10 h-10 text-[#0c2340]" />,
-      svgBg: "from-blue-500/10 via-indigo-500/5 to-transparent",
-      graphicType: "network"
-    },
-    {
-      id: 3,
-      title: "अपनी अलग पहचान",
-      desc: "अपने नाम, फोटो और लोगो के साथ अपना मोबाइल ऐप बनवाएं।",
-      icon: <HiOutlineSparkles className="w-10 h-10 text-[#0a8543]" />,
-      svgBg: "from-emerald-500/10 via-teal-500/5 to-transparent",
-      graphicType: "branding"
-    },
-    {
-      id: 4,
-      title: "अपने काम की जानकारी",
-      desc: "अपने द्वारा किए गए विकास कार्यों की जानकारी जनता तक पहुंचाएं।",
-      icon: <HiOutlineWrenchScrewdriver className="w-10 h-10 text-sky-600" />,
-      svgBg: "from-sky-500/10 via-cyan-500/5 to-transparent",
-      graphicType: "work"
-    },
-    {
-      id: 5,
-      title: "जनता की समस्याएं जानें",
-      desc: "लोगों की समस्याएं सीधे ऐप पर प्राप्त करें।",
-      icon: <HiOutlineChatBubbleLeftRight className="w-10 h-10 text-amber-500" />,
-      svgBg: "from-amber-500/10 via-yellow-500/5 to-transparent",
-      graphicType: "issue"
-    },
-    {
-      id: 6,
-      title: "समय की बचत",
-      desc: "अलग-अलग जगह जानकारी रखने की जरूरत कम होगी।",
-      icon: <HiOutlineCheckBadge className="w-10 h-10 text-emerald-600" />,
-      svgBg: "from-emerald-500/10 via-green-500/5 to-transparent",
-      graphicType: "time"
-    },
-    {
-      id: 7,
-      title: "जरूरी सूचना पहुंचाएं",
-      desc: "महत्वपूर्ण जानकारी सीधे ऐप से साझा करें।",
-      icon: <HiOutlineBellAlert className="w-10 h-10 text-rose-500" />,
-      svgBg: "from-rose-500/10 via-pink-500/5 to-transparent",
-      graphicType: "alert"
-    },
-    {
-      id: 8,
-      title: "जनता की राय जानें",
-      desc: "लोगों के सुझाव और उनकी जरूरतों को समझें।",
-      icon: <HiOutlineCheckCircle className="w-10 h-10 text-indigo-500" />,
-      svgBg: "from-indigo-500/10 via-violet-500/5 to-transparent",
-      graphicType: "poll"
-    },
-    {
-      id: 9,
-      title: "अपनी टीम संभालें",
-      desc: "सदस्यों, स्वयंसेवकों और टीम की जानकारी एक जगह रखें।",
-      icon: <HiOutlineUser className="w-10 h-10 text-teal-600" />,
-      svgBg: "from-teal-500/10 via-emerald-500/5 to-transparent",
-      graphicType: "team"
-    },
-    {
-      id: 10,
-      title: "काम का पूरा रिकॉर्ड",
-      desc: "अपने क्षेत्र के विकास कार्यों और सार्वजनिक गतिविधियों का रिकॉर्ड रखें।",
-      icon: <HiOutlineDocumentCheck className="w-10 h-10 text-blue-600" />,
-      svgBg: "from-blue-500/10 via-sky-500/5 to-transparent",
-      graphicType: "record"
-    },
-    {
-      id: 11,
-      title: "गांव और वार्ड की जानकारी",
-      desc: "गांव, वार्ड, पंचायत और ब्लॉक के अनुसार जानकारी देखें।",
-      icon: <HiOutlineMapPin className="w-10 h-10 text-orange-600" />,
-      svgBg: "from-orange-500/10 via-amber-500/5 to-transparent",
-      graphicType: "map"
-    },
-    {
-      id: 12,
-      title: "कहीं से भी काम संभालें",
-      desc: "मोबाइल या कंप्यूटर से अपने प्लेटफॉर्म का प्रबंधन करें।",
-      icon: <HiOutlineComputerDesktop className="w-10 h-10 text-[#0c2340]" />,
-      svgBg: "from-slate-500/10 via-slate-400/5 to-transparent",
-      graphicType: "cloud"
-    }
+    { id: 1,  title: "जनता से सीधा संपर्क",      icon: <HiOutlinePhone className="w-10 h-10 text-[#f26522]" />,           svgBg: "from-orange-500/10 via-amber-500/5 to-transparent",   img: jantaSamparkImg },
+    { id: 3,  title: "अपनी अलग पहचान",           icon: <HiOutlineSparkles className="w-10 h-10 text-[#0a8543]" />,         svgBg: "from-emerald-500/10 via-teal-500/5 to-transparent",   img: apniPehchanImg },
+    { id: 4,  title: "अपने काम की जानकारी",      icon: <HiOutlineWrenchScrewdriver className="w-10 h-10 text-sky-600" />,  svgBg: "from-sky-500/10 via-cyan-500/5 to-transparent",       img: kaamKiJaankariImg },
+    { id: 5,  title: "जनता की समस्याएं जानें",   icon: <HiOutlineChatBubbleLeftRight className="w-10 h-10 text-amber-500" />, svgBg: "from-amber-500/10 via-yellow-500/5 to-transparent",  img: jantaSamasyaImg },
+    { id: 7,  title: "जरूरी सूचना पहुंचाएं",     icon: <HiOutlineBellAlert className="w-10 h-10 text-rose-500" />,          svgBg: "from-rose-500/10 via-pink-500/5 to-transparent",      img: jarooriSoochanaImg },
+    { id: 8,  title: "जनता की राय जानें",         icon: <HiOutlineCheckCircle className="w-10 h-10 text-indigo-500" />,      svgBg: "from-indigo-500/10 via-violet-500/5 to-transparent",  img: jantaKiRaayImg },
+    { id: 9,  title: "अपनी टीम संभालें",          icon: <HiOutlineUser className="w-10 h-10 text-teal-600" />,              svgBg: "from-teal-500/10 via-emerald-500/5 to-transparent",   img: apniTeamImg },
+    { id: 10, title: "काम का पूरा रिकॉर्ड",       icon: <HiOutlineDocumentCheck className="w-10 h-10 text-blue-600" />,     svgBg: "from-blue-500/10 via-sky-500/5 to-transparent",       img: kaamKaRecordImg },
+    { id: 2,  title: "अपना डिजिटल समुदाय",       icon: <HiOutlineUserGroup className="w-10 h-10 text-[#0c2340]" />,        svgBg: "from-blue-500/10 via-indigo-500/5 to-transparent",    img: digitalCommunityImg },
+    { id: 6,  title: "समय की बचत",               icon: <HiOutlineCheckBadge className="w-10 h-10 text-emerald-600" />,     svgBg: "from-emerald-500/10 via-green-500/5 to-transparent",  img: samayKiBachatImg },
+    { id: 11, title: "गांव और वार्ड की जानकारी",  icon: <HiOutlineMapPin className="w-10 h-10 text-orange-600" />,          svgBg: "from-orange-500/10 via-amber-500/5 to-transparent",   img: gaonWardJaankariImg },
+    { id: 12, title: "कहीं से भी काम संभालें",    icon: <HiOutlineComputerDesktop className="w-10 h-10 text-[#0c2340]" />, svgBg: "from-slate-500/10 via-slate-400/5 to-transparent",    img: kahinSeBhiKaamImg },
   ];
 
   // Section: 20 Complete Citizen App Features with Neutral Theme Images (No Political Faces/Logos)
@@ -454,10 +370,14 @@ export default function HomePage({ onOpenDemoModal }) {
               </div>
 
               <div className="space-y-2">
-                <h1 className="text-5xl sm:text-6xl xl:text-7xl font-black text-white tracking-tight leading-[1.08]">
-                  मिशन 2027
+                <h1 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-2xl sm:text-3xl lg:text-[1.65rem] xl:text-[2.05rem] font-black text-white tracking-tight leading-[1.15]">
+                  <span className="whitespace-nowrap">मिशन 2027</span>
+                  <span className="whitespace-nowrap text-slate-100">
+                    <span className="text-[#f26522] mr-1.5">•</span>
+                    आपका अपना <span className="text-sky-300">Platform</span>
+                  </span>
                 </h1>
-                <div className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-300 to-emerald-400 tracking-tight leading-snug">
+                <div className="text-xl sm:text-2xl xl:text-[1.75rem] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-300 to-emerald-400 tracking-tight leading-snug">
                   विकास दर्पण
                 </div>
               </div>
@@ -469,7 +389,7 @@ export default function HomePage({ onOpenDemoModal }) {
                   className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-blue-500/25 border border-sky-400/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
                 >
                   <HiOutlinePhone className="w-5 h-5 shrink-0" />
-                  <span>कॉल करें</span>
+                  <span>Call Us</span>
                 </a>
 
                 <button
@@ -478,7 +398,7 @@ export default function HomePage({ onOpenDemoModal }) {
                   className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-orange-500/30 border border-orange-300/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
                 >
                   <HiOutlineSparkles className="w-5 h-5 shrink-0" />
-                  <span>फ्री डेमो बुक करें</span>
+                  <span>Book Free Demo</span>
                 </button>
 
                 <a
@@ -517,7 +437,7 @@ export default function HomePage({ onOpenDemoModal }) {
                         <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
                       </div>
                       <span className="text-slate-200 font-bold px-3 py-0.5 bg-slate-800/90 rounded text-xs sm:text-sm border border-slate-700/60 shadow-xs">
-                        विकास दर्पण • केंद्रीय एडमिन पोर्टल
+                        विकास दर्पण • Admin Control Panel
                       </span>
                       <span className="text-[10px] sm:text-xs font-bold text-emerald-400 flex items-center gap-1 bg-emerald-950/70 border border-emerald-500/30 px-2 py-0.5 rounded">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -619,163 +539,32 @@ export default function HomePage({ onOpenDemoModal }) {
           {citizenBenefits.map((b) => (
             <div
               key={b.id}
-              className="premium-card p-6 sm:p-8 flex flex-col justify-between space-y-5 relative overflow-hidden group hover:border-[#f26522] transition-all bg-white"
+              className="premium-card p-5 flex flex-col space-y-4 relative overflow-hidden group hover:border-[#f26522] transition-all bg-white"
             >
-              {/* Subtle Neutral Abstract Vector Backdrop */}
               <div className={`absolute top-0 right-0 w-36 h-36 bg-gradient-to-bl ${b.svgBg} rounded-bl-full pointer-events-none`}></div>
 
-              <div className="space-y-4 relative z-10">
-                {/* Special Real Image for Card 1 (जनता से सीधा संपर्क) */}
-                {b.id === 1 && (
-                  <div className="w-full h-44 rounded-2xl overflow-hidden mb-3 border border-slate-200 shadow-sm group-hover:scale-102 transition-transform duration-300">
-                    <img
-                      src={jantaSamparkImg}
-                      alt="जनता से सीधा संपर्क"
-                      className="w-full h-full object-cover object-center"
-                    />
-                  </div>
-                )}
-
-                {/* Special Real Image for Card 2 (अपना डिजिटल समुदाय) */}
-                {b.id === 2 && (
-                  <div className="w-full h-44 rounded-2xl overflow-hidden mb-3 border border-slate-200 shadow-sm group-hover:scale-102 transition-transform duration-300">
-                    <img
-                      src={digitalCommunityImg}
-                      alt="अपना डिजिटल समुदाय"
-                      className="w-full h-full object-cover object-center"
-                    />
-                  </div>
-                )}
-
-                {/* Special Real Image for Card 3 (अपनी अलग पहचान) */}
-                {b.id === 3 && (
-                  <div className="w-full h-44 rounded-2xl overflow-hidden mb-3 border border-slate-200 shadow-sm group-hover:scale-102 transition-transform duration-300">
-                    <img
-                      src={apniPehchanImg}
-                      alt="अपनी अलग पहचान"
-                      className="w-full h-full object-cover object-center"
-                    />
-                  </div>
-                )}
-
-                {/* Special Real Image for Card 4 (अपने काम की जानकारी) */}
-                {b.id === 4 && (
-                  <div className="w-full h-44 rounded-2xl overflow-hidden mb-3 border border-slate-200 shadow-sm group-hover:scale-102 transition-transform duration-300">
-                    <img
-                      src={kaamKiJaankariImg}
-                      alt="अपने काम की जानकारी"
-                      className="w-full h-full object-cover object-center"
-                    />
-                  </div>
-                )}
-
-                {/* Special Real Image for Card 5 (जनता की समस्याएं जानें) */}
-                {b.id === 5 && (
-                  <div className="w-full h-44 rounded-2xl overflow-hidden mb-3 border border-slate-200 shadow-sm group-hover:scale-102 transition-transform duration-300">
-                    <img
-                      src={jantaSamasyaImg}
-                      alt="जनता की समस्याएं जानें"
-                      className="w-full h-full object-cover object-center"
-                    />
-                  </div>
-                )}
-
-                {/* Special Real Image for Card 6 (समय की बचत) */}
-                {b.id === 6 && (
-                  <div className="w-full h-44 rounded-2xl overflow-hidden mb-3 border border-slate-200 shadow-sm group-hover:scale-102 transition-transform duration-300">
-                    <img
-                      src={samayKiBachatImg}
-                      alt="समय की बचत"
-                      className="w-full h-full object-cover object-center"
-                    />
-                  </div>
-                )}
-
-                {/* Special Real Image for Card 7 (जरूरी सूचना पहुंचाएं) */}
-                {b.id === 7 && (
-                  <div className="w-full h-44 rounded-2xl overflow-hidden mb-3 border border-slate-200 shadow-sm group-hover:scale-102 transition-transform duration-300">
-                    <img
-                      src={jarooriSoochanaImg}
-                      alt="जरूरी सूचना पहुंचाएं"
-                      className="w-full h-full object-cover object-center"
-                    />
-                  </div>
-                )}
-
-                {/* Special Real Image for Card 8 (जनता की राय जानें) */}
-                {b.id === 8 && (
-                  <div className="w-full h-44 rounded-2xl overflow-hidden mb-3 border border-slate-200 shadow-sm group-hover:scale-102 transition-transform duration-300">
-                    <img
-                      src={jantaKiRaayImg}
-                      alt="जनता की राय जानें"
-                      className="w-full h-full object-cover object-center"
-                    />
-                  </div>
-                )}
-
-                {/* Special Real Image for Card 9 (अपनी टीम संभालें) */}
-                {b.id === 9 && (
-                  <div className="w-full h-44 rounded-2xl overflow-hidden mb-3 border border-slate-200 shadow-sm group-hover:scale-102 transition-transform duration-300">
-                    <img
-                      src={apniTeamImg}
-                      alt="अपनी टीम संभालें"
-                      className="w-full h-full object-cover object-center"
-                    />
-                  </div>
-                )}
-
-                {/* Special Real Image for Card 10 (काम का पूरा रिकॉर्ड) */}
-                {b.id === 10 && (
-                  <div className="w-full h-44 rounded-2xl overflow-hidden mb-3 border border-slate-200 shadow-sm group-hover:scale-102 transition-transform duration-300">
-                    <img
-                      src={kaamKaRecordImg}
-                      alt="काम का पूरा रिकॉर्ड"
-                      className="w-full h-full object-cover object-center"
-                    />
-                  </div>
-                )}
-
-                {/* Special Real Image for Card 11 (गांव और वार्ड की जानकारी) */}
-                {b.id === 11 && (
-                  <div className="w-full h-44 rounded-2xl overflow-hidden mb-3 border border-slate-200 shadow-sm group-hover:scale-102 transition-transform duration-300">
-                    <img
-                      src={gaonWardJaankariImg}
-                      alt="गांव और वार्ड की जानकारी"
-                      className="w-full h-full object-cover object-center"
-                    />
-                  </div>
-                )}
-
-                {/* Special Real Image for Card 12 (कहीं से भी काम संभालें) */}
-                {b.id === 12 && (
-                  <div className="w-full h-44 rounded-2xl overflow-hidden mb-3 border border-slate-200 shadow-sm group-hover:scale-102 transition-transform duration-300">
-                    <img
-                      src={kahinSeBhiKaamImg}
-                      alt="कहीं से भी काम संभालें"
-                      className="w-full h-full object-cover object-center"
-                    />
-                  </div>
-                )}
-
-                <div className="flex items-center gap-3.5">
-                  <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center shadow-xs shrink-0">
-                    {b.icon}
-                  </div>
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#0c2340]">
-                    {b.title}
-                  </h3>
-                </div>
-
-                <p className="text-base sm:text-lg text-slate-600 font-medium leading-relaxed">
-                  {b.desc}
-                </p>
+              <div className="w-full h-44 rounded-2xl overflow-hidden border border-slate-200 shadow-sm group-hover:scale-102 transition-transform duration-300">
+                <img src={b.img} alt={b.title} className="w-full h-full object-cover object-center" />
               </div>
 
-              <div className="pt-2 flex items-center justify-between border-t border-slate-100 text-sm font-bold text-[#f26522] relative z-10">
-                <span>डिजिटल सुविधा</span>
-                <span className="flex items-center gap-1 text-emerald-600">
+              <div className="flex items-center gap-3 relative z-10">
+                <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center shadow-xs shrink-0">
+                  {b.icon}
+                </div>
+                <h3 className="text-lg sm:text-xl font-extrabold text-[#0c2340]">{b.title}</h3>
+              </div>
+
+              <div className="pt-2 flex items-center justify-between border-t border-slate-100 relative z-10">
+                <button
+                  onClick={onOpenDemoModal}
+                  className="text-sm font-bold text-[#f26522] hover:underline cursor-pointer flex items-center gap-1"
+                >
+                  <HiOutlineSparkles className="w-4 h-4" />
+                  Book Free Demo
+                </button>
+                <span className="flex items-center gap-1 text-emerald-600 text-sm font-bold">
                   <HiOutlineCheckCircle className="w-5 h-5" />
-                  <span>सक्रिय</span>
+                  सक्रिय
                 </span>
               </div>
             </div>
@@ -786,9 +575,9 @@ export default function HomePage({ onOpenDemoModal }) {
         <div className="text-center pt-8">
           <button
             onClick={onOpenDemoModal}
-            className="px-8 py-4 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-xl shadow-lg transition-all transform hover:scale-103"
+            className="px-8 py-4 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-xl shadow-lg transition-all transform hover:scale-103 cursor-pointer"
           >
-            फ्री डेमो बुक करें
+            Book Free Demo
           </button>
         </div>
       </section>
@@ -865,22 +654,22 @@ export default function HomePage({ onOpenDemoModal }) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
-            { step: "कदम 1", title: "QR कोड स्कैन करें", desc: "या ऐप का लिंक खोलें।", icon: <HiOutlineQrCode className="w-10 h-10 text-[#f26522]" /> },
-            { step: "कदम 2", title: "ऐप डाउनलोड करें", desc: "अपने मोबाइल में ऐप इंस्टॉल करें।", icon: <HiOutlineArrowDownTray className="w-10 h-10 text-[#0c2340]" /> },
-            { step: "कदम 3", title: "मोबाइल नंबर डालें", desc: "OTP से अपना अकाउंट बनाएं।", icon: <HiOutlineDevicePhoneMobile className="w-10 h-10 text-[#0a8543]" /> },
-            { step: "कदम 4", title: "ऐप से जुड़ जाएं", desc: "सभी उपलब्ध सुविधाओं का लाभ लें।", icon: <HiOutlineCheckBadge className="w-10 h-10 text-amber-500" /> }
+            { step: "Step 1", title: "QR Code या Play Store", desc: "QR स्कैन करें या Play Store से ऐप डाउनलोड करें।", icon: <HiOutlineQrCode className="w-10 h-10 text-[#f26522]" /> },
+            { step: "Step 2", title: "अपना Area चुनें", desc: "अपना गांव, वार्ड या पंचायत सेलेक्ट करें।", icon: <HiOutlineMapPin className="w-10 h-10 text-[#0c2340]" /> },
+            { step: "Step 3", title: "Number डालें", desc: "मोबाइल नंबर डालें और OTP से वेरीफाई करें।", icon: <HiOutlineDevicePhoneMobile className="w-10 h-10 text-[#0a8543]" /> },
+            { step: "Step 4", title: "App से जुड़ जाएं", desc: "सभी सुविधाओं का लाभ लें — बिल्कुल मुफ्त।", icon: <HiOutlineCheckBadge className="w-10 h-10 text-amber-500" /> }
           ].map((s, idx) => (
-            <div key={idx} className="premium-card p-6 sm:p-8 text-center space-y-4 relative">
-              <span className="inline-block px-3 py-1 rounded-full bg-[#f26522]/10 text-[#f26522] font-extrabold text-sm">
+            <div key={idx} className="premium-card p-6 sm:p-8 text-center space-y-4 relative bg-white hover:border-[#f26522] transition-all group">
+              <span className="inline-block px-4 py-1 rounded-full bg-gradient-to-r from-[#f26522] to-amber-500 text-white font-extrabold text-sm shadow-sm">
                 {s.step}
               </span>
-              <div className="w-20 h-20 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center mx-auto shadow-xs">
+              <div className="w-20 h-20 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center mx-auto shadow-xs group-hover:bg-orange-50 transition-colors">
                 {s.icon}
               </div>
-              <h3 className="text-2xl font-extrabold text-[#0c2340]">
+              <h3 className="text-xl font-extrabold text-[#0c2340]">
                 {s.title}
               </h3>
-              <p className="text-lg text-slate-600 font-medium">
+              <p className="text-base text-slate-600 font-medium">
                 {s.desc}
               </p>
             </div>
@@ -889,11 +678,11 @@ export default function HomePage({ onOpenDemoModal }) {
 
         <div className="text-center pt-8">
           <button
-            onClick={() => handleScrollTo('#live-demo')}
-            className="px-8 py-4 rounded-xl bg-gradient-to-r from-[#0a8543] to-emerald-700 hover:from-emerald-700 hover:to-[#0a8543] text-white font-extrabold text-xl shadow-lg transition-all flex items-center gap-3 mx-auto transform hover:scale-103"
+            onClick={onOpenDemoModal}
+            className="px-8 py-4 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-xl shadow-lg transition-all flex items-center gap-3 mx-auto transform hover:scale-103 cursor-pointer"
           >
-            <HiOutlineDevicePhoneMobile className="w-6 h-6" />
-            <span>अभी ऐप चलाकर देखें</span>
+            <HiOutlineSparkles className="w-6 h-6" />
+            <span>Book Free Demo</span>
           </button>
         </div>
       </section>
@@ -939,10 +728,14 @@ export default function HomePage({ onOpenDemoModal }) {
               ))}
             </div>
 
-            <div className="mt-8 p-6 bg-slate-50 border border-slate-200 rounded-2xl text-center">
-              <div className="text-lg sm:text-xl font-bold text-[#0c2340]">
-                एक केंद्रीय ऐप से जुड़े सभी 8 घटक — पारदर्शी, सुरक्षित एवं गतिशील प्रबंधन।
-              </div>
+            <div className="mt-8 p-6 bg-gradient-to-r from-[#f26522] to-amber-500 rounded-2xl text-center">
+              <button
+                onClick={onOpenDemoModal}
+                className="text-white font-extrabold text-lg sm:text-xl cursor-pointer hover:underline flex items-center gap-2 mx-auto"
+              >
+                <HiOutlineSparkles className="w-6 h-6" />
+                Book Free Demo
+              </button>
             </div>
           </div>
         </div>
@@ -955,7 +748,7 @@ export default function HomePage({ onOpenDemoModal }) {
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-12">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900 text-white font-bold text-base">
             <HiOutlineComputerDesktop className="w-5 h-5 text-amber-400" />
-            <span>केंद्रीय नियंत्रण कक्ष</span>
+            <span>Admin Control Panel</span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-extrabold text-[#0c2340]">
@@ -971,74 +764,74 @@ export default function HomePage({ onOpenDemoModal }) {
           </p>
         </div>
 
-        {/* 16 PWA Citizen App Screens & Features with Real Screen Thumbnails */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {adminFeatures.map((af, idx) => {
-            const adminImg = [
-              pwaHomeScreenshot,
-              pwaAboutScreenshot,
-              pwaWorksScreenshot,
-              pwaEventsScreenshot,
-              pwaPollsScreenshot,
-              pwaComplaintsScreenshot,
-              pwaMembershipScreenshot,
-              pwaGalleryScreenshot,
-              pwaNewsScreenshot,
-              pwaMenuScreenshot,
-              pwaManifestoScreenshot,
-              pwaPosterScreenshot,
-              pwaVideoScreenshot,
-              pwaNotificationsScreenshot,
-              pwaPrivacyScreenshot,
-              pwaTermsScreenshot
-            ][idx];
-            const isFullAppCard = true;
-            return (
-              <div
-                key={af.num}
-                className="premium-card p-5 flex flex-col justify-between space-y-4 border border-slate-200/90 hover:border-[#0c2340] transition-all bg-white group rounded-2xl shadow-sm hover:shadow-xl relative overflow-hidden"
-              >
-                {/* Background Subtle Gradient Glow */}
-                <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl ${af.color} rounded-bl-full pointer-events-none`}></div>
+        {/* Admin Panel Screens — Marquee Scroll with Mobile Frame */}
+        <div
+          className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0c2340] via-[#143d70] to-[#0c2340] p-3 sm:p-4 border border-slate-700"
+          onMouseEnter={(e) => e.currentTarget.querySelector('.marquee-inner').style.animationPlayState = 'paused'}
+          onMouseLeave={(e) => e.currentTarget.querySelector('.marquee-inner').style.animationPlayState = 'running'}
+        >
+          {/* Vignette edges */}
+          <div className="absolute left-0 top-0 bottom-0 w-12 bg-gradient-to-r from-[#0c2340] to-transparent pointer-events-none z-10"></div>
+          <div className="absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-[#0c2340] to-transparent pointer-events-none z-10"></div>
 
-                <div className="space-y-3 relative z-10">
-                  {/* Top Thumbnail Image from App Screenshots */}
-                  <div className="w-full bg-gradient-to-b from-slate-50 to-orange-50/30 flex items-center justify-center py-2 rounded-xl overflow-hidden border border-slate-200 relative group-hover:scale-102 transition-transform duration-300">
+          <div
+            className="marquee-inner flex gap-5 w-max"
+            style={{ animation: 'marqueeScroll 40s linear infinite' }}
+          >
+            {[...[
+              { img: pwaHomeScreenshot, title: adminFeatures[0].title },
+              { img: pwaAboutScreenshot, title: adminFeatures[1].title },
+              { img: pwaWorksScreenshot, title: adminFeatures[2].title },
+              { img: pwaEventsScreenshot, title: adminFeatures[3].title },
+              { img: pwaPollsScreenshot, title: adminFeatures[4].title },
+              { img: pwaComplaintsScreenshot, title: adminFeatures[5].title },
+              { img: pwaMembershipScreenshot, title: adminFeatures[6].title },
+              { img: pwaGalleryScreenshot, title: adminFeatures[7].title },
+              { img: pwaNewsScreenshot, title: adminFeatures[8].title },
+              { img: pwaMenuScreenshot, title: adminFeatures[9].title },
+              { img: pwaManifestoScreenshot, title: adminFeatures[10].title },
+              { img: pwaPosterScreenshot, title: adminFeatures[11].title },
+              { img: pwaVideoScreenshot, title: adminFeatures[12].title },
+              { img: pwaNotificationsScreenshot, title: adminFeatures[13].title },
+              { img: pwaPrivacyScreenshot, title: adminFeatures[14].title },
+              { img: pwaTermsScreenshot, title: adminFeatures[15].title },
+            ], ...[
+              { img: pwaHomeScreenshot, title: adminFeatures[0].title },
+              { img: pwaAboutScreenshot, title: adminFeatures[1].title },
+              { img: pwaWorksScreenshot, title: adminFeatures[2].title },
+              { img: pwaEventsScreenshot, title: adminFeatures[3].title },
+              { img: pwaPollsScreenshot, title: adminFeatures[4].title },
+              { img: pwaComplaintsScreenshot, title: adminFeatures[5].title },
+              { img: pwaMembershipScreenshot, title: adminFeatures[6].title },
+              { img: pwaGalleryScreenshot, title: adminFeatures[7].title },
+            ]].map((item, idx) => (
+              <div
+                key={idx}
+                onClick={onOpenDemoModal}
+                className="shrink-0 cursor-pointer group/card"
+              >
+                {/* Mobile Frame */}
+                <div className="w-[130px] sm:w-[150px] bg-slate-900 rounded-[2rem] p-2 border-2 border-slate-600 shadow-xl">
+                  <div className="w-full aspect-[9/19] rounded-[1.5rem] overflow-hidden bg-black relative">
                     <img
-                      src={adminImg}
-                      alt={af.title}
-                      className="w-full h-auto max-h-[460px] object-contain rounded-lg shadow-sm border border-slate-200/60"
+                      src={item.img}
+                      alt={item.title}
+                      className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-300"
                       loading="lazy"
                     />
-                  </div>
-
-                  {/* Header: Icon Avatar + Feature Title */}
-                  <div className="flex items-center gap-3 pt-1">
-                    <div className="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 shadow-2xs group-hover:bg-[#0c2340] group-hover:text-white transition-colors">
-                      {af.icon}
+                    <div className="absolute inset-0 bg-black/0 group-hover/card:bg-black/40 transition-colors flex items-center justify-center">
+                      <span className="opacity-0 group-hover/card:opacity-100 transition-opacity text-white text-xs font-bold bg-[#f26522] px-2 py-1 rounded-full">
+                        Enquire Now
+                      </span>
                     </div>
-                    <h3 className="text-xl font-extrabold text-[#0c2340] group-hover:text-[#f26522] transition-colors leading-snug">
-                      {af.title}
-                    </h3>
                   </div>
-
-                  {/* Description */}
-                  <p className="text-sm text-slate-600 font-medium leading-relaxed">
-                    {af.desc}
-                  </p>
                 </div>
-
-                <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold relative z-10">
-                  <span className="text-slate-500">एडमिन कंट्रोल</span>
-                  <span className="text-[#0a8543] flex items-center gap-1">
-                    <HiOutlineCheckCircle className="w-4 h-4" />
-                    <span>पूर्ण अधिकार</span>
-                  </span>
-                </div>
+                <p className="text-center text-white text-[10px] sm:text-xs font-bold mt-2 max-w-[130px] sm:max-w-[150px] truncate">{item.title}</p>
               </div>
-            );
-          })}
+            ))}
+          </div>
         </div>
+        <style>{`@keyframes marqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }`}</style>
       </section>
 
       {/* ========================================================
@@ -1129,7 +922,7 @@ export default function HomePage({ onOpenDemoModal }) {
                   className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-lg shadow-lg hover:shadow-orange-500/30 transition-all flex items-center gap-2 transform hover:scale-102 cursor-pointer"
                 >
                   <HiOutlineSparkles className="w-5 h-5" />
-                  <span>फ्री डेमो अभी बुक करें</span>
+                  <span>Book Free Demo</span>
                 </button>
 
                 <a
@@ -1141,16 +934,6 @@ export default function HomePage({ onOpenDemoModal }) {
                   <FaGooglePlay className="w-5 h-5 text-[#0a8543]" />
                   <span>Play Store ऐप देखें</span>
                   <HiOutlineArrowTopRightOnSquare className="w-4 h-4 text-slate-400" />
-                </a>
-
-                <a
-                  href="https://election-app-pwa.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-6 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0c2340] font-bold text-base transition-all flex items-center gap-2 cursor-pointer"
-                >
-                  <HiOutlineGlobeAlt className="w-5 h-5 text-sky-600" />
-                  <span>ऑनलाइन PWA ऐप</span>
                 </a>
               </div>
             </div>
@@ -1202,17 +985,17 @@ export default function HomePage({ onOpenDemoModal }) {
                   className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-lg shadow-lg hover:shadow-orange-500/30 transition-all flex items-center gap-2 transform hover:scale-102 cursor-pointer"
                 >
                   <HiOutlineSparkles className="w-5 h-5" />
-                  <span>एडमिन डेमो अभी बुक करें</span>
+                  <span>Book Free Demo</span>
                 </button>
 
                 <a
-                  href="https://admin-panel-beta-taupe.vercel.app/login"
+                  href="https://demo.vikasdarpan.com/login"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-extrabold text-base shadow-sm transition-all flex items-center gap-2 cursor-pointer"
                 >
                   <HiOutlineComputerDesktop className="w-5 h-5 text-amber-300" />
-                  <span>लाइव एडमिन पोर्टल लॉगिन</span>
+                  <span>Admin Control Panel Login</span>
                   <HiOutlineArrowTopRightOnSquare className="w-4 h-4 text-slate-400" />
                 </a>
               </div>
@@ -1354,9 +1137,9 @@ export default function HomePage({ onOpenDemoModal }) {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <button
               onClick={onOpenDemoModal}
-              className="px-8 py-4 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-xl shadow-lg transition-all transform hover:scale-103"
+              className="px-8 py-4 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-xl shadow-lg transition-all transform hover:scale-103 cursor-pointer"
             >
-              आज ही फ्री डेमो बुक करें
+              Book Free Demo
             </button>
 
             <a

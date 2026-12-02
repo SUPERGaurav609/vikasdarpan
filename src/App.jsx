@@ -35,7 +35,7 @@ export default function App() {
       <ScrollToTop />
       
       {/* Top Announcement Bar */}
-      <TopAnnouncement />
+      <TopAnnouncement onOpenDemoModal={() => setIsDemoModalOpen(true)} />
 
       {/* Main Navbar */}
       <Navbar onOpenDemoModal={() => setIsDemoModalOpen(true)} />
@@ -60,7 +60,7 @@ export default function App() {
       <Footer />
 
       {/* Floating Call & WhatsApp Buttons */}
-      <FloatingCTA />
+      <FloatingCTA onOpenDemoModal={() => setIsDemoModalOpen(true)} />
 
       {/* VIP Demo Request Modal (Name, Phone, City) */}
       <ContactModal 

@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { 
   HiOutlinePhone, 
-  HiOutlineArrowUp
+  HiOutlineArrowUp,
+  HiOutlineSparkles
 } from 'react-icons/hi2';
 import { FaWhatsapp } from 'react-icons/fa';
 import { CONTACT_INFO } from '../data/platformData';
 
-export default function FloatingCTA() {
+export default function FloatingCTA({ onOpenDemoModal }) {
   const [showBackToTop, setShowBackToTop] = useState(false);
 
   useEffect(() => {
@@ -75,10 +76,17 @@ export default function FloatingCTA() {
         </a>
       </div>
 
-      {/* 2. Mobile Bottom Fixed Navigation Bar (Call & WhatsApp only) */}
-      <div className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-2 shadow-2xl">
-        <div className="grid grid-cols-2 gap-3">
-          {/* Call */}
+      {/* 2. Mobile Bottom Fixed Navigation Bar (Book Demo, Call & WhatsApp) */}
+      <div className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 py-2 shadow-2xl">
+        <div className="grid grid-cols-3 gap-2">
+          {/* Book Free Demo */}
+          <button
+            onClick={onOpenDemoModal}
+            className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-500 text-white font-bold text-xs active:scale-95 transition-all shadow-sm cursor-pointer"
+          >
+            <HiOutlineSparkles className="w-4 h-4" />
+            <span>Book Free Demo</span>
+          </button>
           <a
             href={`tel:${CONTACT_INFO.phoneRaw}`}
             className="flex items-center justify-center gap-2 py-2.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0c2340] font-bold text-xs active:scale-95 transition-all text-center"

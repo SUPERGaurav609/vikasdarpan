@@ -21,7 +21,7 @@ export default function Navbar({ onOpenDemoModal }) {
     { id: "mission-2027", name: "मिशन 2027 चुनाव", href: "#mission-2027" },
     { id: "citizen-features", name: "ऐप की सुविधाएं", href: "#citizen-features" },
     { id: "admin-panel", name: "एडमिन पैनल", href: "#admin-panel" },
-    { id: "live-demo", name: "लाइव डेमो", href: "#live-demo" },
+    { id: "live-demo", name: "Live Demo", href: "#live-demo", highlight: true },
     { id: "faq", name: "संपर्क करें", href: "#contact-faq" },
   ];
 
@@ -98,9 +98,11 @@ export default function Navbar({ onOpenDemoModal }) {
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href, link.id)}
                   className={`px-3 py-2 rounded-lg font-bold text-lg transition-all duration-200 relative ${
-                    isActive 
-                      ? 'text-[#f26522] bg-orange-50 font-extrabold' 
-                      : 'text-slate-700 hover:text-[#0c2340] hover:bg-slate-100'
+                    link.highlight
+                      ? 'text-white bg-gradient-to-r from-emerald-500 to-[#0a8543] hover:from-emerald-600 hover:to-emerald-700 shadow-sm'
+                      : isActive 
+                        ? 'text-[#f26522] bg-orange-50 font-extrabold' 
+                        : 'text-slate-700 hover:text-[#0c2340] hover:bg-slate-100'
                   }`}
                 >
                   {link.name}
@@ -116,10 +118,10 @@ export default function Navbar({ onOpenDemoModal }) {
           <div className="hidden lg:flex items-center gap-3">
             <button
               onClick={onOpenDemoModal}
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold text-lg shadow-md hover:shadow-lg hover:shadow-orange-500/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2"
+              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold text-lg shadow-md hover:shadow-lg hover:shadow-orange-500/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 cursor-pointer"
             >
               <HiOutlineSparkles className="w-5 h-5" />
-              <span>फ्री डेमो बुक करें</span>
+              <span>Book Free Demo</span>
             </button>
           </div>
 
@@ -127,9 +129,9 @@ export default function Navbar({ onOpenDemoModal }) {
           <div className="flex items-center gap-2 lg:hidden">
             <button
               onClick={onOpenDemoModal}
-              className="px-3.5 py-2 rounded-lg bg-[#f26522] text-white font-bold text-sm shadow-sm"
+              className="px-3 py-2 rounded-lg bg-[#f26522] text-white font-bold text-xs sm:text-sm whitespace-nowrap shadow-sm cursor-pointer"
             >
-              फ्री डेमो
+              Book Free Demo
             </button>
 
             <button
@@ -162,9 +164,11 @@ export default function Navbar({ onOpenDemoModal }) {
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href, link.id)}
                 className={`block px-4 py-3 rounded-xl text-lg font-bold transition-colors ${
-                  isActive 
-                    ? 'text-[#f26522] bg-orange-50 font-extrabold' 
-                    : 'text-slate-800 hover:bg-slate-100'
+                  link.highlight
+                    ? 'text-white bg-gradient-to-r from-emerald-500 to-[#0a8543]'
+                    : isActive 
+                      ? 'text-[#f26522] bg-orange-50 font-extrabold' 
+                      : 'text-slate-800 hover:bg-slate-100'
                 }`}
               >
                 {link.name}
@@ -181,7 +185,7 @@ export default function Navbar({ onOpenDemoModal }) {
               className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-600 text-white font-bold text-lg shadow-md text-center flex items-center justify-center gap-2"
             >
               <HiOutlineSparkles className="w-5 h-5" />
-              <span>फ्री डेमो बुक करें</span>
+              <span>Book Free Demo</span>
             </button>
 
             <div className="grid grid-cols-2 gap-2 pt-1">
