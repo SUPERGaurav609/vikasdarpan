@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import {
   HiOutlineSparkles,
   HiOutlinePhone,
@@ -935,6 +935,17 @@ export default function HomePage({ onOpenDemoModal }) {
                   <span>Play Store App देखें</span>
                   <HiOutlineArrowTopRightOnSquare className="w-4 h-4 text-slate-400" />
                 </a>
+
+                <a
+                  href="https://demouser.vikasdarpan.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 py-3.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-[#0a8543] font-extrabold text-base shadow-sm transition-all flex items-center gap-2 cursor-pointer"
+                >
+                  <HiOutlineGlobeAlt className="w-5 h-5 text-[#0a8543]" />
+                  <span>Live App देखें</span>
+                  <HiOutlineArrowTopRightOnSquare className="w-4 h-4 text-emerald-400" />
+                </a>
               </div>
             </div>
 
@@ -1134,29 +1145,30 @@ export default function HomePage({ onOpenDemoModal }) {
             अपने क्षेत्र की जानकारी, जनता की Problems, विकास कार्य और Public Notifications — सब कुछ एक ही Digital Platform पर।
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+          <div className="flex items-center justify-center flex-wrap gap-3 pt-4">
             <button
               onClick={onOpenDemoModal}
-              className="px-8 py-4 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-xl shadow-lg transition-all transform hover:scale-103 cursor-pointer"
+              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-base shadow-lg transition-all cursor-pointer flex items-center gap-2"
             >
+              <HiOutlineSparkles className="w-5 h-5" />
               Book Free Demo
             </button>
-
             <a
               href={`tel:${CONTACT_INFO.phoneRaw}`}
-              className="px-8 py-4 rounded-xl bg-white hover:bg-slate-100 text-[#0c2340] font-extrabold text-xl shadow-lg transition-all flex items-center gap-2"
+              className="px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-[#0c2340] font-extrabold text-base shadow-lg transition-all flex items-center gap-2"
             >
-              <HiOutlinePhone className="w-6 h-6 text-[#f26522]" />
+              <HiOutlinePhone className="w-5 h-5 text-[#f26522]" />
               <span>हमारी Team से बात करें</span>
             </a>
-
-            <button
-              onClick={() => handleScrollTo('#live-demo')}
-              className="px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xl border border-white/20 transition-all flex items-center gap-2"
+            <a
+              href="https://demouser.vikasdarpan.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-extrabold text-base border border-white/20 transition-all flex items-center gap-2"
             >
-              <HiOutlineGlobeAlt className="w-6 h-6 text-emerald-400" />
+              <HiOutlineGlobeAlt className="w-5 h-5 text-emerald-400" />
               <span>Live App देखें</span>
-            </button>
+            </a>
           </div>
         </div>
       </section>

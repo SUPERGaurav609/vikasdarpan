@@ -26,12 +26,16 @@ export default async function handler(req, res) {
       return res.status(400).json({ success: false, message: 'Name and Phone are required' });
     }
 
-    // SMTP Transporter credentials (from environment with production fallbacks)
-    const smtpHost = process.env.SMTP_HOST || 'mail.vikasdarpan.com';
+    const smtpHost = process.env.SMTP_HOST;
     const smtpPort = Number(process.env.SMTP_PORT) || 465;
     const smtpSecure = process.env.SMTP_SECURE ? process.env.SMTP_SECURE === 'true' : smtpPort === 465;
-    const smtpUser = process.env.SMTP_USER || 'mail@vikasdarpan.com';
-    const smtpPass = process.env.SMTP_PASS || '-schW%e4hyV]+fEZ';
+    const smtpUser = process.env.SMTP_USER;
+    const smtpPass = process.env.SMTP_PASS;
+
+    if (!smtpHost || !smtpUser || !smtpPass) {
+      console.error('Inquiry email SMTP configuration is incomplete');
+      return res.status(503).json({ success: false, message: 'Email service is not configured' });
+    }
 
     const transporter = nodemailer.createTransport({
       host: smtpHost,
@@ -41,12 +45,9 @@ export default async function handler(req, res) {
         user: smtpUser,
         pass: smtpPass,
       },
-      tls: {
-        rejectUnauthorized: false,
-      },
     });
 
-    const mailSubject = `🔔 New Inquiry: ${name} (${phone}) - Vikas Darpan (विकास दर्पण)`;
+    const mailSubject = `New website inquiry - ${name}`;
 
     const htmlContent = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background-color: #ffffff;">
@@ -110,10 +111,9 @@ export default async function handler(req, res) {
       </div>
     `;
 
-    const fromAddress = process.env.SMTP_FROM || `"Vikas Darpan Inquiries" <${smtpUser}>`;
-
     const info = await transporter.sendMail({
-      from: fromAddress,
+      from: { name: 'Vikas Darpan Website', address: smtpUser },
+      envelope: { from: smtpUser, to: 'digicoderstech@gmail.com' },
       to: 'digicoderstech@gmail.com',
       replyTo: email || smtpUser,
       subject: mailSubject,
