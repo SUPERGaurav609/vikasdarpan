@@ -373,12 +373,12 @@ export default function HomePage({ onOpenDemoModal }) {
                 <h1 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-2xl sm:text-3xl lg:text-[1.65rem] xl:text-[2.05rem] font-black text-white tracking-tight leading-[1.15]">
                   <span className="whitespace-nowrap">Mission 2027</span>
                   <span className="whitespace-nowrap text-slate-100">
-                    <span className="text-[#f26522] mr-1.5">&bull;</span>
+                    <span className="text-[#f26522] mr-1.5">•</span>
                     आपका अपना <span className="text-sky-300">Platform</span>
                   </span>
                 </h1>
                 <div className="text-xl sm:text-2xl xl:text-[1.75rem] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-300 to-emerald-400 tracking-tight leading-snug">
-                  Vikas Darpan • Digital Platform
+                  Vikas Darpan
                 </div>
               </div>
 

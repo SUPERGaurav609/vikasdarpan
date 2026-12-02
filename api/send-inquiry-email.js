@@ -110,16 +110,11 @@ export default async function handler(req, res) {
       </div>
     `;
 
-    // Dynamic receiver emails from INQUIRY_RECEIVER_EMAIL env (supports comma-separated emails)
-    const envReceivers = process.env.INQUIRY_RECEIVER_EMAIL
-      ? process.env.INQUIRY_RECEIVER_EMAIL.split(',').map((e) => e.trim()).filter(Boolean)
-      : ['digicoderstech@gmail.com', 'mail@vikasdarpan.com'];
-
     const fromAddress = process.env.SMTP_FROM || `"Vikas Darpan Inquiries" <${smtpUser}>`;
 
     const info = await transporter.sendMail({
       from: fromAddress,
-      to: envReceivers.join(', '),
+      to: 'digicoderstech@gmail.com',
       replyTo: email || smtpUser,
       subject: mailSubject,
       text: `New Inquiry:\nName: ${name}\nPhone: ${phone}\nLocation: ${city || constituency || ''}\nMessage: ${message || ''}`,
