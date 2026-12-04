@@ -136,10 +136,17 @@ export default function Navbar({ onOpenDemoModal }) {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-1.5 lg:hidden">
+            <a
+              href="#live-demo-phone"
+              onClick={(e) => handleNavClick(e, '#live-demo-phone', 'live-demo')}
+              className="px-2.5 py-2 rounded-lg bg-gradient-to-r from-emerald-500 to-[#0a8543] text-white font-bold text-[11px] sm:text-sm whitespace-nowrap shadow-sm"
+            >
+              Live Demo
+            </a>
             <button
               onClick={onOpenDemoModal}
-              className="px-3 py-2 rounded-lg bg-[#f26522] text-white font-bold text-xs sm:text-sm whitespace-nowrap shadow-sm cursor-pointer"
+              className="px-2.5 py-2 rounded-lg bg-[#f26522] text-white font-bold text-[11px] sm:text-sm whitespace-nowrap shadow-sm cursor-pointer"
             >
               Book Free Demo
             </button>

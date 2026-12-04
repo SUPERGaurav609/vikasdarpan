@@ -10,6 +10,7 @@ import {
 } from 'react-icons/hi2';
 import { FaWhatsapp } from 'react-icons/fa';
 import confetti from 'canvas-confetti';
+import { CONTACT_INFO } from '../data/platformData';
 import { submitWebsiteInquiry } from '../services/inquiryApi';
 
 export default function ContactModal({ isOpen, onClose }) {
@@ -109,13 +110,13 @@ export default function ContactModal({ isOpen, onClose }) {
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-100 text-[#f26522] font-bold text-xs mb-2">
                 <HiOutlineSparkles className="w-3.5 h-3.5" />
-                विकास दर्पण डिजिटल डेमो
+                Mission Election 2027 • Vikas Darpan
               </div>
               <h2 className="text-2xl font-extrabold text-[#0c2340]">
                 Book Free Demo
               </h2>
-              <p className="text-sm text-slate-600 font-medium mt-1">
-
+              <p className="text-sm sm:text-base text-[#0c2340] font-bold mt-2 leading-snug">
+                अब हर सांसद, विधायक, नगर पंचायत अध्यक्ष, पार्षद, ग्राम प्रधान व भावी प्रत्याशियों के पास होगा अब अपना ऐप
               </p>
             </div>
 
@@ -170,7 +171,7 @@ export default function ContactModal({ isOpen, onClose }) {
               
 
               {/* Submit Button */}
-              <div className="pt-2">
+              <div className="pt-2 space-y-2.5">
                 <button
                   type="submit"
                   disabled={submitting}
@@ -180,6 +181,25 @@ export default function ContactModal({ isOpen, onClose }) {
                   <span>{submitting ? 'भेजा जा रहा है...' : 'Book Free Demo'}</span>
                   <HiOutlineArrowRight className="w-5 h-5" />
                 </button>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  <a
+                    href={`tel:${CONTACT_INFO.phoneRaw}`}
+                    className="py-2.5 px-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-extrabold text-sm flex items-center justify-center gap-1.5 shadow-md transition-all cursor-pointer"
+                  >
+                    <HiOutlinePhone className="w-4 h-4 shrink-0" />
+                    <span>Call Us</span>
+                  </a>
+                  <a
+                    href={CONTACT_INFO.whatsappLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#25D366] to-[#0a8543] hover:from-emerald-500 hover:to-[#086b36] text-white font-extrabold text-sm flex items-center justify-center gap-1.5 shadow-md transition-all cursor-pointer"
+                  >
+                    <FaWhatsapp className="w-4 h-4 shrink-0" />
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
               </div>
 
                

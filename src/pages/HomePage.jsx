@@ -831,7 +831,7 @@ export default function HomePage({ onOpenDemoModal }) {
       {/* ========================================================
           9. LIVE DEMO SECTION (Zigzag Video Recordings & Features)
       ======================================================== */}
-      <section id="live-demo" className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-10">
+      <section id="live-demo" className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-10 scroll-mt-24">
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#0a8543] font-bold text-base shadow-xs">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -852,7 +852,7 @@ export default function HomePage({ onOpenDemoModal }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
             {/* Left: Smartphone Recording Frame */}
-            <div className="lg:col-span-5 flex justify-center">
+            <div id="live-demo-phone" className="lg:col-span-5 flex justify-center scroll-mt-24">
               <div className="relative w-[280px] sm:w-[310px] h-[580px] sm:h-[620px] bg-slate-900 rounded-[44px] p-3 shadow-2xl border-4 border-slate-700/80 ring-1 ring-slate-900/10">
                 {/* Phone Speaker & Notch */}
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-5 bg-slate-900 rounded-b-2xl z-20 flex items-center justify-center">
