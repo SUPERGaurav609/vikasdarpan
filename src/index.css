@@ -131,3 +131,7 @@
   93% { transform: translateX(2px) rotate(1deg); }
   96% { transform: translateX(0) rotate(0deg); }
 }
+
+a, a:hover, button, button:hover {
+  text-decoration: none !important;
+}
