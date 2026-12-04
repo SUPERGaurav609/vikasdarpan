@@ -1,8 +1,8 @@
 export const CONTACT_INFO = {
   phone: "+91 91409 67607",
-  phoneRaw: "+919140967607",
+  phoneRaw: "+9198483820",
   whatsapp: "+91 91409 67607",
-  whatsappLink: "https://wa.me/919140967607?text=Hello%20Vikas%20Darpan%20Team%2C%20I%20am%20interested%20in%20the%20platform.",
+  whatsappLink: "https://wa.me/9198483820?text=Hello%20Vikas%20Darpan%20Team%2C%20I%20am%20interested%20in%20the%20platform.",
   email: "digicoderstech@gmail.com",
   address: "2nd Floor, B-36, Sector O, Near Ram Ram Bank Chauraha, Aliganj, Lucknow, Uttar Pradesh - 226021",
   shortAddress: "Aliganj, Lucknow, UP - 226021",
@@ -11,7 +11,7 @@ export const CONTACT_INFO = {
 
 export const SOCIAL_LINKS = {
   website: "https://digicoders.in/",
-  whatsapp: "https://wa.me/919140967607",
+  whatsapp: "https://wa.me/9198483820",
   whatsappChannel: "https://www.whatsapp.com/channel/0029VaDTIxW5EjxzOyubYT3l",
   facebook: "https://www.facebook.com/DigiCodersTech/",
   instagram: "https://www.instagram.com/digicoderstech/",
@@ -27,7 +27,7 @@ export const getBrandInfo = (lang = 'hi') => {
     slogan2: lang === 'hi' ? "जनता से जनहित तक" : "Janta Se Janhit Tak",
     productBy: "DigiCoders Technologies",
     subTitle: lang === 'hi' ? "आपकी आवाज़ | बेहतर कल की ओर" : "Aapki Awaaz | Behtar Kal Ki Ore",
-    shortDesc: lang === 'hi' 
+    shortDesc: lang === 'hi'
       ? "विकास दर्पण (A Product by DigiCoders) — जनता से जनहित तक, विधायक, सांसद, राजनीतिक दलों और जनप्रतिनिधियों के लिए आधुनिक डिजिटल मैनेजमेंट प्लेटफॉर्म"
       : "Vikas Darpan (A Product by DigiCoders) — Aapki Awaaz | Behtar Kal Ki Ore, next-gen governance & political campaign management platform"
   };

@@ -61,7 +61,7 @@ export default function ContactModal({ isOpen, onClose }) {
     );
 
     setTimeout(() => {
-      window.open(`https://wa.me/919140967607?text=${waText}`, '_blank');
+      window.open(`https://wa.me/9198483820?text=${waText}`, '_blank');
     }, 1200);
   };
 
@@ -168,7 +168,7 @@ export default function ContactModal({ isOpen, onClose }) {
                 </div>
               </div>
 
-              
+
 
               {/* Submit Button */}
               <div className="pt-2 space-y-2.5">
@@ -202,7 +202,7 @@ export default function ContactModal({ isOpen, onClose }) {
                 </div>
               </div>
 
-               
+
             </form>
           </div>
         )}

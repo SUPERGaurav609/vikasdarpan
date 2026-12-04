@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { 
-  HiOutlinePhone, 
-  HiOutlineMapPin, 
-  HiOutlineSparkles, 
+import {
+  HiOutlinePhone,
+  HiOutlineMapPin,
+  HiOutlineSparkles,
   HiOutlineBuildingLibrary,
   HiOutlineUser,
   HiOutlineCheckBadge
@@ -30,7 +30,7 @@ export default function ContactPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
-    
+
     // Save to Database via Backend API
     try {
       await submitWebsiteInquiry({
@@ -59,9 +59,9 @@ export default function ContactPage() {
       `📍 क्षेत्र / विधानसभा: ${formData.constituency}, ${formData.state}\n` +
       `💬 संदेश: ${formData.message || 'कृपया मुझे विकास दर्पण ऐप और एडमिन पैनल का लाइव डेमो प्रदान करें।'}`
     );
-    
+
     setTimeout(() => {
-      window.open(`https://wa.me/919140967607?text=${waText}`, '_blank');
+      window.open(`https://wa.me/9198483820?text=${waText}`, '_blank');
     }, 1000);
   };
 
@@ -76,7 +76,7 @@ export default function ContactPage() {
           {lang === 'hi' ? 'हमारी तकनीकी टीम से संपर्क करें' : 'Get in Touch with Our Platform Strategists'}
         </h1>
         <p className="text-slate-700 text-xs sm:text-sm font-medium leading-relaxed">
-          {lang === 'hi' 
+          {lang === 'hi'
             ? 'अपने क्षेत्र में डिजिटल मंच शुरू करने, कस्टमाइजेशन या डेमो देखने के लिए सीधे कॉल अथवा व्हाट्सएप पर बात करें।'
             : 'Speak with our political technology specialists to deploy Vikas Darpan, request custom branding, or schedule a 1-on-1 walkthrough.'}
         </p>
@@ -99,8 +99,8 @@ export default function ContactPage() {
               </div>
             </div>
             <p className="text-xs text-slate-700 font-medium">
-              {lang === 'hi' 
-                ? 'त्वरित जानकारी एवं ऑनबोर्डिंग सहायता के लिए हमारे वरिष्ठ सलाहकार से सीधे बात करें।' 
+              {lang === 'hi'
+                ? 'त्वरित जानकारी एवं ऑनबोर्डिंग सहायता के लिए हमारे वरिष्ठ सलाहकार से सीधे बात करें।'
                 : 'Connect directly with our senior constituency manager for instant setup and onboarding assistance.'}
             </p>
             <a
@@ -126,8 +126,8 @@ export default function ContactPage() {
               </div>
             </div>
             <p className="text-xs text-slate-700 font-medium">
-              {lang === 'hi' 
-                ? 'प्लेटफॉर्म विवरण, ब्रोशर पीडीएफ और कस्टम कोटेशन सीधे व्हाट्सएप पर प्राप्त करें।' 
+              {lang === 'hi'
+                ? 'प्लेटफॉर्म विवरण, ब्रोशर पीडीएफ और कस्टम कोटेशन सीधे व्हाट्सएप पर प्राप्त करें।'
                 : 'Get feature brochures, PDF walkthroughs, and custom quotations sent directly to your WhatsApp.'}
             </p>
             <a
@@ -157,46 +157,46 @@ export default function ContactPage() {
               {lang === 'hi' ? 'सोशल मीडिया पर जुड़ें (DigiCoders)' : 'Connect on Social Media (DigiCoders)'}
             </span>
             <div className="flex flex-wrap items-center gap-2">
-              <a 
-                href={SOCIAL_LINKS.instagram} 
-                target="_blank" 
-                rel="noopener noreferrer" 
+              <a
+                href={SOCIAL_LINKS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-pink-50 text-pink-700 border border-pink-200 hover:bg-pink-600 hover:text-white transition-all text-xs font-bold"
               >
                 <FaInstagram className="w-3.5 h-3.5" />
                 <span>Instagram</span>
               </a>
-              <a 
-                href={SOCIAL_LINKS.facebook} 
-                target="_blank" 
-                rel="noopener noreferrer" 
+              <a
+                href={SOCIAL_LINKS.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-600 hover:text-white transition-all text-xs font-bold"
               >
                 <FaFacebook className="w-3.5 h-3.5" />
                 <span>Facebook</span>
               </a>
-              <a 
-                href={SOCIAL_LINKS.linkedin} 
-                target="_blank" 
-                rel="noopener noreferrer" 
+              <a
+                href={SOCIAL_LINKS.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-700 hover:text-white transition-all text-xs font-bold"
               >
                 <FaLinkedin className="w-3.5 h-3.5" />
                 <span>LinkedIn</span>
               </a>
-              <a 
-                href={SOCIAL_LINKS.whatsappChannel} 
-                target="_blank" 
-                rel="noopener noreferrer" 
+              <a
+                href={SOCIAL_LINKS.whatsappChannel}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-all text-xs font-bold"
               >
                 <FaWhatsapp className="w-3.5 h-3.5" />
                 <span>WhatsApp Channel</span>
               </a>
-              <a 
-                href={SOCIAL_LINKS.youtube} 
-                target="_blank" 
-                rel="noopener noreferrer" 
+              <a
+                href={SOCIAL_LINKS.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-50 text-red-700 border border-red-200 hover:bg-red-600 hover:text-white transition-all text-xs font-bold"
               >
                 <FaYoutube className="w-3.5 h-3.5" />
