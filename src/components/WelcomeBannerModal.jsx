@@ -110,12 +110,12 @@ export default function WelcomeBannerModal({ onOpenDemoModal }) {
                 <img
                   src={bannerMobileImg}
                   alt="Mission 2027-28 Election - Vikas Darpan"
-                  className="md:hidden w-full h-auto max-h-[190px] object-contain rounded-2xl"
+                  className="md:hidden w-auto h-auto max-w-full max-h-[190px] object-contain rounded-2xl"
                 />
                 <img
                   src={bannerImg}
                   alt="Mission 2027-28 Election - Vikas Darpan"
-                  className="hidden md:block w-full h-full max-h-[340px] object-contain rounded-2xl"
+                  className="hidden md:block w-auto h-auto max-w-full max-h-[340px] object-contain rounded-2xl"
                 />
               </div>
             </div>
