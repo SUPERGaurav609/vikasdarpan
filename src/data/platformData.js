@@ -1,8 +1,8 @@
 export const CONTACT_INFO = {
-  phone: "+9198483820",
-  phoneRaw: "+9198483820",
-  whatsapp: "+9198483820",
-  whatsappLink: "https://wa.me/9198483820?text=Hello%20Vikas%20Darpan%20Team%2C%20I%20am%20interested%20in%20the%20platform.",
+  phone: "+91 91984 83820",
+  phoneRaw: "+919198483820",
+  whatsapp: "+91 91984 83820",
+  whatsappLink: "https://wa.me/919198483820?text=Hello%20Vikas%20Darpan%20Team%2C%20I%20am%20interested%20in%20the%20platform.",
   email: "digicoderstech@gmail.com",
   address: "2nd Floor, B-36, Sector O, Near Ram Ram Bank Chauraha, Aliganj, Lucknow, Uttar Pradesh - 226021",
   shortAddress: "Aliganj, Lucknow, UP - 226021",
@@ -11,7 +11,7 @@ export const CONTACT_INFO = {
 
 export const SOCIAL_LINKS = {
   website: "https://digicoders.in/",
-  whatsapp: "https://wa.me/9198483820",
+  whatsapp: "https://wa.me/919198483820",
   whatsappChannel: "https://www.whatsapp.com/channel/0029VaDTIxW5EjxzOyubYT3l",
   facebook: "https://www.facebook.com/DigiCodersTech/",
   instagram: "https://www.instagram.com/digicoderstech/",
