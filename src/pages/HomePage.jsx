@@ -1,4 +1,5 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
+import WelcomeBannerModal from '../components/WelcomeBannerModal';
 import {
   HiOutlineSparkles,
   HiOutlinePhone,
@@ -351,6 +352,7 @@ export default function HomePage({ onOpenDemoModal }) {
 
   return (
     <div className="space-y-16 sm:space-y-24 pb-20 bg-slate-50 text-slate-800">
+      <WelcomeBannerModal onOpenDemoModal={onOpenDemoModal} />
 
       {/* ========================================================
           1. MAIN HERO SECTION WITH DUAL DEVICE PREVIEW (LAPTOP + PHONE)
@@ -371,34 +373,39 @@ export default function HomePage({ onOpenDemoModal }) {
               </div>
 
               <div className="space-y-2">
-                <h1 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-2xl sm:text-3xl lg:text-[1.65rem] xl:text-[2.05rem] font-black text-white tracking-tight leading-[1.15]">
-                  <span className="whitespace-nowrap">Mission 2027</span>
-                  <span className="whitespace-nowrap text-slate-100">
-                    <span className="text-[#f26522] mr-1.5">•</span>
-                    आपका अपना <span className="text-sky-300">Platform</span>
-                  </span>
+                <h1 className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-3xl sm:text-4xl lg:text-[1.85rem] xl:text-[2.25rem] font-black text-white tracking-tight leading-[1.2]">
+                  <span className="text-amber-300">Vikas Darpan</span>
+                  <span>के साथ</span>
+                  <span className="px-2.5 py-0.5 rounded-lg bg-gradient-to-r from-[#f26522] to-amber-500 text-white shadow-md shadow-orange-500/30 whitespace-nowrap">Election 2027</span>
+                  <span>की तैयारी</span>
                 </h1>
-                <div className="text-xl sm:text-2xl xl:text-[1.75rem] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-300 to-emerald-400 tracking-tight leading-snug">
-                  Vikas Darpan
+               
+                <p className="text-base sm:text-lg text-slate-200 font-medium leading-relaxed pt-1">
+                  <span className="text-amber-300 font-bold">Vikas Darpan क्या है?</span> सांसद, विधायक, नगर पंचायत अध्यक्ष, पार्षद, ग्राम प्रधान व भावी प्रत्याशियों के लिए <span className="text-sky-300 font-bold">Election 2027</span> की तैयारी का आपका अपना डिजिटल ऐप — जहाँ जनता की शिकायतें, विकास कार्यों का पूरा हिसाब और बूथ टीम एक साथ जुड़ती है, ताकि आपका काम हर वोटर तक दिखे।
+                </p>
+                <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
+                  <span className="text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-emerald-300">✓ आपके नाम व फोटो से ऐप</span>
+                  <span className="text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-sky-300">✓ शिकायत व विकास कार्य ट्रैकिंग</span>
+                  <span className="text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-amber-300">✓ फ्री लाइव डेमो</span>
                 </div>
               </div>
 
               {/* Hero CTA Buttons: Call, Book Free Demo, WhatsApp in distinct colors */}
-              <div className="flex flex-wrap items-center gap-2.5 pt-2">
+              <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 pt-2 pb-6 lg:pb-0">
                 <a
                   href={`tel:${CONTACT_INFO.phoneRaw}`}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-blue-500/25 border border-sky-400/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-extrabold text-xs sm:text-base whitespace-nowrap shadow-lg shadow-blue-500/25 border border-sky-400/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
                 >
-                  <HiOutlinePhone className="w-5 h-5 shrink-0" />
+                  <HiOutlinePhone className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
                   <span>Call Us</span>
                 </a>
 
                 <button
                   type="button"
                   onClick={onOpenDemoModal}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-orange-500/30 border border-orange-300/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-[11px] sm:text-base whitespace-nowrap shadow-lg shadow-orange-500/30 border border-orange-300/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
                 >
-                  <HiOutlineSparkles className="w-5 h-5 shrink-0" />
+                  <HiOutlineSparkles className="w-3.5 h-3.5 sm:w-5 sm:h-5 shrink-0" />
                   <span>Book Free Demo</span>
                 </button>
 
@@ -406,7 +413,7 @@ export default function HomePage({ onOpenDemoModal }) {
                   href={CONTACT_INFO.whatsappLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-[#25D366] to-[#0a8543] hover:from-emerald-500 hover:to-[#086b36] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-500/25 border border-emerald-300/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-[#25D366] to-[#0a8543] hover:from-emerald-500 hover:to-[#086b36] text-white font-extrabold text-xs sm:text-base whitespace-nowrap shadow-lg shadow-emerald-500/25 border border-emerald-300/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
                 >
                   <FaWhatsapp className="w-5 h-5 shrink-0" />
                   <span>WhatsApp</span>

@@ -4,8 +4,10 @@ import {
   HiOutlineBars3, 
   HiOutlineXMark,
   HiOutlineSparkles,
-  HiOutlinePhone
+  HiOutlinePhone,
+  HiOutlineArrowDownTray
 } from 'react-icons/hi2';
+import brochurePdf from '../assets/meadia/Brochure - Vikas Darpan - Leader Mobile App.pdf';
 import { FaWhatsapp } from 'react-icons/fa';
 import { CONTACT_INFO } from '../data/platformData';
 import headerLogoImg from '../assets/header-logo.png';
@@ -39,7 +41,7 @@ export default function Navbar({ onOpenDemoModal }) {
         setScrollProgress((scrollY / winHeight) * 100);
       }
 
-      const sectionIds = ['home', 'citizen-intro', 'citizen-benefits', 'citizen-features', 'admin-panel', 'live-demo', 'contact-faq'];
+      const sectionIds = ['home', 'citizen-intro', 'citizen-benefits', 'mission-2027', 'citizen-features', 'admin-panel', 'live-demo', 'contact-faq'];
       for (let i = sectionIds.length - 1; i >= 0; i--) {
         const el = document.getElementById(sectionIds[i]);
         if (el) {
@@ -159,8 +161,8 @@ export default function Navbar({ onOpenDemoModal }) {
 
       {/* Mobile Drawer Navigation */}
       <div 
-        className={`lg:hidden fixed inset-x-0 top-full bg-white border-b border-slate-200 shadow-xl transition-all duration-300 ease-in-out overflow-hidden ${
-          mobileMenuOpen ? 'max-h-[85vh] py-4 opacity-100' : 'max-h-0 py-0 opacity-0 pointer-events-none'
+        className={`lg:hidden absolute inset-x-0 top-full z-50 bg-white border-b border-slate-200 shadow-xl transition-all duration-300 ease-in-out overflow-y-auto ${
+          mobileMenuOpen ? 'max-h-[calc(100vh-120px)] pt-4 pb-24 opacity-100' : 'max-h-0 py-0 opacity-0 pointer-events-none overflow-hidden'
         }`}
       >
         <div className="px-5 space-y-2">
@@ -195,6 +197,16 @@ export default function Navbar({ onOpenDemoModal }) {
               <HiOutlineSparkles className="w-5 h-5" />
               <span>Book Free Demo</span>
             </button>
+
+            <a
+              href={brochurePdf}
+              download="Brochure-Vikas-Darpan.pdf"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full py-3 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-base shadow-sm text-center flex items-center justify-center gap-2"
+            >
+              <HiOutlineArrowDownTray className="w-5 h-5" />
+              <span>Download App Brochure</span>
+            </a>
 
             <div className="grid grid-cols-2 gap-2 pt-1">
               <a

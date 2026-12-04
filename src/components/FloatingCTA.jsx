@@ -77,19 +77,19 @@ export default function FloatingCTA({ onOpenDemoModal }) {
       </div>
 
       {/* 2. Mobile Bottom Fixed Navigation Bar (Book Demo, Call & WhatsApp) */}
-      <div className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 py-2 shadow-2xl">
-        <div className="grid grid-cols-3 gap-2">
+      <div className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-2 shadow-2xl">
+        <div className="grid grid-cols-3 gap-1.5">
           {/* Book Free Demo */}
           <button
             onClick={onOpenDemoModal}
-            className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-500 text-white font-bold text-xs active:scale-95 transition-all shadow-sm cursor-pointer"
+            className="flex items-center justify-center gap-1 py-2.5 px-1.5 rounded-xl bg-gradient-to-r from-[#f26522] to-amber-500 text-white font-bold text-[11px] whitespace-nowrap active:scale-95 transition-all shadow-sm cursor-pointer animate-[cta-shake_3s_ease-in-out_infinite]"
           >
-            <HiOutlineSparkles className="w-4 h-4" />
+            <HiOutlineSparkles className="w-3.5 h-3.5 shrink-0" />
             <span>Book Free Demo</span>
           </button>
           <a
             href={`tel:${CONTACT_INFO.phoneRaw}`}
-            className="flex items-center justify-center gap-2 py-2.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0c2340] font-bold text-xs active:scale-95 transition-all text-center"
+            className="flex items-center justify-center gap-2 py-2.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0c2340] font-bold text-xs active:scale-95 transition-all text-center animate-[cta-shake_3s_ease-in-out_infinite_0.25s]"
           >
             <HiOutlinePhone className="w-5 h-5 text-[#f26522]" />
             <span>कॉल करें</span>
@@ -100,7 +100,7 @@ export default function FloatingCTA({ onOpenDemoModal }) {
             href={CONTACT_INFO.whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 py-2.5 px-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs shadow-md active:scale-95 transition-all text-center"
+            className="flex items-center justify-center gap-2 py-2.5 px-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs shadow-md active:scale-95 transition-all text-center animate-[cta-shake_3s_ease-in-out_infinite_0.5s]"
           >
             <FaWhatsapp className="w-5 h-5" />
             <span>WhatsApp</span>

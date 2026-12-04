@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { 
-  HiOutlineSparkles, 
-  HiOutlineXMark, 
-  HiOutlineUser, 
-  HiOutlinePhone, 
-  HiOutlineMapPin, 
+import {
+  HiOutlineSparkles,
+  HiOutlineXMark,
+  HiOutlineUser,
+  HiOutlinePhone,
+  HiOutlineMapPin,
   HiOutlineCheckBadge,
   HiOutlineArrowRight
 } from 'react-icons/hi2';
@@ -71,12 +71,12 @@ export default function ContactModal({ isOpen, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
-      <div 
+      <div
         className="relative w-full max-w-md bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden p-6 sm:p-8 text-slate-900 animate-scaleUp"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close button */}
-        <button 
+        <button
           onClick={handleClose}
           className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
           aria-label="Close modal"
@@ -115,7 +115,7 @@ export default function ContactModal({ isOpen, onClose }) {
                 Book Free Demo
               </h2>
               <p className="text-sm text-slate-600 font-medium mt-1">
-                अपनी जानकारी दर्ज करें। हमारी टीम 24 घंटे में आपको लाइव डेमो दिखाएगी।
+
               </p>
             </div>
 
@@ -167,25 +167,7 @@ export default function ContactModal({ isOpen, onClose }) {
                 </div>
               </div>
 
-              {/* City */}
-              <div>
-                <label className="block text-sm font-bold text-slate-700 mb-1">
-                  शहर / जिला *
-                </label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                    <HiOutlineMapPin className="w-5 h-5" />
-                  </div>
-                  <input
-                    type="text"
-                    required
-                    placeholder="जैसे: लखनऊ, वाराणसी, गोरखपुर, पटना"
-                    value={formData.city}
-                    onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                    className="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#f26522] focus:border-[#f26522] text-base font-medium outline-none transition-all"
-                  />
-                </div>
-              </div>
+              
 
               {/* Submit Button */}
               <div className="pt-2">
@@ -200,10 +182,7 @@ export default function ContactModal({ isOpen, onClose }) {
                 </button>
               </div>
 
-              <div className="flex items-center justify-center gap-2 text-xs font-semibold text-slate-500 pt-1">
-                <FaWhatsapp className="w-4 h-4 text-emerald-600" />
-                <span>सीधे व्हाट्सएप पर भी विवरण भेजा जाएगा</span>
-              </div>
+               
             </form>
           </div>
         )}

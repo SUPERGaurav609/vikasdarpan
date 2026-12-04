@@ -31,7 +31,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-white border-t border-slate-200 text-slate-700 relative overflow-hidden">
+    <footer className="bg-white border-t border-slate-200 text-slate-700 relative overflow-hidden pb-24 md:pb-0">
       {/* Top Accent Strip */}
       <div className="h-1.5 w-full bg-gradient-to-r from-[#f26522] via-[#0c2340] to-[#0a8543]"></div>
 
