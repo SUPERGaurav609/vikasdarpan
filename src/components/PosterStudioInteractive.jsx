@@ -42,7 +42,7 @@ export default function PosterStudioInteractive() {
     });
 
     const shareMsg = encodeURIComponent(
-      `*${brand.name} Poster Studio*\n\nSupporter: ${userName} (${userDesignation})\n\nContact / WhatsApp: +9198483820`
+      `*${brand.name} Poster Studio*\n\nSupporter: ${userName} (${userDesignation})\n\nContact / WhatsApp: +91 91984 83820`
     );
     window.open(`https://wa.me/?text=${shareMsg}`, '_blank');
   };

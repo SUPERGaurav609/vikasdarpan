@@ -61,7 +61,7 @@ export default function ContactModal({ isOpen, onClose }) {
     );
 
     setTimeout(() => {
-      window.open(`https://wa.me/9198483820?text=${waText}`, '_blank');
+      window.open(`https://wa.me/919198483820?text=${waText}`, '_blank');
     }, 1200);
   };
 
