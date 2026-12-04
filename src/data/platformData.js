@@ -1,7 +1,7 @@
 export const CONTACT_INFO = {
-  phone: "+91 91409 67607",
+  phone: "+9198483820",
   phoneRaw: "+9198483820",
-  whatsapp: "+91 91409 67607",
+  whatsapp: "+9198483820",
   whatsappLink: "https://wa.me/9198483820?text=Hello%20Vikas%20Darpan%20Team%2C%20I%20am%20interested%20in%20the%20platform.",
   email: "digicoderstech@gmail.com",
   address: "2nd Floor, B-36, Sector O, Near Ram Ram Bank Chauraha, Aliganj, Lucknow, Uttar Pradesh - 226021",

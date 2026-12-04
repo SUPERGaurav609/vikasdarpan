@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  HiOutlineArrowDownTray, 
-  HiOutlineUser, 
+import {
+  HiOutlineArrowDownTray,
+  HiOutlineUser,
   HiOutlineCheckBadge,
   HiOutlineBolt
 } from 'react-icons/hi2';
@@ -42,7 +42,7 @@ export default function PosterStudioInteractive() {
     });
 
     const shareMsg = encodeURIComponent(
-      `*${brand.name} Poster Studio*\n\nSupporter: ${userName} (${userDesignation})\n\nContact / WhatsApp: +91 91409 67607`
+      `*${brand.name} Poster Studio*\n\nSupporter: ${userName} (${userDesignation})\n\nContact / WhatsApp: +9198483820`
     );
     window.open(`https://wa.me/?text=${shareMsg}`, '_blank');
   };
@@ -75,11 +75,10 @@ export default function PosterStudioInteractive() {
                 <button
                   key={tmpl.id}
                   onClick={() => setSelectedTemplate(tmpl)}
-                  className={`p-2 rounded-xl border text-left transition-all ${
-                    selectedTemplate.id === tmpl.id
+                  className={`p-2 rounded-xl border text-left transition-all ${selectedTemplate.id === tmpl.id
                       ? 'border-sky-600 bg-sky-50 ring-2 ring-sky-500/20 shadow-2xs'
                       : 'border-slate-300 bg-slate-50 hover:border-sky-400'
-                  }`}
+                    }`}
                 >
                   <span className="text-[9px] font-extrabold text-sky-800 block">{tmpl.tag}</span>
                   <span className="text-xs font-bold text-slate-950 truncate block mt-0.5">{tmpl.title}</span>
@@ -132,11 +131,10 @@ export default function PosterStudioInteractive() {
                 <button
                   key={idx}
                   onClick={() => setAvatarIndex(idx)}
-                  className={`w-9 h-9 rounded-full overflow-hidden border-2 transition-all ${
-                    avatarIndex === idx
+                  className={`w-9 h-9 rounded-full overflow-hidden border-2 transition-all ${avatarIndex === idx
                       ? 'border-sky-600 scale-105 ring-2 ring-sky-500/20'
                       : 'border-slate-300 opacity-60 hover:opacity-100'
-                  }`}
+                    }`}
                 >
                   <img src={av.url} alt={av.label} className="w-full h-full object-cover" />
                 </button>
@@ -187,7 +185,7 @@ export default function PosterStudioInteractive() {
 
             {/* Inner Phone Screen */}
             <div className="relative aspect-[9/17] rounded-[1.8rem] overflow-hidden bg-slate-900 border border-slate-800 flex flex-col shadow-inner">
-              
+
               {/* App Bar inside phone */}
               <div className="bg-slate-900/95 px-3 py-1.5 border-b border-slate-800 flex items-center justify-between text-white z-20">
                 <span className="text-[10px] font-black text-amber-400 uppercase tracking-wide">
@@ -200,7 +198,7 @@ export default function PosterStudioInteractive() {
 
               {/* Poster Canvas */}
               <div className={`w-full flex-1 bg-gradient-to-br ${selectedTemplate.bgGradient} p-3 flex flex-col justify-between relative text-white select-none overflow-hidden`}>
-                
+
                 {/* Top: Header & Leader Profile */}
                 <div className="relative z-10 space-y-1.5">
                   <div className="flex items-center justify-between border-b border-white/20 pb-1.5">
