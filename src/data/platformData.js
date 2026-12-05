@@ -757,19 +757,14 @@ export const getTierPlans = () => [
     tier: "TIER 1",
     title: "MP",
     subtitle: "Member of Parliament",
-    subtitleHi: "सांसद • लोकसभा क्षेत्र",
-    badge: "Parliament Level",
-    tagline: "संपूर्ण लोकसभा डिजिटल कमांड एवं जनसंवाद नेटवर्क",
     headerStyle: "orange",
     popular: false,
-    headline: "क्षेत्र व आवश्यकता अनुसार विशेष प्लान",
     priceLabel: "Know about Based Plan please Contact our teams",
     features: [
       "Branded App + Website",
       "Vikas Darpan Office Suite",
       "Voter List + Booth Report",
-      "Multi-Assembly Dashboard",
-      "Dedicated Staff Training"
+      "Staff Training"
     ]
   },
   {
@@ -777,19 +772,14 @@ export const getTierPlans = () => [
     tier: "TIER 2",
     title: "MLA",
     subtitle: "Member of Legislative Assembly",
-    subtitleHi: "विधायक • विधानसभा क्षेत्र",
-    badge: "Most Popular",
-    tagline: "बूथ से ब्लॉक स्तर तक संपूर्ण चुनाव एवं जनसेवा प्रबंधन",
     headerStyle: "navy",
     popular: true,
-    headline: "क्षेत्र व आवश्यकता अनुसार विशेष प्लान",
     priceLabel: "Know about Based Plan please Contact our teams",
     features: [
       "Branded App + Website",
       "Vikas Darpan Office Suite",
       "Voter List + Booth Report",
-      "4-Level Area Hierarchy",
-      "Dedicated Staff Training"
+      "Staff Training"
     ]
   },
   {
@@ -797,19 +787,14 @@ export const getTierPlans = () => [
     tier: "TIER 3",
     title: "Cllr.",
     subtitle: "Nagar Panchayat & Councillor",
-    subtitleHi: "नगर पंचायत अध्यक्ष व पार्षद",
-    badge: "Urban Local Body",
-    tagline: "वार्ड स्तरीय जनसमस्या निवारण एवं विकास कार्य पोर्टल",
     headerStyle: "green",
     popular: false,
-    headline: "क्षेत्र व आवश्यकता अनुसार विशेष प्लान",
     priceLabel: "Know about Based Plan please Contact our teams",
     features: [
       "Branded App + Website",
       "Vikas Darpan Office Suite",
       "Voter List + Booth Report",
-      "Ward Grievance Tracking",
-      "Dedicated Staff Training"
+      "Staff Training"
     ]
   },
   {
@@ -817,19 +802,14 @@ export const getTierPlans = () => [
     tier: "TIER 4",
     title: "Pradhan",
     subtitle: "Pradhan & Sarpanch",
-    subtitleHi: "ग्राम प्रधान व सरपंच",
-    badge: "Gram Panchayat",
-    tagline: "गाँव एवं ग्राम पंचायत का सीधा डिजिटल जनसंपर्क मंच",
     headerStyle: "orange",
     popular: false,
-    headline: "क्षेत्र व आवश्यकता अनुसार विशेष प्लान",
     priceLabel: "Know about Based Plan please Contact our teams",
     features: [
       "Branded App + Website",
       "Vikas Darpan Office Suite",
       "Voter List + Booth Report",
-      "Village Broadcast Alerts",
-      "Dedicated Staff Training"
+      "Staff Training"
     ]
   }
 ];
