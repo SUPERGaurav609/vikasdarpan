@@ -28,31 +28,37 @@ function ScrollToTop() {
 
 export default function App() {
   const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState(null);
+
+  const openDemoModal = (planName = null) => {
+    setSelectedPlan(typeof planName === 'string' ? planName : null);
+    setIsDemoModalOpen(true);
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-sky-600 selection:text-white antialiased">
       <ScrollToTop />
       
       {/* Top Announcement Bar */}
-      <TopAnnouncement onOpenDemoModal={() => setIsDemoModalOpen(true)} />
+      <TopAnnouncement onOpenDemoModal={() => openDemoModal()} />
 
       {/* Main Navbar */}
-      <Navbar onOpenDemoModal={() => setIsDemoModalOpen(true)} />
+      <Navbar onOpenDemoModal={() => openDemoModal()} />
 
       {/* Main Body Routes */}
       <main className="flex-grow">
         <Suspense fallback={<div className="min-h-[40vh]" aria-busy="true" />}>
           <Routes>
-            <Route path="/" element={<HomePage onOpenDemoModal={() => setIsDemoModalOpen(true)} />} />
-            <Route path="/features" element={<FeaturesPage onOpenDemoModal={() => setIsDemoModalOpen(true)} />} />
-            <Route path="/admin-panel" element={<AdminPanelPage onOpenDemoModal={() => setIsDemoModalOpen(true)} />} />
-            <Route path="/citizen-app" element={<CitizenAppPage onOpenDemoModal={() => setIsDemoModalOpen(true)} />} />
-            <Route path="/poster-studio" element={<PosterStudioPage onOpenDemoModal={() => setIsDemoModalOpen(true)} />} />
-            <Route path="/pricing" element={<PricingPage onOpenDemoModal={() => setIsDemoModalOpen(true)} />} />
+            <Route path="/" element={<HomePage onOpenDemoModal={openDemoModal} />} />
+            <Route path="/features" element={<FeaturesPage onOpenDemoModal={openDemoModal} />} />
+            <Route path="/admin-panel" element={<AdminPanelPage onOpenDemoModal={openDemoModal} />} />
+            <Route path="/citizen-app" element={<CitizenAppPage onOpenDemoModal={openDemoModal} />} />
+            <Route path="/poster-studio" element={<PosterStudioPage onOpenDemoModal={openDemoModal} />} />
+            <Route path="/pricing" element={<PricingPage onOpenDemoModal={openDemoModal} />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/privacy" element={<PrivacyTermsPage />} />
             <Route path="/terms" element={<PrivacyTermsPage />} />
-            <Route path="*" element={<HomePage onOpenDemoModal={() => setIsDemoModalOpen(true)} />} />
+            <Route path="*" element={<HomePage onOpenDemoModal={openDemoModal} />} />
           </Routes>
         </Suspense>
       </main>
@@ -61,12 +67,16 @@ export default function App() {
       <Footer />
 
       {/* Floating Call & WhatsApp Buttons */}
-      <FloatingCTA onOpenDemoModal={() => setIsDemoModalOpen(true)} />
+      <FloatingCTA onOpenDemoModal={() => openDemoModal()} />
 
       {/* VIP Demo Request Modal (Name, Phone, City) */}
       <ContactModal 
         isOpen={isDemoModalOpen} 
-        onClose={() => setIsDemoModalOpen(false)} 
+        selectedPlan={selectedPlan}
+        onClose={() => {
+          setIsDemoModalOpen(false);
+          setSelectedPlan(null);
+        }} 
       />
     </div>
   );

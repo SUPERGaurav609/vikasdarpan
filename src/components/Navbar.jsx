@@ -28,6 +28,7 @@ export default function Navbar({ onOpenDemoModal }) {
     { id: "citizen-features", name: "ऐप की सुविधाएं", href: "#citizen-features" },
     { id: "admin-panel", name: "एडमिन पैनल", href: "#admin-panel" },
     { id: "live-demo", name: "Live Demo", href: "#live-demo", highlight: true },
+    { id: "plans", name: "प्लान्स", href: "#plans" },
     { id: "faq", name: "संपर्क करें", href: "#contact-faq" },
   ];
 
@@ -41,7 +42,7 @@ export default function Navbar({ onOpenDemoModal }) {
         setScrollProgress((scrollY / winHeight) * 100);
       }
 
-      const sectionIds = ['home', 'citizen-intro', 'citizen-benefits', 'mission-2027', 'citizen-features', 'admin-panel', 'live-demo', 'contact-faq'];
+      const sectionIds = ['home', 'citizen-intro', 'citizen-benefits', 'mission-2027', 'citizen-features', 'admin-panel', 'live-demo', 'plans', 'contact-faq'];
       for (let i = sectionIds.length - 1; i >= 0; i--) {
         const el = document.getElementById(sectionIds[i]);
         if (el) {

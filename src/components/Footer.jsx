@@ -20,6 +20,7 @@ export default function Footer() {
     { name: "ऐप की सुविधाएं", href: "#citizen-features" },
     { name: "एडमिन पैनल", href: "#admin-panel" },
     { name: "लाइव डेमो", href: "#live-demo" },
+    { name: "प्लान्स", href: "#plans" },
     { name: "संपर्क करें", href: "#contact-faq" }
   ];
 

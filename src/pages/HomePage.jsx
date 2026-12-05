@@ -51,6 +51,7 @@ import confetti from 'canvas-confetti';
 import { CONTACT_INFO } from '../data/platformData';
 import HeroBannerSlider from '../components/HeroBannerSlider';
 import DeferredVideo from '../components/DeferredVideo';
+import TierPlansSection from '../components/TierPlansSection';
 import citizenPromoVideo from '../assets/meadia/citizen-app-promo.mp4';
 import adminPromoVideo from '../assets/meadia/admin-panel-promo.mp4';
 import jantaSamparkImg from '../assets/features/janta-sampark.jpg';
@@ -1049,6 +1050,13 @@ export default function HomePage({ onOpenDemoModal }) {
           </div>
         </div>
 
+      </section>
+
+      {/* ========================================================
+          9B. TIER PLANS SECTION (MP / MLA / Cllr. / Pradhan)
+      ======================================================== */}
+      <section id="plans" className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 scroll-mt-24">
+        <TierPlansSection onOpenDemoModal={onOpenDemoModal} />
       </section>
 
       {/* ========================================================

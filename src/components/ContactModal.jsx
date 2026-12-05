@@ -13,7 +13,7 @@ import confetti from 'canvas-confetti';
 import { CONTACT_INFO } from '../data/platformData';
 import { submitWebsiteInquiry } from '../services/inquiryApi';
 
-export default function ContactModal({ isOpen, onClose }) {
+export default function ContactModal({ isOpen, onClose, selectedPlan = null }) {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -35,8 +35,9 @@ export default function ContactModal({ isOpen, onClose }) {
         phone: formData.phone,
         constituency: formData.city,
         state: 'उत्तर प्रदेश',
-        role: 'फ्री डेमो अनुरोध (वेबसाइट)',
-        source: 'website_demo_modal'
+        role: selectedPlan ? `प्लान पूछताछ: ${selectedPlan}` : 'फ्री डेमो अनुरोध (वेबसाइट)',
+        message: selectedPlan ? `Plan Enquiry: ${selectedPlan}` : '',
+        source: selectedPlan ? 'website_plan_enquiry' : 'website_demo_modal'
       });
     } catch (err) {
       console.warn('Inquiry API error (continuing with WhatsApp):', err);
@@ -52,12 +53,13 @@ export default function ContactModal({ isOpen, onClose }) {
     });
 
     const waText = encodeURIComponent(
-      `*नया फ्री डेमो अनुरोध — विकास दर्पण*\n` +
+      `*नया ${selectedPlan ? 'प्लान व डेमो' : 'फ्री डेमो'} अनुरोध — विकास दर्पण*\n` +
       `_आपकी आवाज़ | बेहतर कल की ओर — जनता से जनहित तक_\n\n` +
+      (selectedPlan ? `📋 चयनित प्लान: ${selectedPlan}\n` : '') +
       `👤 नाम: ${formData.name}\n` +
       `📞 मोबाइल नंबर: ${formData.phone}\n` +
-      `📍 शहर / जिला: ${formData.city}\n\n` +
-      `कृपया मुझे विकास दर्पण ऐप और एडमिन पैनल का फ्री डेमो प्रदान करें।`
+      (formData.city ? `📍 शहर / जिला: ${formData.city}\n` : '') +
+      `\nकृपया मुझे विकास दर्पण ${selectedPlan ? 'के इस प्लान की पूरी जानकारी' : 'ऐप और एडमिन पैनल का फ्री डेमो'} प्रदान करें।`
     );
 
     setTimeout(() => {
@@ -113,8 +115,13 @@ export default function ContactModal({ isOpen, onClose }) {
                 Mission Election 2027 • Vikas Darpan
               </div>
               <h2 className="text-2xl font-extrabold text-[#0c2340]">
-                Book Free Demo
+                {selectedPlan ? 'Plan Enquiry & Demo' : 'Book Free Demo'}
               </h2>
+              {selectedPlan && (
+                <div className="mt-2 px-3 py-2 rounded-xl bg-blue-50 border border-blue-200 text-xs sm:text-sm font-bold text-[#0c2340]">
+                  Selected Plan: <span className="text-[#f26522]">{selectedPlan}</span>
+                </div>
+              )}
               <p className="text-sm sm:text-base text-[#0c2340] font-bold mt-2 leading-snug">
                 अब हर सांसद, विधायक, नगर पंचायत अध्यक्ष, पार्षद, ग्राम प्रधान व भावी प्रत्याशियों के पास होगा अब अपना ऐप
               </p>

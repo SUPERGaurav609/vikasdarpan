@@ -500,10 +500,10 @@ export const getPricingPlans = (lang = 'hi') => {
         id: "panchayat",
         name: "Gram / Nagar Panchayat",
         target: "Panchayat Heads, Nagar Adhyaksh & Ward Members",
-        price: "₹14,999",
-        period: "Per Year",
+        price: "Know about Based Plan please Contact our teams",
+        period: "",
         popular: false,
-        ctaText: "Select Panchayat Plan",
+        ctaText: "Enquiry Now",
         features: [
           "Citizen Mobile Web App (PWA)",
           "Admin Command Dashboard",
@@ -518,10 +518,10 @@ export const getPricingPlans = (lang = 'hi') => {
         id: "vidhansabha",
         name: "Vidhan Sabha (MLA Candidate)",
         target: "Sitting MLAs, Assembly Candidates & Key Leaders",
-        price: "₹49,999",
-        period: "Per Election / Year",
+        price: "Know about Based Plan please Contact our teams",
+        period: "",
         popular: true,
-        ctaText: "Launch Vidhan Sabha Platform",
+        ctaText: "Enquiry Now",
         features: [
           "Everything in Panchayat Plan",
           "Unlimited Constituents & Voters",
@@ -538,10 +538,10 @@ export const getPricingPlans = (lang = 'hi') => {
         id: "loksabha",
         name: "Lok Sabha (MP / Minister)",
         target: "Members of Parliament, Ministers & State Leaders",
-        price: "₹1,24,999",
-        period: "Annual Enterprise",
+        price: "Know about Based Plan please Contact our teams",
+        period: "",
         popular: false,
-        ctaText: "Launch Lok Sabha Platform",
+        ctaText: "Enquiry Now",
         features: [
           "Multi-Assembly Aggregated Command Center",
           "Unified Constituency-Wide Data Management",
@@ -557,10 +557,10 @@ export const getPricingPlans = (lang = 'hi') => {
         id: "party",
         name: "Political Party / Organization",
         target: "District / State / National Party Headquarters",
-        price: "Custom Quote",
-        period: "Statewide Deployment",
+        price: "Know about Based Plan please Contact our teams",
+        period: "",
         popular: false,
-        ctaText: "Contact for Party Plan",
+        ctaText: "Enquiry Now",
         features: [
           "Centralized Multi-Constituency Control",
           "Candidate Onboarding Portal",
@@ -578,10 +578,10 @@ export const getPricingPlans = (lang = 'hi') => {
       id: "panchayat",
       name: "ग्राम / नगर पंचायत",
       target: "ग्राम प्रधान, नगर पंचायत अध्यक्ष व सभासद",
-      price: "₹14,999",
-      period: "प्रति वर्ष",
+      price: "Know about Based Plan please Contact our teams",
+      period: "",
       popular: false,
-      ctaText: "पंचायत प्लान चुनें",
+      ctaText: "Enquiry Now",
       features: [
         "नागरिक मोबाइल वेब PWA",
         "प्रशासनिक कंट्रोल डैशबोर्ड",
@@ -596,10 +596,10 @@ export const getPricingPlans = (lang = 'hi') => {
       id: "vidhansabha",
       name: "विधानसभा (विधायक / प्रत्याशी)",
       target: "वर्तमान विधायक, विधानसभा प्रत्याशी व मुख्य नेता",
-      price: "₹49,999",
-      period: "प्रति वर्ष / चुनाव",
+      price: "Know about Based Plan please Contact our teams",
+      period: "",
       popular: true,
-      ctaText: "विधानसभा मंच शुरू करें",
+      ctaText: "Enquiry Now",
       features: [
         "पंचायत प्लान की सभी सुविधाएं",
         "असीमित मतदाता व नागरिक जुड़ाव",
@@ -616,10 +616,10 @@ export const getPricingPlans = (lang = 'hi') => {
       id: "loksabha",
       name: "लोकसभा (सांसद / मंत्री)",
       target: "माननीय सांसद, मंत्री व वरिष्ठ राजनीतिक नेतृत्व",
-      price: "₹1,24,999",
-      period: "वार्षिक एंटरप्राइज",
+      price: "Know about Based Plan please Contact our teams",
+      period: "",
       popular: false,
-      ctaText: "लोकसभा मंच शुरू करें",
+      ctaText: "Enquiry Now",
       features: [
         "सभी विधानसभाओं का एकीकृत कंट्रोल रूम",
         "समस्त विधानसभा क्षेत्रों का डेटा प्रबंधन",
@@ -635,10 +635,10 @@ export const getPricingPlans = (lang = 'hi') => {
       id: "party",
       name: "राजनीतिक दल / संगठन",
       target: "जिला, प्रदेश या राष्ट्रीय संगठन कार्यालय",
-      price: "कस्टम कोटेशन",
-      period: "प्रदेश/राष्ट्रीय स्तर",
+      price: "Know about Based Plan please Contact our teams",
+      period: "",
       popular: false,
-      ctaText: "कस्टम समाधान के लिए संपर्क करें",
+      ctaText: "Enquiry Now",
       features: [
         "केंद्रीकृत बहु-विधानसभा नियंत्रण",
         "प्रत्याशी एवं कैडर ऑनबोर्डिंग",
@@ -750,3 +750,86 @@ export const getTestimonials = (lang = 'hi') => {
     }
   ];
 };
+
+export const getTierPlans = () => [
+  {
+    id: "mp",
+    tier: "TIER 1",
+    title: "MP",
+    subtitle: "Member of Parliament",
+    subtitleHi: "सांसद • लोकसभा क्षेत्र",
+    badge: "Parliament Level",
+    tagline: "संपूर्ण लोकसभा डिजिटल कमांड एवं जनसंवाद नेटवर्क",
+    headerStyle: "orange",
+    popular: false,
+    headline: "क्षेत्र व आवश्यकता अनुसार विशेष प्लान",
+    priceLabel: "Know about Based Plan please Contact our teams",
+    features: [
+      "Branded App + Website",
+      "Vikas Darpan Office Suite",
+      "Voter List + Booth Report",
+      "Multi-Assembly Dashboard",
+      "Dedicated Staff Training"
+    ]
+  },
+  {
+    id: "mla",
+    tier: "TIER 2",
+    title: "MLA",
+    subtitle: "Member of Legislative Assembly",
+    subtitleHi: "विधायक • विधानसभा क्षेत्र",
+    badge: "Most Popular",
+    tagline: "बूथ से ब्लॉक स्तर तक संपूर्ण चुनाव एवं जनसेवा प्रबंधन",
+    headerStyle: "navy",
+    popular: true,
+    headline: "क्षेत्र व आवश्यकता अनुसार विशेष प्लान",
+    priceLabel: "Know about Based Plan please Contact our teams",
+    features: [
+      "Branded App + Website",
+      "Vikas Darpan Office Suite",
+      "Voter List + Booth Report",
+      "4-Level Area Hierarchy",
+      "Dedicated Staff Training"
+    ]
+  },
+  {
+    id: "cllr",
+    tier: "TIER 3",
+    title: "Cllr.",
+    subtitle: "Nagar Panchayat & Councillor",
+    subtitleHi: "नगर पंचायत अध्यक्ष व पार्षद",
+    badge: "Urban Local Body",
+    tagline: "वार्ड स्तरीय जनसमस्या निवारण एवं विकास कार्य पोर्टल",
+    headerStyle: "green",
+    popular: false,
+    headline: "क्षेत्र व आवश्यकता अनुसार विशेष प्लान",
+    priceLabel: "Know about Based Plan please Contact our teams",
+    features: [
+      "Branded App + Website",
+      "Vikas Darpan Office Suite",
+      "Voter List + Booth Report",
+      "Ward Grievance Tracking",
+      "Dedicated Staff Training"
+    ]
+  },
+  {
+    id: "pradhan",
+    tier: "TIER 4",
+    title: "Pradhan",
+    subtitle: "Pradhan & Sarpanch",
+    subtitleHi: "ग्राम प्रधान व सरपंच",
+    badge: "Gram Panchayat",
+    tagline: "गाँव एवं ग्राम पंचायत का सीधा डिजिटल जनसंपर्क मंच",
+    headerStyle: "orange",
+    popular: false,
+    headline: "क्षेत्र व आवश्यकता अनुसार विशेष प्लान",
+    priceLabel: "Know about Based Plan please Contact our teams",
+    features: [
+      "Branded App + Website",
+      "Vikas Darpan Office Suite",
+      "Voter List + Booth Report",
+      "Village Broadcast Alerts",
+      "Dedicated Staff Training"
+    ]
+  }
+];
